@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especialidades en Estaño | La Cumbre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #05101d;
+            --card-bg: #061220;
+            --card-border: #081627;
+            --accent-orange: #d0b077;
+            --accent-gold: #d3b37b;
+            --text-light: #f7f0e4;
+            --text-muted: #687a91;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem 8%;
+            overflow: hidden;
+            background: #050e19;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+            animation: slowZoom 20s infinite alternate ease-in-out;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: 
+                linear-gradient(90deg, rgba(5,14,25, 0.92) 0%, rgba(5,14,25, 0.55) 45%, rgba(5,14,25, 0.2) 100%),
+                linear-gradient(180deg, rgba(5,16,29, 0.2) 65%, var(--bg-dark) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 540px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.2s;
+        }
+
+        .hero-eyebrow {
+            display: block;
+            font-size: 0.78rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
+            font-weight: 700;
+            line-height: 1.05;
+            color: #fffaf0;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 4px 20px rgba(3,10,20, 0.6);
+        }
+
+        .hero-description {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 400px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent-orange);
+            color: #05101d;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 0.85rem 2rem;
+            border-radius: 3px;
+            text-decoration: none;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 20px rgba(208,176,119, 0.25);
+        }
+
+        .btn-primary:hover {
+            background-color: #d7b981;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(208,176,119, 0.4);
+        }
+
+        /* ================= SPECIALTIES SECTION ================= */
+        .specialties-section {
+            position: relative;
+            z-index: 4;
+            max-width: 1200px;
+            margin: -2rem auto 0;
+            padding: 2rem 5% 5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4.5rem;
+        }
+
+        .section-subtitle {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle::before,
+        .section-subtitle::after {
+            content: "";
+            width: 24px;
+            height: 1px;
+            background: var(--accent-gold);
+            opacity: 0.6;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(2.1rem, 3.8vw, 3rem);
+            color: var(--text-light);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-caption {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* ================= CARDS GRID ================= */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .menu-card {
+            position: relative;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            padding: 3.2rem 1.8rem 2rem;
+            text-align: center;
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+            opacity: 0;
+            transform: translateY(35px);
+        }
+
+        .menu-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(208,176,119, 0.5);
+            box-shadow: 0 20px 40px rgba(3,10,20, 0.55);
+        }
+
+        /* Medallón circular superior */
+        .card-badge {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #06111e;
+            border: 2px solid var(--accent-orange);
+            box-shadow: 0 0 0 4px #06111e, 0 0 0 5px rgba(208,176,119, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-orange);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            transition: transform 0.4s ease;
+        }
+
+        .menu-card:hover .card-badge {
+            transform: translateX(-50%) scale(1.1) rotate(6deg);
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 0.6rem;
+            letter-spacing: 0.5px;
+        }
+
+        .card-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Ornamento divisor */
+        .ornament {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            margin-bottom: 1.2rem;
+            opacity: 0.75;
+        }
+
+        /* Galería con zoom y cambio suave de imagen */
+        .card-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 195px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            background: #050f1c;
+        }
+
+        .card-image-wrapper img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.65s ease, opacity 0.5s ease;
+        }
+
+        .card-image-wrapper img.img-secondary {
+            opacity: 0;
+        }
+
+        .menu-card:hover .card-image-wrapper img.img-primary {
+            transform: scale(1.08);
+            opacity: 0;
+        }
+
+        .menu-card:hover .card-image-wrapper img.img-secondary {
+            transform: scale(1.08);
+            opacity: 1;
+        }
+
+        /* Lista inferior tipo carta */
+        .card-menu-list {
+            text-align: left;
+            border-top: 1px solid rgba(255,250,240, 0.06);
+            padding-top: 1rem;
+        }
+
+        .menu-list-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-gold);
+            margin-bottom: 0.65rem;
+        }
+
+        .menu-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            padding: 0.3rem 0;
+            border-bottom: 1px dashed rgba(255,250,240, 0.05);
+            transition: color 0.25s ease, padding-left 0.25s ease;
+        }
+
+        .menu-item-row:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item-row:hover {
+            color: var(--text-light);
+            padding-left: 4px;
+        }
+
+        .menu-item-price {
+            color: var(--accent-orange);
+            font-weight: 600;
+        }
+
+        /* ================= FOOTER ACTION ================= */
+        .section-footer {
+            text-align: center;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 0.75rem 2.4rem;
+            border: 1px solid rgba(211,179,123, 0.45);
+            color: var(--text-light);
+            font-size: 0.72rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-orange);
+            background-color: rgba(208,176,119, 0.12);
+            color: var(--accent-orange);
+        }
+
+        /* ================= KEYFRAMES ================= */
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 960px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+                row-gap: 3.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-section {
+                padding: 3rem 6%;
+                min-height: 62vh;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<% if (typeof embed !== "undefined" && embed) { %><style>body{padding-top:0!important}</style><% } %></head>
+<body><% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/barra') %><% } %>
+
+    <!-- SECCIÓN PRINCIPAL (HERO CON SALMÓN GLASEADO) -->
+    <header class="hero-section">
+        <img 
+            src="/img/galeria/estano-lingotes.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" 
+            alt="Pieza de estaño de La Cumbre" 
+            class="hero-bg"
+        >
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="hero-eyebrow">Estaño &amp; Oficio</span>
+            <h1 class="hero-title">Plato Lijado</h1>
+            <p class="hero-description">Plato de 20 cm con fondo lijado y borde con relieves de la leyenda BOLIVIA.</p>
+            <a href="#especialidades" class="btn-primary">Explorar catálogo</a>
+        </div>
+    </header>
+
+    <!-- SECCIÓN DE ESPECIALIDADES -->
+    <section id="especialidades" class="specialties-section">
+        <div class="section-header">
+            <span class="section-subtitle">Nuestra selección</span>
+            <h2 class="section-title">Piezas de la casa</h2>
+            <p class="section-caption">Trabajadas a mano en La Paz</p>
+        </div>
+
+        <div class="cards-grid">
+            <!-- TARJETA 1 -->
+            <article class="menu-card">
+                <div class="card-badge">✦</div>
+                <h3 class="card-title">Bandeja Martillada<br>Acabado martillado</h3>
+                <p class="card-desc">Bandeja ovalada con borde de hojas en relieve y dos asas laterales.</p>
+                <div class="ornament">— ❖ —</div>
+
+                <!-- Doble imagen: cambia suavemente al pasar el cursor -->
+                <div class="card-image-wrapper">
+                    <img 
+                        src="/img/galeria/ferreteria-metales.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" 
+                        alt="Pieza de estaño de La Cumbre" 
+                        class="img-primary"
+                    >
+                    <img 
+                        src="/img/galeria/envios-cajas.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" 
+                        alt="Pieza de estaño de La Cumbre" 
+                        class="img-secondary"
+                    >
+                </div>
+
+                <div class="card-menu-list">
+                    <div class="menu-list-header">
+                        <span>Platos y bandejas</span>
+                        <span>Precio</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <span>Plato de 20 cm lijado</span>
+                        <span class="menu-item-price">Bs 75.00</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <span>Bandeja martillada</span>
+                        <span class="menu-item-price">Bs 220.00</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <span>Plato decorativo</span>
+                        <span class="menu-item-price">Bs 75.00</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- TARJETA 2 -->
+            <article class="menu-card">
+                <div class="card-badge">4</div>
+                <h3 class="card-title">Hieleras &amp; Chops<br>Para servir bebidas</h3>
+                <p class="card-desc">Hieleras, chops y cerveceros de estaño y vidrio para servir en la mesa.</p>
+                <div class="ornament">— ❖ —</div>
+
+                <div class="card-image-wrapper">
+                    <img 
+                        src="/img/galeria/envios-camion.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" 
+                        alt="Pieza de estaño de La Cumbre" 
+                        class="img-primary"
+                    >
+                    <img 
+                        src="/img/galeria/fundicion-forja-01.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" 
+                        alt="Pieza de estaño de La Cumbre" 
+                        class="img-secondary"
+                    >
+                </div>
+
+                <div class="card-menu-list">
+                    <div class="menu-list-header">
+                        <span>Para brindar</span>
+                        <span>Precio</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <span>Hielera de estaño</span>
+                        <span class="menu-item-price">Bs 160.00</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <span>Chop de estaño</span>
+                        <span class="menu-item-price">Bs 70.00</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <span>Cervecero de vidrio largo</span>
+                        <span class="menu-item-price">Bs 95.00</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- TARJETA 3 -->
+            <article class="menu-card">
+                <div class="card-badge">1</div>
+                <h3 class="card-title">Decoración &amp; Religioso<br>Candelabros, cálices, custodias</h3>
+                <p class="card-desc">Piezas decorativas y religiosas de estaño: candelabros, cálices, custodias y floreros.</p>
+                <div class="ornament">— ❖ —</div>
+
+                <div class="card-image-wrapper">
+                    <img 
+                        src="/img/galeria/taller-martillado-01.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" 
+                        alt="Pieza de estaño de La Cumbre" 
+                        class="img-primary"
+                    >
+                    <img 
+                        src="/img/galeria/la-paz-illimani.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" 
+                        alt="Pieza de estaño de La Cumbre" 
+                        class="img-secondary"
+                    >
+                </div>
+
+                <div class="card-menu-list">
+                    <div class="menu-list-header">
+                        <span>Notas del taller</span>
+                        <span>A pedido</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <span>Se aceptan trabajos a medida: plaquetas, reconocimientos y grabados.</span>
+                    </div>
+                    <div class="menu-item-row">
+                        <span>Pedidos solo por mayor, entregas por pagar.</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="section-footer">
+            <a href="#reserva" class="btn-outline">Ver catálogo completo</a>
+        </div>
+    </section>
+
+    <script>
+        // Animación escalonada al entrar en pantalla (Intersection Observer)
+        const cards = document.querySelectorAll('.menu-card');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 150);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        cards.forEach(card => observer.observe(card));
+    </script>
+<% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/popup') %><% } %><script>(function(){var guia=location.pathname.indexOf('/p/guia')===0,emb=location.search.indexOf('embed=1')>-1;var m={'ver catálogo':'/tienda','ver la tienda':'/tienda','explorar catálogo':'/tienda','ver catálogo completo':'/tienda','ver todos los productos →':'/tienda','ir al catálogo':'/tienda','ver todo':'/tienda','ver tienda':'/tienda','explorar':'/tienda','descubrir':'/tienda','ver ahora':'/tienda','ver pieza':'/tienda','ir a pagar':'/tienda','ingresar':'/login','crear cuenta':'/registro','suscribirme':'/registro','cómo se hizo este sistema':'/guia','leer más':'/guia','ver el recorrido':'/guia#pasos','ver más':'/guia'};
+document.querySelectorAll('a').forEach(function(a){var h=a.getAttribute('href'),t=(a.textContent||'').trim().toLowerCase();if((h===null||h===''||h==='#'||h==='#!')&&m[t]){a.setAttribute('href',m[t]);h=m[t];}if(emb&&h&&h.charAt(0)!=='#'&&h.indexOf('javascript')!==0)a.target='_top';});
+if(emb)document.querySelectorAll('button').forEach(function(b){var t=(b.textContent||'').trim().toLowerCase();if(!b.onclick&&!b.id&&['ver catálogo','ver la tienda','ir al catálogo','explorar catálogo','ver tienda'].indexOf(t)>-1)b.addEventListener('click',function(){top.location.href='/tienda';});});})();</script></body>
+</html>

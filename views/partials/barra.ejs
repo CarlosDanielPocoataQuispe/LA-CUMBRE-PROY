@@ -1,0 +1,14 @@
+<%# Barra común. Dos sitios en uno: LA EMPRESA (5 pestañas) y la GUÍA del análisis y diseño (6 pestañas). %>
+<% const modo = (ruta.indexOf('/guia') === 0 || ruta.indexOf('/p/guia') === 0) ? 'guia' : 'empresa';
+   const tabs = pestanas.filter(p => p.modo === modo); const ac = modo === 'guia' ? '#3fb8c9' : '#c9a66b'; %>
+<style>body{padding-top:52px!important}.lcbar{position:fixed;top:0;left:0;right:0;z-index:99999;min-height:48px;background:rgba(5,14,26,.96);backdrop-filter:blur(8px);border-bottom:2px solid <%= ac %>;display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:4px 14px;font:500 13.5px 'Plus Jakarta Sans',Arial,sans-serif;box-sizing:border-box}.lcbar a{color:#e6ecf5;text-decoration:none;padding:7px 11px;border-radius:6px;white-space:nowrap}.lcbar a:hover{background:#16304f;color:<%= ac %>}.lcbar .lg{font:700 15px 'Playfair Display',Georgia,serif;color:#c9a66b;margin-right:6px}.lcbar .modo{display:flex;border:1px solid #22385a;border-radius:99px;overflow:hidden;margin-right:10px}.lcbar .modo a{border-radius:0;padding:6px 14px;font-weight:600}.lcbar .modo a.on{background:<%= ac %>;color:#06101c}.lcbar .sp{flex:1}.lcbar a.act{color:<%= ac %>;font-weight:700;box-shadow:inset 0 -2px 0 <%= ac %>}@media(max-width:900px){body{padding-top:100px!important}}</style>
+<nav class="lcbar">
+  <a class="lg" href="/"><%= cfg.nombre_tienda %></a>
+  <span class="modo"><a href="/" class="<%= modo === 'empresa' ? 'on' : '' %>">La empresa</a><a href="/guia" class="<%= modo === 'guia' ? 'on' : '' %>">Guía del sistema</a></span>
+  <% tabs.forEach(p => { %><a href="<%= p.ruta %>" class="<%= (ruta === p.ruta || (p.ruta !== '/' && ruta.indexOf(p.ruta + '/') === 0 && p.ruta !== '/guia')) ? 'act' : '' %>"><%= p.nombre %></a><% }) %>
+  <span class="sp"></span>
+  <% if (usuario && usuario.rol === 'usuario') { %><a href="/carrito"><%= t('carrito') %> (<%= nCarrito %>)</a><a href="/mis-pedidos"><%= t('pedidos') %></a><% } %>
+  <% if (usuario && usuario.rol === 'administrador') { %><a href="/admin">Administración</a><% } %>
+  <% if (usuario) { %><a href="/salir"><%= t('salir') %> (<%= usuario.nombre.split(' ')[0] %>)</a><% } else { %><a href="/login"><%= t('ingresar') %></a><a href="/registro"><%= t('registro') %></a><% } %>
+  <a href="/idioma/es">ES</a><a href="/idioma/en">EN</a>
+</nav>

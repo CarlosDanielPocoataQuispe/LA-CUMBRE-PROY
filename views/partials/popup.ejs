@@ -1,0 +1,31 @@
+<%# Ventanas emergentes: aparecen de vez en cuando. Para cambiar los textos, edita las dos listas de abajo. %>
+<div id="pop" class="pop" hidden><button type="button" class="pop-x" aria-label="Cerrar">x</button><b class="pop-q"></b><p class="pop-a"></p><a class="btn peq pop-l" href="#">Ver más</a></div>
+<script>
+(function () {
+  // En la tienda: preguntas sobre CÓMO SE HACE EL SISTEMA (llevan a la guía)
+  var sistema = [
+    { q: '¿Cómo se analiza un sistema para una microempresa?', a: 'Se empieza con la declaración de propósitos y el diagrama de contexto.', h: '/guia/modelo-esencial' },
+    { q: '¿Cómo se diseña la base de datos de esta tienda?', a: 'Con un diagrama entidad-relación y un diccionario de datos.', h: '/guia/modelo-esencial' },
+    { q: '¿Qué diagramas usa un sistema orientado a objetos?', a: 'Casos de uso, clases, secuencia y estados con UML.', h: '/guia/uml' },
+    { q: '¿Quieres ver los videos del equipo?', a: 'Cada integrante explica cómo se hace un diagrama.', h: '/guia/videos' }
+  ];
+  // En la guía: preguntas sobre CÓMO SE HACEN LOS PRODUCTOS (llevan al catálogo)
+  var productos = [
+    { q: '¿Cómo se trabaja una pieza de estaño?', a: 'Piezas como el plato lijado o la bandeja martillada se terminan a mano.', h: '/tienda' },
+    { q: '¿Con qué metales trabaja La Cumbre?', a: 'Estaño y plomo, que se consiguen en ferreterías.', h: '/tienda' },
+    { q: '¿Se envía a otros países?', a: 'Sí: Perú, Chile y Brasil, además de toda Bolivia. Entregas por pagar.', h: '/tienda' }
+  ];
+  var lista = location.pathname.indexOf('/guia') === 0 ? productos : sistema, i = 0, pop = document.getElementById('pop');
+  function mostrar() {
+    var m = lista[i++ % lista.length];
+    pop.querySelector('.pop-q').textContent = m.q; pop.querySelector('.pop-a').textContent = m.a; pop.querySelector('.pop-l').href = m.h;
+    pop.hidden = false; pop.classList.add('on'); setTimeout(ocultar, 9000);
+  }
+  function ocultar() { pop.classList.remove('on'); setTimeout(function () { pop.hidden = true; }, 400); }
+  pop.querySelector('.pop-x').onclick = ocultar;
+  setTimeout(function () { mostrar(); setInterval(mostrar, 35000); }, 12000);
+  // Animación de aparición al hacer scroll
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
+</script>

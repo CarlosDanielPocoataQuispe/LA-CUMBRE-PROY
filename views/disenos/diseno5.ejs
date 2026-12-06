@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Cumbre — Colección de estaño</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display for the brand mark -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome for crisp UI & social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-center: #0b1b2f;
+      --bg-edge: #050f1c;
+      --accent-glow: rgba(225,200,151, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background-color: #050e1a;
+      color: #fffaf0;
+      overflow-x: hidden;
+    }
+
+    /* Smooth Radial Gradient Background Layers for Crossfade */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .bg-brown {
+      background: radial-gradient(circle at 52% 48%, #0c1d33 0%, #081526 48%, #050f1b 100%);
+    }
+
+    .bg-slate {
+      background: radial-gradient(circle at 52% 48%, #0f233b 0%, #09172a 48%, #06101e 100%);
+    }
+
+    .bg-crimson {
+      background: radial-gradient(circle at 52% 48%, #97763b 0%, #0a192d 48%, #050f1c 100%);
+    }
+
+    /* Subtle noise grain overlay for studio photography depth */
+    .studio-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.035;
+      pointer-events: none;
+      background-image: radial-gradient(#fffaf0 0.75px, transparent 0.75px);
+      background-size: 16px 16px;
+    }
+
+    .brand-serif {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.06em;
+    }
+
+    /* Pill Navigation Bar matching the reference screenshot */
+    .nav-pill-container {
+      background: rgba(4,13,25, 0.34);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,250,240, 0.06);
+      box-shadow: 0 12px 32px rgba(3,10,20, 0.22);
+    }
+
+    /* Idle floating animation for active center jacket */
+    @keyframes floatJacket {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(0.6deg);
+      }
+    }
+
+    @keyframes shadowPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.62;
+      }
+      50% {
+        transform: scale(0.92);
+        opacity: 0.42;
+      }
+    }
+
+    .jacket-float-inner {
+      animation: floatJacket 4.6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .jacket-shadow {
+      background: radial-gradient(ellipse at center, rgba(3,10,20, 0.78) 0%, rgba(3,10,20, 0.32) 45%, rgba(3,10,20, 0) 75%);
+      animation: shadowPulse 4.6s ease-in-out infinite;
+    }
+
+    /* Core Diagonal Trajectory States matching the 3 screenshots:
+       - pos-center: Main hero showcase in center stage
+       - pos-next: Miniature preview in bottom-right corner
+       - pos-exit-topleft: Exits upward & left past header (seen in Image 2!)
+       - pos-hidden-right: Standby offscreen bottom-right
+    */
+    .jacket-actor {
+      position: absolute;
+      transition:
+        transform 0.92s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.85s ease;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    /* Center Hero Position */
+    .jacket-actor.pos-center {
+      left: 50%;
+      top: 50%;
+      width: clamp(270px, 31vw, 435px);
+      transform: translate(-50%, -52%) scale(1);
+      opacity: 1;
+      z-index: 20;
+      filter: drop-shadow(0 28px 34px rgba(3,10,20,0.45));
+    }
+
+    /* Bottom-Right Miniature Preview Position (Clickable!) */
+    .jacket-actor.pos-next {
+      left: calc(100% - 76px);
+      top: calc(100% - 78px);
+      width: clamp(270px, 31vw, 435px);
+      transform: translate(-50%, -50%) scale(0.23);
+      opacity: 0.95;
+      z-index: 35;
+      cursor: pointer;
+      pointer-events: auto;
+      filter: drop-shadow(0 12px 18px rgba(3,10,20,0.5));
+    }
+
+    .jacket-actor.pos-next:hover {
+      transform: translate(-50%, -54%) scale(0.265);
+      filter: drop-shadow(0 16px 24px rgba(3,10,20,0.65)) brightness(1.08);
+    }
+
+    /* Top-Left Exit Trajectory (Exact recreation of Image 2 mid-transition!) */
+    .jacket-actor.pos-exit-topleft {
+      left: 26%;
+      top: -12%;
+      width: clamp(270px, 31vw, 435px);
+      transform: translate(-50%, -50%) scale(0.46) rotate(-6deg);
+      opacity: 0;
+      z-index: 15;
+    }
+
+    /* Instant reset state (no transition) when recycling from top-left to bottom-right */
+    .jacket-actor.no-transition {
+      transition: none !important;
+    }
+
+    /* Glass buttons */
+    .glass-circle-btn {
+      background: rgba(5,14,26, 0.36);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,250,240, 0.08);
+      transition: all 0.25s ease;
+    }
+
+    .glass-circle-btn:hover {
+      background: rgba(255,250,240, 0.16);
+      border-color: rgba(255,250,240, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .glass-circle-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Custom Scrollbar for Lookbook Drawer */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(3,10,20,0.2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255,250,240,0.22);
+      border-radius: 9999px;
+    }
+
+    /* Responsive adjustments for smaller viewports */
+    @media (max-width: 900px) {
+      .jacket-actor.pos-center {
+        top: 47%;
+        width: 245px;
+      }
+      .jacket-actor.pos-next {
+        left: calc(100% - 54px);
+        top: calc(100% - 58px);
+        width: 245px;
+        transform: translate(-50%, -50%) scale(0.28);
+      }
+    }
+  </style>
+<% if (typeof embed !== "undefined" && embed) { %><style>body{padding-top:0!important}</style><% } %></head>
+<body class="relative min-h-screen flex flex-col justify-between overflow-x-hidden"><% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/barra') %><% } %>
+
+  <!-- Dynamic Crossfading Background Layers -->
+  <div id="bg-0" class="bg-layer bg-brown opacity-100"></div>
+  <div id="bg-1" class="bg-layer bg-slate opacity-0"></div>
+  <div id="bg-2" class="bg-layer bg-crimson opacity-0"></div>
+  <div class="studio-grain"></div>
+
+  <!-- =========================================================
+       TOP HEADER NAVIGATION
+  ========================================================== -->
+  <header class="relative z-40 w-full max-w-[1440px] mx-auto px-5 sm:px-10 pt-5 sm:pt-7 flex items-start justify-between gap-4">
+    <!-- Left: Brand Logo -->
+    <a href="#" onclick="resetToHero(event)" class="flex items-center gap-2.5 group pt-1">
+      <div class="w-7 h-7 sm:w-8 sm:h-8 bg-white rounded-[4px] flex items-center justify-center shadow-md transition-transform duration-300 group-hover:scale-105">
+        <span class="text-[#050f1c] font-extrabold text-xs sm:text-sm tracking-tighter brand-serif">JM</span>
+      </div>
+      <span class="brand-serif text-white text-xs sm:text-[15px] font-semibold tracking-[0.12em] uppercase drop-shadow-sm">LA CUMBRE</span>
+    </a>
+
+    <!-- Center: Translucent Pill Navigation matching Screenshot Layout -->
+    <nav aria-label="Primary Navigation" class="nav-pill-container rounded-[26px] px-2.5 py-2 hidden md:flex flex-col items-start gap-1 max-w-[430px]">
+      <div class="flex items-center gap-1 sm:gap-2">
+        <button id="nav-puffer" onclick="setActiveNav('puffer')" class="nav-tab bg-white text-[#06101e] font-semibold text-[11px] tracking-[0.06em] uppercase px-4 py-2 rounded-full shadow-sm transition-all">PLATOS</button>
+        <button id="nav-products" onclick="openModal('products')" class="nav-tab text-white/75 hover:text-white font-medium text-[11px] tracking-[0.06em] uppercase px-3.5 py-2 rounded-full transition-all">CATÁLOGO</button>
+        <button id="nav-about" onclick="openModal('about')" class="nav-tab text-white/75 hover:text-white font-medium text-[11px] tracking-[0.06em] uppercase px-3.5 py-2 rounded-full transition-all">NOSOTROS</button>
+      </div>
+      <div class="pl-3 pb-0.5">
+        <button id="nav-contact" onclick="openModal('contact')" class="nav-tab text-white/70 hover:text-white font-medium text-[11px] tracking-[0.06em] uppercase px-1.5 py-0.5 rounded-full transition-all">CONTACTO</button>
+      </div>
+    </nav>
+
+    <!-- Right: Cart & Wishlist Buttons -->
+    <div class="flex items-center gap-2.5 pt-0.5">
+      <button onclick="openCartDrawer()" aria-label="Shopping Cart" class="glass-circle-btn relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-white/90 hover:text-white">
+        <i class="fa-solid fa-cart-shopping text-xs sm:text-sm"></i>
+        <span id="cart-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-white text-[#06101d] text-[10px] font-bold flex items-center justify-center shadow">0</span>
+      </button>
+      <button id="wishlist-btn" onclick="toggleWishlist()" aria-label="Wishlist" class="glass-circle-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-white/90 hover:text-white">
+        <i id="wishlist-icon" class="fa-regular fa-heart text-xs sm:text-sm"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Compact Nav Bar -->
+  <div class="relative z-40 flex md:hidden justify-center px-4 mt-3">
+    <div class="nav-pill-container rounded-full px-2 py-1.5 flex items-center gap-1 overflow-x-auto max-w-full">
+      <button onclick="setActiveNav('puffer')" class="bg-white text-[#06101e] font-semibold text-[10px] tracking-wider uppercase px-3 py-1.5 rounded-full whitespace-nowrap">PLATOS</button>
+      <button onclick="openModal('products')" class="text-white/80 text-[10px] tracking-wider uppercase px-3 py-1.5 rounded-full whitespace-nowrap">CATÁLOGO</button>
+      <button onclick="openModal('about')" class="text-white/80 text-[10px] tracking-wider uppercase px-3 py-1.5 rounded-full whitespace-nowrap">NOSOTROS</button>
+      <button onclick="openModal('contact')" class="text-white/80 text-[10px] tracking-wider uppercase px-3 py-1.5 rounded-full whitespace-nowrap">CONTACTO</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CENTER INTERACTIVE 3D-STYLE JACKET STAGE (DIAGONAL CAROUSEL)
+  ========================================================== -->
+  <div id="jacket-stage" class="fixed inset-0 z-20 pointer-events-none overflow-hidden">
+    <!-- Jacket 0: Glossy Plato lijado Puffer -->
+    <div id="jacket-actor-0" onclick="handleActorClick(0)" class="jacket-actor pos-center" title="Pieza de estaño de La Cumbre">
+      <div class="jacket-float-inner flex flex-col items-center">
+        <div id="svg-mount-0" class="w-full"></div>
+        <div class="jacket-shadow w-[68%] h-6 rounded-full mt-2"></div>
+      </div>
+    </div>
+
+    <!-- Jacket 1: Pearl Glacier White Puffer -->
+    <div id="jacket-actor-1" onclick="handleActorClick(1)" class="jacket-actor pos-next" title="Pieza de estaño de La Cumbre">
+      <div class="jacket-float-inner flex flex-col items-center">
+        <div id="svg-mount-1" class="w-full"></div>
+        <div class="jacket-shadow w-[68%] h-6 rounded-full mt-2"></div>
+      </div>
+    </div>
+
+    <!-- Jacket 2: Crimson Lacquer Red Puffer -->
+    <div id="jacket-actor-2" onclick="handleActorClick(2)" class="jacket-actor pos-exit-topleft" title="Pieza de estaño de La Cumbre">
+      <div class="jacket-float-inner flex flex-col items-center">
+        <div id="svg-mount-2" class="w-full"></div>
+        <div class="jacket-shadow w-[68%] h-6 rounded-full mt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN HERO FOREGROUND CONTENT (LEFT, BOTTOM CENTER, RIGHT)
+  ========================================================== -->
+  <main class="relative z-30 flex-1 w-full max-w-[1440px] mx-auto px-6 sm:px-12 py-6 flex flex-col lg:flex-row items-center justify-between pointer-events-none">
+
+    <!-- LEFT COLUMN: Carousel Arrows, Headline, Copy, CTA, Socials -->
+    <section class="w-full lg:w-[37%] flex flex-col items-start justify-between h-full pointer-events-auto my-auto pt-4 lg:pt-8">
+      <div>
+        <!-- Previous / Next Carousel Arrows -->
+        <div class="flex items-center gap-2.5 mb-5 sm:mb-7">
+          <button id="prev-btn" onclick="prevSlide()" aria-label="Previous Jacket" class="glass-circle-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white/80 hover:text-white">
+            <i class="fa-solid fa-chevron-left text-[11px]"></i>
+          </button>
+          <button id="next-btn" onclick="nextSlide()" aria-label="Next Jacket" class="glass-circle-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white/80 hover:text-white">
+            <i class="fa-solid fa-chevron-right text-[11px]"></i>
+          </button>
+          <span id="variant-pill" class="ml-2 text-[11px] uppercase tracking-[0.14em] text-white/60 font-medium transition-opacity duration-300">01 / ESTAÑO PULIDO</span>
+        </div>
+
+        <!-- Hero Headline -->
+        <h1 class="text-4xl sm:text-5xl xl:text-[56px] font-bold leading-[1.08] tracking-[-0.02em] text-white mb-4 sm:mb-5 drop-shadow-sm">Brilla<br />sin esfuerzo</h1>
+
+        <!-- Editorial Description -->
+        <p class="text-white/75 text-xs sm:text-[13.5px] leading-[1.68] max-w-[360px] font-normal mb-7 sm:mb-8">No es solo una pieza de mesa. Es estaño trabajado a mano en La Paz, hecho para durar.</p>
+
+        <!-- CTA Pill Button -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="addCurrentToCart()" class="group bg-white hover:bg-neutral-100 text-[#06101e] font-semibold text-xs sm:text-[13px] px-6 py-3 sm:py-3.5 rounded-full inline-flex items-center gap-2.5 shadow-[0_10px_25px_rgba(3,10,20,0.28)] transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]">
+            <span>Ver pieza</span>
+            <i class="fa-solid fa-chevron-right text-[10px] transition-transform duration-300 group-hover:translate-x-1"></i>
+          </button>
+
+          <button onclick="openModal('lookbook')" class="glass-circle-btn text-white/90 hover:text-white font-medium text-xs px-4 py-3 sm:py-3.5 rounded-full inline-flex items-center gap-2">
+            <i class="fa-regular fa-images text-xs"></i>
+            <span>Colección</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER SPACER + BOTTOM CAPTION -->
+    <section class="w-full lg:w-[36%] flex flex-col items-center justify-end min-h-[260px] sm:min-h-[340px] lg:min-h-[520px] pointer-events-none">
+      <p class="text-center text-white/85 text-sm sm:text-[15px] font-normal leading-[1.35] tracking-[0.01em] drop-shadow-md mt-auto pb-1">Artesanía,<br />con identidad</p>
+    </section>
+
+    <!-- RIGHT COLUMN: Price & Size Selector -->
+    <section class="w-full lg:w-[27%] flex flex-row lg:flex-col items-center lg:items-end justify-between lg:justify-center pointer-events-auto mt-4 lg:mt-0 pb-14 lg:pb-12">
+      <!-- Price Display -->
+      <div class="text-left lg:text-right mb-0 lg:mb-6">
+        <div id="price-current" class="text-3xl sm:text-[38px] font-medium tracking-tight text-white leading-none">Bs 75</div>
+        <div id="price-old" class="text-xl sm:text-[26px] font-light text-white/55 line-through decoration-white/70 decoration-2 mt-1">Bs 99</div>
+      </div>
+
+      <!-- Size Selector -->
+      <div class="flex flex-col items-end">
+        <span class="text-white/80 text-xs sm:text-[13px] font-normal mb-3 tracking-wide">Elige la cantidad:</span>
+        <div class="flex items-center gap-2.5" role="radiogroup" aria-label="Choose your size">
+          <button type="button" onclick="selectSize('36')" data-size="36" class="size-btn w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#06101e] font-semibold text-xs sm:text-[13px] flex items-center justify-center shadow-md transition-all duration-200">
+            36
+          </button>
+          <button type="button" onclick="selectSize('38')" data-size="38" class="size-btn w-10 h-10 sm:w-11 sm:h-11 rounded-full glass-circle-btn text-white/90 font-medium text-xs sm:text-[13px] flex items-center justify-center transition-all duration-200">
+            38
+          </button>
+          <button type="button" onclick="selectSize('40')" data-size="40" class="size-btn w-10 h-10 sm:w-11 sm:h-11 rounded-full glass-circle-btn text-white/90 font-medium text-xs sm:text-[13px] flex items-center justify-center transition-all duration-200">
+            40
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       BOTTOM FOOTER BAR: Social Icons & Next Preview Hint
+  ========================================================== -->
+  <footer class="relative z-40 w-full max-w-[1440px] mx-auto px-6 sm:px-12 pb-5 sm:pb-7 flex items-center justify-between pointer-events-none">
+    <!-- Bottom Left Social Icons matching screenshot -->
+    <div class="flex items-center gap-5 text-white/75 pointer-events-auto">
+      <a href="#instagram" onclick="showToast('Opening @JacketMasters on Instagram')" aria-label="Instagram" class="hover:text-white transition-colors text-sm">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="#facebook" onclick="showToast('Opening La Cumbre on Facebook')" aria-label="Facebook" class="hover:text-white transition-colors text-sm">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+      <a href="#dribbble" onclick="showToast('Opening La Cumbre Design Showcase')" aria-label="Dribbble" class="hover:text-white transition-colors text-sm">
+        <i class="fa-brands fa-dribbble"></i>
+      </a>
+      <a href="#behance" onclick="showToast('Opening La Cumbre Lookbook on Behance')" aria-label="Behance" class="hover:text-white transition-colors text-sm">
+        <i class="fa-brands fa-behance"></i>
+      </a>
+    </div>
+
+    <!-- Subtle label beside the floating bottom-right mini jacket -->
+    <div class="pr-16 sm:pr-20 pointer-events-auto">
+      <button onclick="nextSlide()" class="text-[11px] uppercase tracking-[0.14em] text-white/55 hover:text-white transition-colors flex items-center gap-1.5">
+        <span id="next-label">Siguiente: Bandeja martillada</span>
+        <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       RICH VISUAL MODAL: ALL PRODUCTS / LOOKBOOK / ABOUT / CONTACT
+       (Features high-resolution fashion photography gallery)
+  ========================================================== -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-md transition-opacity duration-300">
+    <div class="relative w-full max-w-5xl max-h-[88vh] overflow-y-auto rounded-3xl bg-[#06101e]/95 border border-white/15 shadow-2xl p-6 sm:p-8 text-white">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-7 h-7 bg-white rounded flex items-center justify-center">
+            <span class="text-[#06101e] font-extrabold text-xs brand-serif">JM</span>
+          </div>
+          <h2 id="modal-title" class="text-lg sm:text-xl font-bold tracking-wide uppercase">TODOS LOS PRODUCTOS</h2>
+        </div>
+        <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Dynamic Body -->
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SHOPPING CART SLIDE-OVER DRAWER
+  ========================================================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-[#06101d] border-l border-white/15 h-full flex flex-col justify-between p-6 shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <h3 class="text-base font-bold uppercase tracking-wider">Tu pedido (<span id="drawer-count">0</span>)</h3>
+          <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+
+        <div id="cart-items-list" class="mt-5 space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+          <!-- Cart items injected via JS -->
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-4">
+        <div class="flex items-center justify-between text-sm mb-4">
+          <span class="text-white/70">Subtotal</span>
+          <span id="cart-subtotal" class="text-xl font-bold">$0</span>
+        </div>
+        <button onclick="checkoutCart()" class="w-full py-3.5 rounded-full bg-white text-[#06101e] font-semibold text-sm hover:bg-neutral-200 transition-colors">Ir a pagar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+  ========================================================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-white text-[#06101e] px-5 py-2.5 rounded-full shadow-2xl font-medium text-xs sm:text-sm flex items-center gap-2.5">
+      <i class="fa-solid fa-circle-check text-emerald-600"></i>
+      <span id="toast-message">Agregado al pedido</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC & PHOTOREALISTIC JACKET RENDERER
+  ========================================================== -->
+  <script>
+    /**
+     * Product Data matching the 3 exact states in the reference screenshots:
+     * 0: Plato lijado Glossy Puffer (Warm Brown Background)
+     * 1: Glacier Bandeja Puffer (Sleek Charcoal Slate Background)
+     * 2: Crimson Lacquer Red Puffer (Deep Lapicero Background)
+     */
+    const PRODUCTS = [
+      {
+        id: 0,
+        code: '01 / ESTAÑO PULIDO',
+        name: 'Plato de 20 cm lijado',
+        shortName: 'Plato lijado',
+        price: 149,
+        oldPrice: 199,
+        bgId: 'bg-0',
+        palette: {
+          baseDark: '#050f1c',
+          baseMid: '#091628',
+          baseLight: '#122843',
+          specular: '#fffaf0',
+          specularOpacity: 0.42,
+          seam: '#040d19',
+          lining: '#061220',
+          zipper: '#2b4360'
+        },
+        photo: '/img/galeria/estano-lingotes.jpg'
+      },
+      {
+        id: 1,
+        code: '02 / BANDEJA MARTILLADA',
+        name: 'Bandeja martillada con asas',
+        shortName: 'Bandeja',
+        price: 149,
+        oldPrice: 199,
+        bgId: 'bg-1',
+        palette: {
+          baseDark: '#8291a5',
+          baseMid: '#dadde0',
+          baseLight: '#f9f3e8',
+          specular: '#fffaf0',
+          specularOpacity: 0.78,
+          seam: '#485d78',
+          lining: '#aeb8c7',
+          zipper: '#667890'
+        },
+        photo: '/img/galeria/ferreteria-metales.jpg'
+      },
+      {
+        id: 2,
+        code: '03 / LAPICERO CON ESCUDO',
+        name: 'Lapicero con escudo de Bolivia',
+        shortName: 'Lapicero',
+        price: 149,
+        oldPrice: 199,
+        bgId: 'bg-2',
+        palette: {
+          baseDark: '#09182a',
+          baseMid: '#a58348',
+          baseLight: '#cead73',
+          specular: '#e6d0a4',
+          specularOpacity: 0.56,
+          seam: '#071322',
+          lining: '#0c1c32',
+          zipper: '#c6a368'
+        },
+        photo: '/img/galeria/envios-cajas.jpg'
+      }
+    ];
+
+    // Extra editorial fashion imagery for the Lookbook / All Products gallery
+    const LOOKBOOK_GALLERY = [
+      {
+        title: 'Plato lijado de 20 cm',
+        tag: 'MÁS VENDIDO • Bs 75',
+        colorIndex: 0,
+        img: '/img/galeria/envios-camion.jpg',
+        desc: 'Estaño trabajado a mano con relieves de la leyenda BOLIVIA.'
+      },
+      {
+        title: 'Bandeja martillada minimalista',
+        tag: 'EDICIÓN LIMITADA • Bs 220',
+        colorIndex: 1,
+        img: '/img/galeria/fundicion-forja-01.jpg',
+        desc: 'Bandeja ovalada con asas laterales y borde en relieve.'
+      },
+      {
+        title: 'Lapicero con escudo',
+        tag: 'NUEVO • Bs 75',
+        colorIndex: 2,
+        img: '/img/galeria/taller-martillado-01.jpg',
+        desc: 'Acabado pulido que destaca en cualquier mesa.'
+      },
+      {
+        title: 'Plato decorativo',
+        tag: 'ARCHIVO • Bs 220',
+        colorIndex: 0,
+        img: '/img/galeria/la-paz-illimani.jpg',
+        desc: 'Pieza resistente con relieves tradicionales trabajados a mano.'
+      },
+      {
+        title: 'Plato lijado de 20 cm',
+        tag: 'COLECCIÓN • Bs 90',
+        colorIndex: 1,
+        img: '/img/galeria/artesano-metal-01.jpg',
+        desc: 'Plato con fondo lijado y relieves de la leyenda BOLIVIA.'
+      },
+      {
+        title: 'Bandeja martillada',
+        tag: 'NUEVO • Bs 110',
+        colorIndex: 2,
+        img: '/img/galeria/pulido-esmeril-01.jpg',
+        desc: 'Lapicero con dos tubos y escena de carreta con palmeras.'
+      }
+    ];
+
+    let currentIndex = 0;
+    let selectedSize = '36';
+    let isAnimating = false;
+    let isWishlisted = false;
+    let cart = [];
+
+    /**
+     * Generates a high-detail, sculpted 3D-shaded SVG Puffer Jacket matching
+     * the exact silhouette, funnel collar, 4 puffy horizontal baffles, articulated
+     * sleeves, and studio specular highlights in the 3 reference screenshots.
+     */
+    function buildPhotorealisticJacketSVG(index, p) { const f=['plato-20cm','bandeja-martillada','lapicero-escudo']; return '<img class="w-full h-auto" style="object-fit:contain;filter:drop-shadow(0 18px 24px rgba(3,10,20,.55))" alt="Pieza de estaño de La Cumbre" src="/img/recortes/'+f[index%f.length]+'.png">'; }
+
+    /**
+     * Initializes the 3 jacket SVGs into the stage containers
+     */
+    function initJackets() {
+      PRODUCTS.forEach((product, idx) => {
+        const mount = document.getElementById(`svg-mount-${idx}`);
+        if (mount) {
+          mount.innerHTML = buildPhotorealisticJacketSVG(idx, product.palette);
+        }
+      });
+      syncStageClasses(true);
+    }
+
+    /**
+     * Synchronizes positions of the 3 jackets:
+     * - currentIndex -> 'pos-center'
+     * - nextIndex    -> 'pos-next' (bottom-right preview)
+     * - prevIndex    -> 'pos-exit-topleft' (exited top-left, ready to recycle)
+     */
+    function syncStageClasses(immediate = false) {
+      const total = PRODUCTS.length;
+      const nextIndex = (currentIndex + 1) % total;
+      const prevIndex = (currentIndex - 1 + total) % total;
+
+      PRODUCTS.forEach((_, idx) => {
+        const el = document.getElementById(`jacket-actor-${idx}`);
+        if (!el) return;
+
+        if (immediate) {
+          el.classList.add('no-transition');
+        }
+
+        el.classList.remove('pos-center', 'pos-next', 'pos-exit-topleft');
+
+        if (idx === currentIndex) {
+          el.classList.add('pos-center');
+          el.title = PRODUCTS[idx].name;
+        } else if (idx === nextIndex) {
+          el.classList.add('pos-next');
+          el.title = `Switch to ${PRODUCTS[idx].shortName}`;
+        } else {
+          el.classList.add('pos-exit-topleft');
+          el.title = '';
+        }
+
+        if (immediate) {
+          void el.offsetWidth; // Force reflow
+          el.classList.remove('no-transition');
+        }
+      });
+
+      // Update Background Layers Crossfade
+      PRODUCTS.forEach((prod, idx) => {
+        const bg = document.getElementById(prod.bgId);
+        if (bg) {
+          bg.style.opacity = idx === currentIndex ? '1' : '0';
+        }
+      });
+
+      // Update Text & Pricing Details
+      const activeProduct = PRODUCTS[currentIndex];
+      const upcomingProduct = PRODUCTS[nextIndex];
+      document.getElementById('variant-pill').textContent = activeProduct.code;
+      document.getElementById('price-current').textContent = `Bs ${activeProduct.price}`;
+      document.getElementById('price-old').textContent = `Bs ${activeProduct.oldPrice}`;
+      document.getElementById('next-label').textContent = `Siguiente: ${upcomingProduct.shortName}`;
+    }
+
+    /**
+     * Advances to the next jacket with the exact diagonal swoop seen in the reference images:
+     * 1. Current center jacket flies up & left (`pos-exit-topleft`).
+     * 2. Bottom-right preview jacket swoops into center (`pos-center`).
+     * 3. Previously exited jacket silently teleports to bottom-right (`pos-next`) to queue up!
+     */
+    function nextSlide() {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      const total = PRODUCTS.length;
+      const outgoingIdx = currentIndex;
+      const incomingIdx = (currentIndex + 1) % total;
+      const queuedIdx = (currentIndex + 2) % total;
+
+      const outgoingEl = document.getElementById(`jacket-actor-${outgoingIdx}`);
+      const incomingEl = document.getElementById(`jacket-actor-${incomingIdx}`);
+      const queuedEl = document.getElementById(`jacket-actor-${queuedIdx}`);
+
+      // Instantly park the queued jacket in bottom-right (invisible until incoming moves out of the way)
+      queuedEl.classList.add('no-transition');
+      queuedEl.style.opacity = '0';
+      queuedEl.classList.remove('pos-center', 'pos-exit-topleft');
+      queuedEl.classList.add('pos-next');
+      void queuedEl.offsetWidth;
+      queuedEl.classList.remove('no-transition');
+
+      // Trigger simultaneous diagonal swoop
+      outgoingEl.classList.remove('pos-center', 'pos-next');
+      outgoingEl.classList.add('pos-exit-topleft');
+
+      incomingEl.classList.remove('pos-next', 'pos-exit-topleft');
+      incomingEl.classList.add('pos-center');
+
+      // Fade in the newly queued preview jacket in the bottom-right corner
+      setTimeout(() => {
+        queuedEl.style.opacity = '';
+      }, 280);
+
+      currentIndex = incomingIdx;
+
+      // Crossfade background & update UI labels
+      PRODUCTS.forEach((prod, idx) => {
+        const bg = document.getElementById(prod.bgId);
+        if (bg) bg.style.opacity = idx === currentIndex ? '1' : '0';
+      });
+
+      const nextAfter = (currentIndex + 1) % total;
+      document.getElementById('variant-pill').textContent = PRODUCTS[currentIndex].code;
+      document.getElementById('next-label').textContent = `Siguiente: ${PRODUCTS[nextAfter].shortName}`;
+
+      setTimeout(() => {
+        isAnimating = false;
+      }, 880);
+    }
+
+    /**
+     * Moves backward to the previous jacket
+     */
+    function prevSlide() {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      const total = PRODUCTS.length;
+      const outgoingIdx = currentIndex;
+      const incomingIdx = (currentIndex - 1 + total) % total;
+      const previousPreviewIdx = (currentIndex + 1) % total;
+
+      const outgoingEl = document.getElementById(`jacket-actor-${outgoingIdx}`);
+      const incomingEl = document.getElementById(`jacket-actor-${incomingIdx}`);
+      const prevPreviewEl = document.getElementById(`jacket-actor-${previousPreviewIdx}`);
+
+      // Place incoming jacket at top-left ready to swoop down to center
+      incomingEl.classList.add('no-transition');
+      incomingEl.classList.remove('pos-center', 'pos-next');
+      incomingEl.classList.add('pos-exit-topleft');
+      void incomingEl.offsetWidth;
+      incomingEl.classList.remove('no-transition');
+
+      // Hide old preview
+      prevPreviewEl.style.opacity = '0';
+
+      // Animate incoming down to center, outgoing down-right to preview
+      incomingEl.classList.remove('pos-exit-topleft');
+      incomingEl.classList.add('pos-center');
+
+      outgoingEl.classList.remove('pos-center');
+      outgoingEl.classList.add('pos-next');
+
+      currentIndex = incomingIdx;
+
+      PRODUCTS.forEach((prod, idx) => {
+        const bg = document.getElementById(prod.bgId);
+        if (bg) bg.style.opacity = idx === currentIndex ? '1' : '0';
+      });
+
+      const nextAfter = (currentIndex + 1) % total;
+      document.getElementById('variant-pill').textContent = PRODUCTS[currentIndex].code;
+      document.getElementById('next-label').textContent = `Siguiente: ${PRODUCTS[nextAfter].shortName}`;
+
+      setTimeout(() => {
+        prevPreviewEl.classList.add('no-transition');
+        prevPreviewEl.classList.remove('pos-next', 'pos-center');
+        prevPreviewEl.classList.add('pos-exit-topleft');
+        prevPreviewEl.style.opacity = '';
+        void prevPreviewEl.offsetWidth;
+        prevPreviewEl.classList.remove('no-transition');
+        isAnimating = false;
+      }, 880);
+    }
+
+    /**
+     * Clicking the bottom-right thumbnail advances directly to that jacket
+     */
+    function handleActorClick(clickedIdx) {
+      const nextIdx = (currentIndex + 1) % PRODUCTS.length;
+      if (clickedIdx === nextIdx) {
+        nextSlide();
+      }
+    }
+
+    /**
+     * Jump straight to a specific jacket color from the Lookbook modal
+     */
+    function jumpToProduct(targetIdx) {
+      closeModal();
+      if (targetIdx === currentIndex) return;
+      if (targetIdx === (currentIndex + 1) % PRODUCTS.length) {
+        nextSlide();
+      } else {
+        prevSlide();
+      }
+    }
+
+    /**
+     * Interactive Size Selection (36, 38, 40)
+     */
+    function selectSize(size) {
+      selectedSize = size;
+      document.querySelectorAll('.size-btn').forEach(btn => {
+        if (btn.dataset.size === size) {
+          btn.className = 'size-btn w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-[#06101e] font-semibold text-xs sm:text-[13px] flex items-center justify-center shadow-md transition-all duration-200 scale-105';
+        } else {
+          btn.className = 'size-btn w-10 h-10 sm:w-11 sm:h-11 rounded-full glass-circle-btn text-white/90 font-medium text-xs sm:text-[13px] flex items-center justify-center transition-all duration-200';
+        }
+      });
+    }
+
+    /**
+     * Cart & Wishlist Interactions
+     */
+    function addCurrentToCart() {
+      const product = PRODUCTS[currentIndex];
+      const existing = cart.find(item => item.id === product.id && item.size === selectedSize);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          shortName: product.shortName,
+          price: product.price,
+          size: selectedSize,
+          photo: product.photo,
+          qty: 1
+        });
+      }
+      updateCartUI();
+      showToast(`Agregado ${product.shortName} a tu pedido`);
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const badge = document.getElementById('cart-badge');
+      badge.textContent = totalItems;
+      if (totalItems > 0) {
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      document.getElementById('drawer-count').textContent = totalItems;
+      document.getElementById('cart-subtotal').textContent = `Bs ${subtotal}`;
+
+      const list = document.getElementById('cart-items-list');
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-12 text-white/50 text-sm">
+            <i class="fa-solid fa-bag-shopping text-2xl mb-3 block opacity-50"></i>
+            Your shopping bag is currently empty.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-3">
+          <img src="${item.photo}" alt="Pieza de estaño de La Cumbre" onerror="this.src='/img/sin-imagen.svg'" class="w-16 h-20 object-cover rounded-xl bg-black/40" />
+          <div class="flex-1 min-w-0">
+            <h4 class="text-xs sm:text-sm font-semibold text-white truncate">${item.name}</h4>
+            <p class="text-[11px] text-white/60 mt-0.5">Size: <span class="text-white font-medium">${item.size}</span> • Qty: ${item.qty}</p>
+            <p class="text-sm font-bold text-white mt-1">Bs ${item.price * item.qty}</p>
+          </div>
+          <button onclick="removeCartItem(${idx})" class="text-white/40 hover:text-red-400 p-2 transition-colors" aria-label="Remove item">
+            <i class="fa-solid fa-trash-can text-xs"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function openCartDrawer() {
+      updateCartUI();
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeCartDrawer() {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function checkoutCart() {
+      if (cart.length === 0) {
+        showToast('¡Agrega una pieza a tu pedido primero!');
+        return;
+      }
+      cart = [];
+      updateCartUI();
+      closeCartDrawer();
+      showToast('¡Pedido confirmado! Gracias por elegir La Cumbre.');
+    }
+
+    function toggleWishlist() {
+      isWishlisted = !isWishlisted;
+      const icon = document.getElementById('wishlist-icon');
+      if (isWishlisted) {
+        icon.className = 'fa-solid fa-heart text-red-400 text-xs sm:text-sm';
+        showToast(`Guardado en tus favoritos`);
+      } else {
+        icon.className = 'fa-regular fa-heart text-xs sm:text-sm';
+        showToast('Quitado de favoritos');
+      }
+    }
+
+    /**
+     * Navigation Tabs & Multi-Image Lookbook / All Products Modal
+     */
+    function setActiveNav(tab) {
+      closeModal();
+      showToast('Viendo la colección');
+    }
+
+    function resetToHero(e) {
+      if (e) e.preventDefault();
+      closeModal();
+      closeCartDrawer();
+    }
+
+    function openModal(section) {
+      const modal = document.getElementById('info-modal');
+      const title = document.getElementById('modal-title');
+      const body = document.getElementById('modal-body');
+
+      if (section === 'products' || section === 'lookbook') {
+        title.textContent = section === 'lookbook' ? 'GALERÍA DEL TALLER' : 'TODOS LOS PRODUCTOS — COLECCIÓN DE ESTAÑO';
+        body.innerHTML = `
+          <p class="text-white/70 text-xs sm:text-sm mb-6 max-w-2xl">
+            Explore our complete seasonal outerwear edit. Select any look to preview its colorway on the interactive 3D stage or add directly to your wardrobe.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${LOOKBOOK_GALLERY.map(item => `
+              <div class="group rounded-2xl overflow-hidden bg-white/[0.04] border border-white/10 flex flex-col justify-between transition-all duration-300 hover:border-white/30 hover:-translate-y-1">
+                <div class="relative h-64 overflow-hidden bg-black/40">
+                  <img src="${item.img}" alt="Pieza de estaño de La Cumbre"
+                       onerror="this.src='/img/sin-imagen.svg'"
+                       class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <span class="absolute top-3 left-3 bg-black/65 backdrop-blur-md text-white text-[10px] font-semibold tracking-wider px-3 py-1 rounded-full border border-white/15">
+                    ${item.tag}
+                  </span>
+                </div>
+                <div class="p-4 flex flex-col flex-1 justify-between">
+                  <div>
+                    <h4 class="font-bold text-sm text-white mb-1">${item.title}</h4>
+                    <p class="text-white/65 text-xs leading-relaxed mb-4">${item.desc}</p>
+                  </div>
+                  <button onclick="jumpToProduct(${item.colorIndex})" class="w-full py-2.5 rounded-full bg-white text-[#06101e] font-semibold text-xs hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2">
+                    <span>View Colorway in Studio</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (section === 'about') {
+        title.textContent = 'SOBRE LA CUMBRE';
+        body.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div class="rounded-2xl overflow-hidden h-72 sm:h-80 border border-white/10">
+              <img src="/img/galeria/la-paz-centro.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'"
+                   onerror="this.src='/img/sin-imagen.svg'"
+                   alt="Pieza de estaño de La Cumbre" class="w-full h-full object-cover" />
+            </div>
+            <div class="space-y-4">
+              <span class="text-xs uppercase tracking-[0.16em] text-amber-300/80 font-semibold">OUR CRAFT & PHILOSOPHY</span>
+              <h3 class="text-2xl font-bold leading-snug">Engineered Silhouettes. Weightless Thermal Armor.</h3>
+              <p class="text-white/75 text-xs sm:text-sm leading-relaxed">
+                Born at the intersection of high-fashion tailoring and alpine technical performance, LA CUMBRE creates outerwear that commands attention without effort. Every baffle is precision-filled with ethically sourced 700-fill power down and wrapped in custom Japanese high-luster nylon.
+              </p>
+              <div class="grid grid-cols-3 gap-3 pt-2">
+                <div class="bg-white/5 rounded-xl p-3 border border-white/10 text-center">
+                  <div class="text-lg font-bold text-white">-15°C</div>
+                  <div class="text-[10px] text-white/60 uppercase mt-0.5">Thermal Rating</div>
+                </div>
+                <div class="bg-white/5 rounded-xl p-3 border border-white/10 text-center">
+                  <div class="text-lg font-bold text-white">480g</div>
+                  <div class="text-[10px] text-white/60 uppercase mt-0.5">Featherlight</div>
+                </div>
+                <div class="bg-white/5 rounded-xl p-3 border border-white/10 text-center">
+                  <div class="text-lg font-bold text-white">100%</div>
+                  <div class="text-[10px] text-white/60 uppercase mt-0.5">Water Repellent</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (section === 'contact') {
+        title.textContent = 'ATENCIÓN AL CLIENTE Y TALLER';
+        body.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+              <p class="text-white/75 text-xs sm:text-sm leading-relaxed">
+                Need sizing guidance between 36, 38, and 40 or private showroom appointments? Our styling specialists respond within 2 hours.
+              </p>
+              <div class="space-y-2.5 text-xs sm:text-sm text-white/85">
+                <div class="flex items-center gap-3"><i class="fa-solid fa-location-dot w-4 text-white/60"></i> Via Monte Napoleone 18, Milan • SoHo, NYC</div>
+                <div class="flex items-center gap-3"><i class="fa-solid fa-envelope w-4 text-white/60"></i> concierge@jacketmasters.studio</div>
+                <div class="flex items-center gap-3"><i class="fa-solid fa-phone w-4 text-white/60"></i> +1 (212) 555-0194</div>
+              </div>
+              <div class="rounded-2xl overflow-hidden h-44 border border-white/10 mt-3">
+                <img src="/img/galeria/taller-martillado-02.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'"
+                     onerror="this.src='/img/sin-imagen.svg'"
+                     alt="Pieza de estaño de La Cumbre" class="w-full h-full object-cover" />
+              </div>
+            </div>
+            <form onsubmit="handleContactSubmit(event)" class="space-y-3 bg-white/[0.03] p-5 rounded-2xl border border-white/10">
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-white/60 mb-1">Full Name</label>
+                <input type="text" required placeholder="Alex Mercer" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-white/50" />
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-white/60 mb-1">Email Address</label>
+                <input type="email" required placeholder="correo@ejemplo.com" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-white/50" />
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-white/60 mb-1">Message</label>
+                <textarea rows="3" required placeholder="Consulta por pedidos por mayor, envíos o trabajos a medida..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white focus:outline-none focus:border-white/50"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-full bg-white text-[#06101e] font-semibold text-xs uppercase tracking-wider hover:bg-neutral-200 transition-colors">
+                Send Inquiry
+              </button>
+            </form>
+          </div>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('info-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      closeModal();
+      showToast('¡Consulta recibida! Te responderemos pronto.');
+    }
+
+    /**
+     * Sleek Toast Notification Helper
+     */
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    /**
+     * Keyboard Arrow & Touch Swipe Navigation
+     */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'Escape') {
+        closeModal();
+        closeCartDrawer();
+      }
+    });
+
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 55) {
+        if (diff < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initJackets();
+      updateCartUI();
+    });
+  </script>
+<% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/popup') %><% } %><script>(function(){var guia=location.pathname.indexOf('/p/guia')===0,emb=location.search.indexOf('embed=1')>-1;var m={'ver catálogo':'/tienda','ver la tienda':'/tienda','explorar catálogo':'/tienda','ver catálogo completo':'/tienda','ver todos los productos →':'/tienda','ir al catálogo':'/tienda','ver todo':'/tienda','ver tienda':'/tienda','explorar':'/tienda','descubrir':'/tienda','ver ahora':'/tienda','ver pieza':'/tienda','ir a pagar':'/tienda','ingresar':'/login','crear cuenta':'/registro','suscribirme':'/registro','cómo se hizo este sistema':'/guia','leer más':'/guia','ver el recorrido':'/guia#pasos','ver más':'/guia'};
+document.querySelectorAll('a').forEach(function(a){var h=a.getAttribute('href'),t=(a.textContent||'').trim().toLowerCase();if((h===null||h===''||h==='#'||h==='#!')&&m[t]){a.setAttribute('href',m[t]);h=m[t];}if(emb&&h&&h.charAt(0)!=='#'&&h.indexOf('javascript')!==0)a.target='_top';});
+if(emb)document.querySelectorAll('button').forEach(function(b){var t=(b.textContent||'').trim().toLowerCase();if(!b.onclick&&!b.id&&['ver catálogo','ver la tienda','ir al catálogo','explorar catálogo','ver tienda'].indexOf(t)>-1)b.addEventListener('click',function(){top.location.href='/tienda';});});})();</script></body>
+</html>

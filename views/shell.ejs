@@ -1,0 +1,30 @@
+<%- include('partials/header', { titulo: tab.titulo }) %>
+<style>
+.shell{padding-top:14px}.ruta{font-size:.82rem;color:var(--mut)}.ruta b{color:var(--c)}
+.shell h1{margin:.2em 0 .1em;font-size:clamp(1.7rem,3vw,2.4rem)}.shell .intro{color:var(--mut);max-width:760px;margin:0 0 14px}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.subtabs button{background:var(--bg2);color:var(--tx);border:1px solid var(--lin);padding:9px 20px;border-radius:99px;font:600 .9rem inherit;cursor:pointer;transition:.3s}.subtabs button:hover{border-color:var(--c)}.subtabs button.on{background:var(--c);color:#06101c;border-color:var(--c)}
+.aqui{background:var(--bg2);border-left:4px solid var(--c);padding:10px 14px;border-radius:8px;margin:8px 0 12px;font-size:.92rem}.aqui b{color:var(--c)}
+.marco{border:1px solid var(--lin);border-radius:14px;overflow:hidden;background:#000}.marco iframe{display:block;width:100%;height:calc(100vh - 250px);min-height:560px;border:0}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 30px}
+</style>
+<section class="shell">
+  <div class="ruta"><%= tab.modo === 'guia' ? 'Guía del sistema' : 'La empresa' %> › <b><%= tab.nombre %></b></div>
+  <h1><%= tab.titulo %></h1><p class="intro"><%= tab.intro %></p>
+  <% if (tab.subs.length > 1) { %><div class="subtabs"><% tab.subs.forEach(s => { %><button type="button" data-id="<%= s.id %>"><%= s.nombre %></button><% }) %></div><% } %>
+  <div class="aqui" id="aqui"></div>
+  <div class="marco"><iframe id="vista" title="<%= tab.titulo %>" loading="lazy"></iframe></div>
+  <div class="ctas"><% tab.ctas.forEach(c => { %><a class="btn" href="<%= c.href %>"><%= c.t %></a><% }) %></div>
+</section>
+<script>
+(function () {
+  var subs = <%- JSON.stringify(tab.subs) %>, f = document.getElementById('vista'), a = document.getElementById('aqui'), bs = document.querySelectorAll('.subtabs button');
+  function ir(id) {
+    var s = subs.filter(function (x) { return x.id === id; })[0] || subs[0];
+    f.src = '/p/' + s.vista + '?embed=1'; a.innerHTML = 'Estás viendo: <b>' + s.nombre + '</b>. ' + s.desc;
+    bs.forEach(function (b) { b.classList.toggle('on', b.dataset.id === s.id); }); history.replaceState(null, '', '#' + s.id);
+  }
+  bs.forEach(function (b) { b.onclick = function () { ir(b.dataset.id); }; });
+  ir(location.hash.slice(1));
+})();
+</script>
+<%- include('partials/footer') %>

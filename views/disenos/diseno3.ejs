@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre La Cumbre | Genuine Pewter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #a8864b;
+            --card-pink: #d8bb84;
+            --card-pink-light: #dfc593;
+            --card-pink-pale: #e9d6ae;
+            --card-wine: #0e2138;
+            --card-wine-dark: #0a192d;
+            --text-light: #f7f1e5;
+            --text-dark: #0d1f36;
+            --shadow-soft: 0 15px 30px rgba(7,19,34, 0.35);
+            --shadow-inner: inset 0 2px 5px rgba(255,250,240, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image: radial-gradient(circle at 20% 20%, #b9975c 0%, #947439 100%);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 30px 15px;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Contenedor principal tipo mockup móvil/vertical */
+        .app-wrapper {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            position: relative;
+        }
+
+        /* --- SECCIÓN 1: HEADER & HERO --- */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-pill {
+            flex: 1;
+            background: var(--card-pink);
+            border-radius: 50px;
+            padding: 6px;
+            box-shadow: var(--shadow-soft), var(--shadow-inner);
+            display: flex;
+            align-items: center;
+        }
+
+        .search-inner {
+            width: 100%;
+            border: 1.5px solid rgba(255,250,240, 0.5);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,250,240, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .search-inner:focus-within {
+            background: rgba(255,250,240, 0.2);
+            border-color: #fffaf0;
+        }
+
+        .search-inner input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fffaf0;
+            font-family: inherit;
+            font-size: 0.85rem;
+            width: 100%;
+        }
+
+        .search-inner input::placeholder {
+            color: rgba(255,250,240, 0.85);
+        }
+
+        .top-tab-deco {
+            width: 85px;
+            height: 44px;
+            background: var(--card-pink);
+            border-radius: 20px 20px 0 0;
+            margin-bottom: -18px;
+            box-shadow: var(--shadow-inner);
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--card-pink-pale);
+            text-shadow: 0 4px 10px rgba(3,10,20,0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .brand-logo:hover {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        /* Tarjeta Hero Principal */
+        .hero-card {
+            background: var(--card-pink);
+            border-radius: 32px;
+            padding: 28px 24px 36px;
+            position: relative;
+            box-shadow: var(--shadow-soft), var(--shadow-inner);
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 15px;
+            align-items: center;
+        }
+
+        /* Astronauta 3D flotante superior derecho */
+        .astronaut-3d {
+            position: absolute;
+            top: -38px;
+            right: -12px;
+            width: 105px;
+            z-index: 10;
+            filter: drop-shadow(0 15px 15px rgba(7,19,34, 0.45));
+            animation: floatAstronaut 4.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Columna Izquierda Hero */
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .subtitle-top {
+            font-size: 0.52rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+
+        .title-stack {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 4px 0;
+        }
+
+        .title-bg {
+            font-family: 'Anton', sans-serif;
+            font-size: 3.3rem;
+            line-height: 0.9;
+            letter-spacing: 2px;
+            background: linear-gradient(180deg, #0a192d 10%, #cba86e 90%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 6px rgba(3,10,20,0.2));
+            user-select: none;
+        }
+
+        .title-script {
+            position: absolute;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.3rem;
+            color: #fffaf0;
+            text-shadow: 0 3px 10px rgba(10,25,45, 0.8);
+            transform: rotate(-6deg);
+        }
+
+        .subtitle-bottom {
+            font-size: 0.52rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            opacity: 0.85;
+            margin-top: 4px;
+            margin-bottom: 22px;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-pill {
+            background: var(--card-pink-pale);
+            color: var(--text-dark);
+            border: none;
+            border-radius: 50px;
+            padding: 7px 14px;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(10,25,45, 0.25), inset 0 2px 3px #fffaf0;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-pill:hover {
+            transform: translateY(-3px);
+            background: #fffaf0;
+        }
+
+        .btn-pill:active {
+            transform: translateY(1px);
+        }
+
+        /* Caja oscura derecha "GALAKSI ADALAH..." */
+        .galaxy-def-box {
+            background: var(--card-wine);
+            border-radius: 24px 0 24px 24px;
+            padding: 20px 16px;
+            position: relative;
+            box-shadow: 0 12px 24px rgba(7,19,34, 0.4);
+            margin-top: 10px;
+        }
+
+        /* Pestaña superior derecha de la caja vino */
+        .galaxy-def-box::before {
+            content: '';
+            position: absolute;
+            top: -14px;
+            right: 0;
+            width: 55%;
+            height: 16px;
+            background: var(--card-wine);
+            border-radius: 16px 16px 0 0;
+        }
+
+        .galaxy-def-box h2 {
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            color: #fffaf0;
+        }
+
+        .galaxy-def-box p {
+            font-size: 0.64rem;
+            line-height: 1.5;
+            color: #ecdcb7;
+            font-weight: 400;
+        }
+
+        .deco-square {
+            position: absolute;
+            bottom: 14px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            border: 1.5px solid rgba(255,250,240, 0.25);
+            border-radius: 10px;
+        }
+
+        /* Barra de navegación flotante inferior del Hero */
+        .floating-dock {
+            position: absolute;
+            bottom: -22px;
+            right: 68px;
+            display: flex;
+            gap: 10px;
+            z-index: 15;
+        }
+
+        .dock-item {
+            width: 42px;
+            height: 42px;
+            background: var(--card-pink-pale);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            box-shadow: 0 8px 16px rgba(7,19,34, 0.35), inset 0 2px 4px #fffaf0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .dock-item:hover, .dock-item.active {
+            transform: translateY(-6px) scale(1.08);
+            background: #fffaf0;
+            color: var(--card-wine);
+        }
+
+        /* --- SECCIÓN 2: PENJELASAN SINGKAT --- */
+        .info-section {
+            margin-top: 18px;
+            background: var(--card-pink);
+            border-radius: 32px;
+            padding: 24px 20px 34px;
+            position: relative;
+            box-shadow: var(--shadow-soft), var(--shadow-inner);
+        }
+
+        /* Planeta Saturno 3D */
+        .planet-3d {
+            position: absolute;
+            top: -32px;
+            left: 18px;
+            width: 95px;
+            z-index: 10;
+            filter: drop-shadow(0 12px 15px rgba(7,19,34, 0.4));
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        .section-header-pill {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 18px;
+        }
+
+        .section-header-pill span {
+            border: 1.5px solid rgba(255,250,240, 0.45);
+            border-radius: 50px;
+            padding: 6px 18px;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: rgba(255,250,240, 0.1);
+        }
+
+        .cards-staggered {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            align-items: start;
+            position: relative;
+        }
+
+        .text-bubble {
+            background: var(--card-pink-pale);
+            color: var(--text-dark);
+            border-radius: 22px;
+            padding: 16px;
+            font-size: 0.62rem;
+            line-height: 1.5;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(10,25,45, 0.2), inset 0 2px 4px rgba(255,250,240,0.8);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .text-bubble:hover {
+            transform: translateY(-4px);
+        }
+
+        .bubble-right {
+            margin-top: 38px;
+        }
+
+        /* Astronauta en cohete entre las dos tarjetas */
+        .rocket-rider-3d {
+            position: absolute;
+            top: -22px;
+            left: 44%;
+            width: 82px;
+            z-index: 12;
+            filter: drop-shadow(0 12px 14px rgba(7,19,34, 0.4));
+            animation: floatRider 3.8s ease-in-out infinite;
+        }
+
+        .action-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--card-pink-pale);
+            color: var(--text-dark);
+            padding: 6px 14px;
+            border-radius: 14px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            box-shadow: 0 6px 14px rgba(10,25,45, 0.25), inset 0 2px 3px #fffaf0;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s ease;
+        }
+
+        .action-chip:hover {
+            background: #fffaf0;
+            transform: translateX(4px);
+        }
+
+        .chip-left {
+            margin-top: 10px;
+        }
+
+        .chip-right {
+            position: absolute;
+            top: 4px;
+            right: 8px;
+        }
+
+        /* Botón central GULIR */
+        .gulir-btn {
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-pink);
+            border: 5px solid var(--bg-main);
+            border-radius: 22px;
+            padding: 8px 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            color: #fffaf0;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(7,19,34, 0.4);
+            transition: all 0.3s ease;
+            z-index: 15;
+        }
+
+        .gulir-btn:hover {
+            background: var(--card-pink-light);
+            transform: translateX(-50%) translateY(3px);
+        }
+
+        .gulir-btn svg {
+            animation: bounceDown 1.5s infinite;
+        }
+
+        /* Cohete despegando derecha */
+        .rocket-launch-3d {
+            position: absolute;
+            bottom: -36px;
+            right: 12px;
+            width: 78px;
+            z-index: 14;
+            filter: drop-shadow(0 12px 15px rgba(7,19,34, 0.45));
+            animation: rocketShake 3s ease-in-out infinite;
+        }
+
+        /* --- SECCIÓN 3: GALERÍA ESPACIAL (MUCHAS IMÁGENES) --- */
+        .gallery-section {
+            margin-top: 24px;
+            background: var(--card-pink);
+            border-radius: 32px;
+            padding: 22px 18px 18px;
+            position: relative;
+            box-shadow: var(--shadow-soft), var(--shadow-inner);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.35fr;
+            grid-template-rows: 115px 115px;
+            gap: 12px;
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(7,19,34, 0.35);
+            border: 2px solid rgba(255,250,240, 0.35);
+            cursor: pointer;
+            group: photo;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.15);
+        }
+
+        /* Tarjeta grande de la derecha ocupando 2 filas */
+        .photo-featured {
+            grid-column: 3 / 4;
+            grid-row: 1 / 3;
+            border-radius: 24px;
+        }
+
+        .card-arrow-btn {
+            position: absolute;
+            bottom: 6px;
+            right: 6px;
+            width: 30px;
+            height: 30px;
+            background: var(--card-pink-pale);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            box-shadow: 0 4px 10px rgba(3,10,20, 0.3);
+            transition: all 0.25s ease;
+        }
+
+        .photo-card:hover .card-arrow-btn {
+            background: #fffaf0;
+            transform: scale(1.12);
+        }
+
+        .card-plus-btn {
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            width: 48px;
+            height: 48px;
+            background: var(--card-pink-pale);
+            border: 4px solid var(--card-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            font-weight: 800;
+            box-shadow: 0 6px 15px rgba(3,10,20, 0.35);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .card-plus-btn:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: #fffaf0;
+        }
+
+        /* Galería expandible oculta por defecto */
+        .extra-gallery {
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .extra-gallery.open {
+            display: grid;
+        }
+
+        .extra-gallery .photo-card {
+            height: 95px;
+        }
+
+        .footer-credit {
+            text-align: center;
+            font-size: 0.58rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            opacity: 0.85;
+            margin-top: 16px;
+            font-weight: 600;
+        }
+
+        /* --- MODAL LIGHTBOX --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(6,17,31, 0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-box {
+            background: var(--card-wine);
+            border: 2px solid var(--card-pink);
+            border-radius: 28px;
+            max-width: 400px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(3,10,20,0.6);
+            text-align: center;
+        }
+
+        .modal-box img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .modal-content {
+            padding: 20px;
+        }
+
+        .modal-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--card-pink-pale);
+        }
+
+        .modal-content p {
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: #ecdcb7;
+            margin-bottom: 16px;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes floatAstronaut {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(4deg); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-8deg); }
+            50% { transform: translateY(-8px) rotate(-2deg); }
+        }
+
+        @keyframes floatRider {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(4px, -8px) rotate(5deg); }
+        }
+
+        @keyframes rocketShake {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(4px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<% if (typeof embed !== "undefined" && embed) { %><style>body{padding-top:0!important}</style><% } %></head>
+<body><% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/barra') %><% } %>
+
+    <main class="app-wrapper">
+        
+        <!-- BARRA SUPERIOR DE BÚSQUEDA -->
+        <header class="top-bar">
+            <div class="search-pill">
+                <div class="search-inner">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Galaksi itu apa sih?">
+                </div>
+            </div>
+            <div class="top-tab-deco"></div>
+            <div class="brand-logo" title="Askar Akmil Design">
+                <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+                    <path d="M12 48L28 14H36L20 48H12Z" fill="#e9d6ae"/>
+                    <path d="M28 48L40 22H47L35 48H28Z" fill="#dfc593"/>
+                    <path d="M36 38C44 38 50 42 52 48H36V38Z" fill="#fffaf0"/>
+                </svg>
+            </div>
+        </header>
+
+        <!-- SECCIÓN 1: HERO CARD -->
+        <section class="hero-card">
+            <!-- Ilustración SVG 3D Astronauta -->
+            <div class="astronaut-3d"><img src="/img/recortes/plato-20cm.png" alt="Pieza de estaño de La Cumbre" style="width:100%;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 18px 24px rgba(3,10,20,.55));">
+            </div>
+
+            <div class="hero-left">
+                <span class="subtitle-top">NOSOTROS • TALLER DE ESTAÑO</span>
+                <div class="title-stack">
+                    <h1 class="title-bg">SOBRE</h1>
+                    <span class="title-script">La Cumbre</span>
+                </div>
+                <span class="subtitle-bottom">TALLER ARTESANAL · LA PAZ</span>
+                <div class="auth-buttons">
+                    <button class="btn-pill" onclick="showAlert('Iniciar Sesión')">INGRESAR</button>
+                    <button class="btn-pill" onclick="showAlert('Crear Cuenta')">CREAR CUENTA</button>
+                </div>
+            </div>
+
+            <div class="galaxy-def-box">
+                <h2>LA CUMBRE ES ...</h2>
+                <p>Una microempresa artesanal de Villa Fátima, La Paz, que trabaja el estaño y el plomo para crear platos, bandejas, cálices, candelabros, juegos de té y más.</p>
+            </div>
+
+            <div class="deco-square"></div>
+
+            <!-- Dock de 4 botones -->
+            <nav class="floating-dock">
+                <div class="dock-item active" title="Beranda">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                </div>
+                <div class="dock-item" title="Kategori">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 11h5V5H4v6zm0 7h5v-6H4v6zm6 0h5v-6h-5v6zm6 0h5v-6h-5v6zm-6-7h5V5h-5v6zm6-6v6h5V5h-5z"/></svg>
+                </div>
+                <div class="dock-item" title="Pengaturan">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                </div>
+                <div class="dock-item" title="Profil">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                </div>
+            </nav>
+        </section>
+
+        <!-- SECCIÓN 2: EXPLICACIÓN CORTA -->
+        <section class="info-section" id="infoSection">
+            <!-- Planeta 3D Saturno -->
+            <div class="planet-3d">
+                <svg viewBox="0 0 180 130" fill="none">
+                    <defs>
+                        <radialGradient id="planetBody" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#fffaf0"/>
+                            <stop offset="60%" stop-color="#cdd4df"/>
+                            <stop offset="100%" stop-color="#455b76"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="90" cy="65" rx="82" ry="22" transform="rotate(-18 90 65)" stroke="#e9e6df" stroke-width="14" opacity="0.85"/>
+                    <circle cx="90" cy="65" r="42" fill="url(#planetBody)"/>
+                    <path d="M12 88 C 50 105, 135 78, 168 42" stroke="#f8f1e6" stroke-width="10" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div class="section-header-pill">
+                <span>BREVE HISTORIA DEL TALLER</span>
+            </div>
+
+            <div class="cards-staggered">
+                <!-- Astronauta montado en cohete 3D -->
+                <div class="rocket-rider-3d">
+                    <img src="/img/recortes/lapicero-escudo.png" alt="Pieza de estaño de La Cumbre" style="width:100%;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 18px 24px rgba(3,10,20,.55));">
+                </div>
+
+                <!-- Columna Izquierda -->
+                <div>
+                    <div class="text-bubble">El propietario, Rolando Pablo Quisbert, trabaja solo. Vende por mayor y envía a distintos departamentos y a Perú, Chile y Brasil.</div>
+                    <button class="action-chip chip-left" onclick="toggleMoreText()">
+                        <span>➔</span>Sigue leyendo...</button>
+                </div>
+
+                <!-- Columna Derecha -->
+                <div>
+                    <button class="action-chip chip-right" onclick="scrollToGallery()">
+                        <span>➔</span>Eso es todo.</button>
+                    <div class="text-bubble bubble-right" id="extraTextBubble">El estaño y el plomo se consiguen solo en ferreterías. Las entregas son por pagar y la atención es las 24 horas.</div>
+                </div>
+            </div>
+
+            <!-- Botón central GULIR -->
+            <button class="gulir-btn" onclick="scrollToGallery()">
+                <span>DESLIZA</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+            </button>
+
+            <!-- Cohete 3D despegando abajo derecha -->
+            <div class="rocket-launch-3d"><img src="/img/recortes/bandeja-martillada.png" alt="Pieza de estaño de La Cumbre" style="width:100%;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 18px 24px rgba(3,10,20,.55));">
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: GALERÍA DE IMÁGENES DEL COSMOS -->
+        <section class="gallery-section" id="gallerySection">
+            <div class="gallery-grid">
+                <!-- Imagen 1: Agujero Negro -->
+                <div class="photo-card" onclick="openModal('Lubang Hitam (Black Hole)', 'Wilayah di ruang waktu di mana gravitasi begitu kuat sehingga tidak ada cahaya yang bisa lolos.', '/img/galeria/estano-lingotes.jpg')">
+                    <img src="/img/galeria/ferreteria-metales.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+                    <div class="card-arrow-btn">➔</div>
+                </div>
+
+                <!-- Imagen 2: Vía Láctea -->
+                <div class="photo-card" onclick="openModal('Bima Sakti (Milky Way)', 'Galaksi spiral berbatang yang menjadi rumah bagi Tata Surya dan Bumi kita.', '/img/galeria/envios-cajas.jpg')">
+                    <img src="/img/galeria/envios-camion.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+                    <div class="card-arrow-btn">➔</div>
+                </div>
+
+                <!-- Imagen Destacada (Derecha Grande): Nebulosa y Planetas -->
+                <div class="photo-card photo-featured" onclick="openModal('Nebula & Sistem Planet', 'Awan raksasa debu dan gas di ruang antarbintang tempat lahirnya bintang-bintang baru.', '/img/galeria/fundicion-forja-01.jpg')">
+                    <img src="/img/galeria/taller-martillado-01.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+                </div>
+
+                <!-- Imagen 3: La Luna -->
+                <div class="photo-card" onclick="openModal('Bulan (Satelit Alami)', 'Satu-satunya satelit alami Bumi yang memengaruhi pasang surut air laut.', '/img/galeria/la-paz-illimani.jpg')">
+                    <img src="/img/galeria/artesano-metal-01.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+                    <div class="card-arrow-btn">➔</div>
+                </div>
+
+                <!-- Imagen 4: Cometa -->
+                <div class="photo-card" onclick="openModal('Komet & Bintang Jatuh', 'Benda langit kecil yang mengelilingi Matahari dengan ekor cahaya yang indah.', '/img/galeria/pulido-esmeril-01.jpg')">
+                    <img src="/img/galeria/la-paz-centro.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+                    <div class="card-arrow-btn">➔</div>
+                </div>
+            </div>
+
+            <!-- Botón + para desplegar más imágenes -->
+            <button class="card-plus-btn" id="plusBtn" onclick="toggleExtraPhotos()" title="Ver más imágenes del espacio">+</button>
+
+            <!-- Imágenes extra desplegables -->
+            <div class="extra-gallery" id="extraGallery">
+                <div class="photo-card" onclick="openModal('Galaksi Andromeda', 'Galaksi spiral terdekat dengan Bima Sakti yang dapat dilihat dengan mata telanjang.', '/img/galeria/taller-martillado-02.jpg')">
+                    <img src="/img/galeria/herramientas-taller-01.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+                </div>
+                <div class="photo-card" onclick="openModal('Nebula Orion', 'Salah satu nebula paling terang di langit malam dan tempat pembentukan bintang.', '/img/galeria/atencion-cliente-artesano.jpg')">
+                    <img src="/img/galeria/artesano-taller-bn.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+                </div>
+                <div class="photo-card" onclick="openModal('Supernova', 'Ledakan bintang masif di akhir siklus hidupnya yang memancarkan cahaya luar biasa.', '/img/galeria/la-paz-vista.jpg')">
+                    <img src="/img/galeria/fundicion-forja-02.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-credit">PROYECTO ACADÉMICO · ANÁLISIS Y DISEÑO DE SISTEMAS</footer>
+    </main>
+
+    <!-- MODAL PARA VER IMÁGENES EN DETALLE -->
+    <div class="modal-overlay" id="imageModal" onclick="closeModal()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <img id="modalImg" src="" alt="Pieza de estaño de La Cumbre">
+            <div class="modal-content">
+                <h3 id="modalTitle">Detalle</h3>
+                <p id="modalDesc">Descripción</p>
+                <button class="btn-pill" onclick="closeModal()">CERRAR</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Scroll suave hacia la galería
+        function scrollToGallery() {
+            document.getElementById('gallerySection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Expandir/contraer imágenes extra con el botón "+"
+        function toggleExtraPhotos() {
+            const extra = document.getElementById('extraGallery');
+            const btn = document.getElementById('plusBtn');
+            extra.classList.toggle('open');
+            btn.textContent = extra.classList.contains('open') ? '×' : '+';
+        }
+
+        // Cambiar texto de la tarjeta derecha al pulsar "Lanjutin uy..."
+        let toggled = false;
+        function toggleMoreText() {
+            const bubble = document.getElementById('extraTextBubble');
+            toggled = !toggled;
+            if (toggled) {
+                bubble.innerHTML = "<strong>Fakta Menarik:</strong> Diperkirakan terdapat lebih dari 2 triliun galaksi di alam semesta yang dapat diamati, masing-masing berisi miliaran bintang dan planet!";
+                bubble.style.background = "#fffaf0";
+            } else {
+                bubble.innerHTML = "Galaksi biasanya dikelompokkan dalam gugus galaksi atau supergugus galaksi, yang merupakan struktur terbesar yang dikenal di alam semesta. Galaksi-galaksi ini dapat saling berinteraksi melalui gaya gravitasi, yang dapat menyebabkan pergeseran atau penggabungan galaksi.";
+                bubble.style.background = "var(--card-pink-pale)";
+            }
+        }
+
+        // Modal de imágenes
+        function openModal(title, desc, imgSrc) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDesc').textContent = desc;
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('imageModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').classList.remove('active');
+        }
+
+        // Interacción de botones Login / Buat Akun
+        function showAlert(action) {
+            openModal(
+                action + ' - Tentang Galaksi',
+                'Selamat datang di portal eksplorasi luar angkasa! Fitur ' + action + ' siap digunakan.',
+                '/img/galeria/artesano-metal-02.jpg'
+            );
+        }
+
+        // Activar estado en el dock inferior
+        document.querySelectorAll('.dock-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.dock-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+<% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/popup') %><% } %><script>(function(){var guia=location.pathname.indexOf('/p/guia')===0,emb=location.search.indexOf('embed=1')>-1;var m={'ver catálogo':'/tienda','ver la tienda':'/tienda','explorar catálogo':'/tienda','ver catálogo completo':'/tienda','ver todos los productos →':'/tienda','ir al catálogo':'/tienda','ver todo':'/tienda','ver tienda':'/tienda','explorar':'/tienda','descubrir':'/tienda','ver ahora':'/tienda','ver pieza':'/tienda','ir a pagar':'/tienda','ingresar':'/login','crear cuenta':'/registro','suscribirme':'/registro','cómo se hizo este sistema':'/guia','leer más':'/guia','ver el recorrido':'/guia#pasos','ver más':'/guia'};
+document.querySelectorAll('a').forEach(function(a){var h=a.getAttribute('href'),t=(a.textContent||'').trim().toLowerCase();if((h===null||h===''||h==='#'||h==='#!')&&m[t]){a.setAttribute('href',m[t]);h=m[t];}if(emb&&h&&h.charAt(0)!=='#'&&h.indexOf('javascript')!==0)a.target='_top';});
+if(emb)document.querySelectorAll('button').forEach(function(b){var t=(b.textContent||'').trim().toLowerCase();if(!b.onclick&&!b.id&&['ver catálogo','ver la tienda','ir al catálogo','explorar catálogo','ver tienda'].indexOf(t)>-1)b.addEventListener('click',function(){top.location.href='/tienda';});});})();</script></body>
+</html>

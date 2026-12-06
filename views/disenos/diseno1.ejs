@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cumbre · Genuine Pewter</title>
+  
+  <!-- Fuentes de Google: Playfair Display (Títulos elegantes) y Plus Jakarta Sans (Textos limpios) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Iconos Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-dark: #06101d;
+      --bg-card: #071322;
+      --gold: #d3b47b;
+      --gold-light: #dfc491;
+      --text-white: #fffaf0;
+      --text-muted: #8a99ac;
+      --transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Fondo con patrón sutil topográfico */
+    .why-us-section {
+      width: 100%;
+      padding: 100px 5%;
+      position: relative;
+      background: radial-gradient(circle at 80% 50%, #081626 0%, var(--bg-dark) 65%);
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    /* ================= COLUMNA IZQUIERDA (TEXTO Y CARACTERÍSTICAS) ================= */
+    .content-col {
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 38px;
+      height: 1.5px;
+      background-color: var(--gold);
+      display: inline-block;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 22px;
+      color: var(--text-white);
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 490px;
+      margin-bottom: 40px;
+    }
+
+    /* Cuadrícula de características */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px 30px;
+      margin-bottom: 45px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: var(--transition);
+    }
+
+    .feature-item:hover {
+      transform: translateX(6px);
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: rgba(211,180,123, 0.08);
+      border: 1px solid rgba(211,180,123, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .feature-item:hover .feature-icon {
+      background: var(--gold);
+      color: var(--bg-dark);
+      box-shadow: 0 0 18px rgba(211,180,123, 0.4);
+    }
+
+    .feature-text {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #f5eee1;
+    }
+
+    /* Botón CTA */
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 30px;
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .btn-outline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(211,180,123, 0.2), transparent);
+      transition: 0.6s;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--gold);
+      color: var(--bg-dark);
+      box-shadow: 0 10px 25px rgba(211,180,123, 0.25);
+    }
+
+    .btn-outline:hover::before {
+      left: 100%;
+    }
+
+    .btn-outline i {
+      transition: transform 0.3s ease;
+    }
+
+    .btn-outline:hover i {
+      transform: translateX(5px);
+    }
+
+    /* ================= COLUMNA DERECHA (COLLAGE DE DIAMANTES) ================= */
+    .collage-col {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 560px;
+    }
+
+    .diamond-wrapper {
+      position: relative;
+      width: 540px;
+      height: 540px;
+    }
+
+    .diamond-card {
+      position: absolute;
+      transform: rotate(45deg);
+      overflow: hidden;
+      border-radius: 18px;
+      border: 3px solid rgba(255,250,240, 0.08);
+      box-shadow: 0 20px 45px rgba(3,10,20, 0.55);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    /* Contrarrotación de la imagen interna para que se vea derecha */
+    .diamond-card img {
+      width: 145%;
+      height: 145%;
+      object-fit: cover;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+      transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+    }
+
+    .diamond-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(211,180,123, 0.25), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .diamond-card:hover {
+      z-index: 10;
+      border-color: var(--gold);
+      box-shadow: 0 25px 55px rgba(3,10,20, 0.75), 0 0 25px rgba(211,180,123, 0.35);
+      transform: rotate(45deg) scale(1.04);
+    }
+
+    .diamond-card:hover img {
+      transform: translate(-50%, -50%) rotate(-45deg) scale(1.08);
+    }
+
+    .diamond-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Posicionamiento exacto de los 4 diamantes como en la imagen */
+    /* 1. Diamante Principal (Arriba - Lago y montaña) */
+    .diamond-top {
+      width: 250px;
+      height: 250px;
+      top: 25px;
+      left: 115px;
+      z-index: 3;
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* 2. Diamante Derecho (Sala de estar de madera) */
+    .diamond-right {
+      width: 215px;
+      height: 215px;
+      top: 175px;
+      right: 12px;
+      z-index: 2;
+      animation: floatSlow 7s ease-in-out infinite 1s;
+    }
+
+    /* 3. Diamante Inferior (Dormitorio acogedor) */
+    .diamond-bottom {
+      width: 195px;
+      height: 195px;
+      bottom: 22px;
+      left: 165px;
+      z-index: 2;
+      animation: floatSlow 6.5s ease-in-out infinite 0.5s;
+    }
+
+    /* 4. Diamante Izquierdo Pequeño (Jacuzzi al atardecer) */
+    .diamond-left {
+      width: 120px;
+      height: 120px;
+      bottom: 95px;
+      left: 35px;
+      z-index: 4;
+      border-radius: 14px;
+      animation: floatSlow 5.5s ease-in-out infinite 1.5s;
+    }
+
+    /* Emblema Central Dorado */
+    .center-badge {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      top: 255px;
+      left: 268px;
+      transform: rotate(45deg);
+      background-color: var(--bg-dark);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(3,10,20, 0.8), 0 0 20px rgba(211,180,123, 0.3);
+      transition: var(--transition);
+    }
+
+    .center-badge-inner {
+      transform: rotate(-45deg);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .center-badge:hover {
+      transform: rotate(45deg) scale(1.12);
+      background-color: var(--gold);
+    }
+
+    .center-badge:hover .center-badge-inner {
+      color: var(--bg-dark);
+    }
+
+    /* ================= ANIMACIONES DE ENTRADA ================= */
+    @keyframes floatSlow {
+      0%, 100% {
+        margin-top: 0px;
+      }
+      50% {
+        margin-top: -10px;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+
+    /* ================= RESPONSIVE DESIGN ================= */
+    @media (max-width: 1080px) {
+      .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 70px;
+      }
+
+      .eyebrow {
+        justify-content: center;
+      }
+
+      .section-desc {
+        margin: 0 auto 40px;
+      }
+
+      .features-grid {
+        max-width: 520px;
+        margin: 0 auto 45px;
+        text-align: left;
+      }
+
+      .diamond-wrapper {
+        transform: scale(0.9);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+        max-width: 280px;
+      }
+
+      .collage-col {
+        min-height: 380px;
+      }
+
+      .diamond-wrapper {
+        transform: scale(0.62);
+        transform-origin: center center;
+      }
+    }
+  </style>
+<% if (typeof embed !== "undefined" && embed) { %><style>body{padding-top:0!important}</style><% } %></head>
+<body><% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/barra') %><% } %>
+
+  <section class="why-us-section">
+    <div class="container">
+      
+      <!-- COLUMNA IZQUIERDA -->
+      <div class="content-col">
+        <span class="eyebrow reveal">POR QUÉ LA CUMBRE</span>
+        
+        <h2 class="section-title reveal delay-1">Todo hecho a mano<br>Tú recibes la calidad</h2>
+        
+        <p class="section-desc reveal delay-2">Desde la fundición hasta el acabado, cada pieza de estaño se trabaja en nuestro taller de La Paz para que tú recibas calidad artesanal.</p>
+
+        <div class="features-grid reveal delay-3">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i data-lucide="key-round" width="18" height="18"></i>
+            </div>
+            <span class="feature-text">Pedidos por mayor</span>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i data-lucide="trending-up" width="18" height="18"></i>
+            </div>
+            <span class="feature-text">Atención 24 horas</span>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i data-lucide="wrench" width="18" height="18"></i>
+            </div>
+            <span class="feature-text">Estaño y plomo</span>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i data-lucide="shield-check" width="18" height="18"></i>
+            </div>
+            <span class="feature-text">Envíos internacionales</span>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i data-lucide="clock" width="18" height="18"></i>
+            </div>
+            <span class="feature-text">Entregas por pagar</span>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i data-lucide="file-bar-chart" width="18" height="18"></i>
+            </div>
+            <span class="feature-text">Hecho a mano</span>
+          </div>
+        </div>
+
+        <div class="reveal delay-4">
+          <a href="#about" class="btn-outline">
+            <span>Ver la tienda</span>
+            <i data-lucide="arrow-right" width="18" height="18"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: COLLAGE EN FORMA DE DIAMANTE -->
+      <div class="collage-col reveal delay-2">
+        <div class="diamond-wrapper">
+          
+          <!-- Imagen Superior: Cabaña frente al lago y montañas -->
+          <div class="diamond-card diamond-top">
+            <img src="/img/galeria/estano-lingotes.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+          </div>
+
+          <!-- Imagen Derecha: Sala de estar rústica con chimenea -->
+          <div class="diamond-card diamond-right">
+            <img src="/img/galeria/ferreteria-metales.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+          </div>
+
+          <!-- Imagen Inferior: Dormitorio cálido de lujo -->
+          <div class="diamond-card diamond-bottom">
+            <img src="/img/galeria/envios-cajas.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+          </div>
+
+          <!-- Imagen Izquierda Pequeña: Jacuzzi exterior al atardecer -->
+          <div class="diamond-card diamond-left">
+            <img src="/img/galeria/envios-camion.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+          </div>
+
+          <!-- Insignia central dorada -->
+          <div class="center-badge" title="Premium Property Care">
+            <div class="center-badge-inner">
+              <i data-lucide="home" width="26" height="26"></i>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    // Inicializar iconos de Lucide
+    lucide.createIcons();
+
+    // Animación de aparición al hacer scroll (Intersection Observer)
+    document.addEventListener("DOMContentLoaded", () => {
+      const reveals = document.querySelectorAll(".reveal");
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          }
+        });
+      }, { threshold: 0.15 });
+
+      reveals.forEach((el) => observer.observe(el));
+    });
+  </script>
+<% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/popup') %><% } %><script>(function(){var guia=location.pathname.indexOf('/p/guia')===0,emb=location.search.indexOf('embed=1')>-1;var m={'ver catálogo':'/tienda','ver la tienda':'/tienda','explorar catálogo':'/tienda','ver catálogo completo':'/tienda','ver todos los productos →':'/tienda','ir al catálogo':'/tienda','ver todo':'/tienda','ver tienda':'/tienda','explorar':'/tienda','descubrir':'/tienda','ver ahora':'/tienda','ver pieza':'/tienda','ir a pagar':'/tienda','ingresar':'/login','crear cuenta':'/registro','suscribirme':'/registro','cómo se hizo este sistema':'/guia','leer más':'/guia','ver el recorrido':'/guia#pasos','ver más':'/guia'};
+document.querySelectorAll('a').forEach(function(a){var h=a.getAttribute('href'),t=(a.textContent||'').trim().toLowerCase();if((h===null||h===''||h==='#'||h==='#!')&&m[t]){a.setAttribute('href',m[t]);h=m[t];}if(emb&&h&&h.charAt(0)!=='#'&&h.indexOf('javascript')!==0)a.target='_top';});
+if(emb)document.querySelectorAll('button').forEach(function(b){var t=(b.textContent||'').trim().toLowerCase();if(!b.onclick&&!b.id&&['ver catálogo','ver la tienda','ir al catálogo','explorar catálogo','ver tienda'].indexOf(t)>-1)b.addEventListener('click',function(){top.location.href='/tienda';});});})();</script></body>
+</html>

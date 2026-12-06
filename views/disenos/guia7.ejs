@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orientado a objetos - Guía La Cumbre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #f8f2e6;
+      --surface-card: #fffaf0;
+      --ink-primary: #061220;
+      --ink-accent: #0c1c32;
+      --ink-muted: #213a58;
+      --gold-warm: #51bfcf;
+      --border-subtle: rgba(6,18,32, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(81,191,207, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(12,28,50, 0.08) 0%, transparent 45%);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.25rem;
+      overflow-x: hidden;
+    }
+
+    /* Contenedor Principal Editorial */
+    .showcase-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    /* Columna Izquierda: Contexto, Selector de Vistas e Información */
+    .editorial-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      animation: fadeSlideRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-accent);
+      font-weight: 600;
+    }
+
+    .badge-tag::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background-color: var(--gold-warm);
+    }
+
+    .editorial-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      line-height: 1.05;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .editorial-title span {
+      font-style: italic;
+      color: var(--gold-warm);
+    }
+
+    .editorial-desc {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      max-width: 48ch;
+    }
+
+    /* Galería de Miniaturas Interactivas (Múltiples Imágenes Reales) */
+    .gallery-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .gallery-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .thumbnails-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+    }
+
+    .thumb-btn {
+      position: relative;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      cursor: pointer;
+      background: #b9e7ee;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(0.2) contrast(1.05);
+      transition: transform 0.5s ease, filter 0.3s ease;
+    }
+
+    .thumb-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(6,18,32, 0.14);
+    }
+
+    .thumb-btn:hover img {
+      transform: scale(1.08);
+      filter: sepia(0);
+    }
+
+    .thumb-btn.active {
+      border-color: var(--gold-warm);
+      box-shadow: 0 10px 22px rgba(81,191,207, 0.25);
+    }
+
+    .thumb-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 0.45rem 0.5rem;
+      background: linear-gradient(to top, rgba(5,14,27, 0.85), transparent);
+      color: #fffaf0;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-align: left;
+    }
+
+    /* Tarjeta Poster Principal (Réplica Exacta + Mejoras) */
+    .poster-stage {
+      position: relative;
+      perspective: 1200px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .poster-card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 3 / 4.25;
+      background-color: var(--surface-card);
+      border-radius: 18px;
+      box-shadow: 
+        0 30px 60px -15px rgba(6,18,32, 0.22),
+        0 0 0 1px rgba(6,18,32, 0.06);
+      overflow: hidden;
+      transition: transform 0.25s ease-out, box-shadow 0.4s ease;
+      transform-style: preserve-3d;
+    }
+
+    /* Contenedor de Tiras Horizontales Escalonadas (Efecto Brush/Torn Exacto de la Imagen) */
+    .shredded-photo-container {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      pointer-events: none;
+    }
+
+    .photo-slice {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateX(var(--start-x, -40px));
+      animation: sliceReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: calc(var(--i) * 28ms);
+      transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-slice-inner {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: calc(100% * var(--total-slices));
+      top: calc(-100% * var(--i));
+      background-size: cover;
+      background-position: center 42%;
+      transition: background-image 0.6s ease, transform 0.8s ease;
+    }
+
+    /* Tinte cálido dorado tipo atardecer en Dubai/metrópoli como en la imagen */
+    .photo-slice-inner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(92,196,211, 0.32) 0%,
+        rgba(58,174,191, 0.22) 55%,
+        rgba(7,20,35, 0.38) 100%
+      );
+      mix-blend-mode: multiply;
+    }
+
+    .poster-card:hover .photo-slice-inner {
+      transform: scale(1.035);
+    }
+
+    /* Letra Vertical "H A P P Y" a la derecha con contorno doble elegante */
+    .vertical-happy {
+      position: absolute;
+      top: 7%;
+      right: 5.5%;
+      bottom: 8%;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .happy-letter {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.35rem, 3.6vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.35px var(--ink-accent);
+      text-shadow: 2px 2px 0px rgba(12,28,50, 0.14);
+      opacity: 0;
+      transform: translateY(-18px);
+      animation: letterDrop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(0.45s + var(--l-idx) * 0.1s);
+      transition: transform 0.35s ease, -webkit-text-stroke-color 0.35s ease;
+    }
+
+    .poster-card:hover .happy-letter {
+      -webkit-text-stroke-color: var(--ink-primary);
+      transform: translateY(0) scale(1.05);
+    }
+
+    /* Bloque Tipográfico Inferior Izquierdo: "A WORLD ARCHITECTURE DAY" */
+    .bottom-left-title {
+      position: absolute;
+      left: 4.5%;
+      bottom: 6.5%;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      column-gap: 0.18rem;
+      pointer-events: none;
+      opacity: 0;
+      animation: titleRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+    }
+
+    .giant-a {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(4.1rem, 6vw, 5.1rem);
+      font-weight: 400;
+      line-height: 0.82;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--ink-primary);
+      grid-row: 1 / 3;
+      transform: translateY(2px);
+    }
+
+    .world-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.35rem, 2vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink-primary);
+      line-height: 1;
+      align-self: end;
+      padding-left: 0.15rem;
+    }
+
+    .architecture-text {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.05rem, 1.65vw, 1.35rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--ink-accent);
+      line-height: 1.05;
+      align-self: start;
+    }
+
+    .day-text {
+      grid-column: 2;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.35rem, 2vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+      line-height: 1;
+      text-align: right;
+      padding-right: 1.4rem;
+      margin-top: 0.15rem;
+    }
+
+    /* Detalle sutil de brillo interactivo al mover el cursor */
+    .glare-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255,250,240, 0.22) 0%,
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .poster-card:hover .glare-overlay {
+      opacity: 1;
+    }
+
+    /* Botón flotante sutil de re-animación */
+    .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      align-self: flex-start;
+      padding: 0.7rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(6,18,32, 0.05);
+    }
+
+    .replay-btn:hover {
+      background: var(--ink-primary);
+      color: #fffaf0;
+      transform: translateY(-2px);
+    }
+
+    /* Animaciones Keyframes */
+    @keyframes sliceReveal {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes letterDrop {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes titleRise {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeSlideRight {
+      from {
+        opacity: 0;
+        transform: translateX(-24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .showcase-wrapper {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        max-width: 520px;
+      }
+
+      .editorial-info {
+        order: 2;
+        text-align: center;
+        align-items: center;
+      }
+
+      .badge-tag::before {
+        display: none;
+      }
+
+      .replay-btn {
+        align-self: center;
+      }
+    }
+  </style>
+<% if (typeof embed !== "undefined" && embed) { %><style>body{padding-top:0!important}</style><% } %></head>
+<body><% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/barra') %><% } %>
+
+  <main class="showcase-wrapper">
+    <!-- Columna Editorial & Galería de Múltiples Imágenes Reales -->
+    <section class="editorial-info">
+      <div class="badge-tag">Edición UML • Orientado a objetos</div>
+      <h1 class="editorial-title">Modelos que definen el<span>sistema de objetos</span>
+      </h1>
+      <p class="editorial-desc">Explora los diagramas UML del sistema La Cumbre.</p>
+
+      <div class="gallery-selector">
+        <span class="gallery-label">Selecciona un diagrama</span>
+        <div class="thumbnails-grid" id="thumbGrid">
+          <button class="thumb-btn active" data-img="/diagramas/casos_uso.svg" aria-label="01. Casos de uso"><img src="/diagramas/casos_uso.svg" alt="01. Casos de uso"><span class="thumb-caption">01. Casos de uso</span></button>
+
+          <button class="thumb-btn" data-img="/diagramas/clases.svg" aria-label="02. Clases"><img src="/diagramas/clases.svg" alt="02. Clases"><span class="thumb-caption">02. Clases</span></button>
+
+          <button class="thumb-btn" data-img="/diagramas/secuencia_compra.svg" aria-label="03. Secuencia"><img src="/diagramas/secuencia_compra.svg" alt="03. Secuencia"><span class="thumb-caption">03. Secuencia</span></button>
+
+          <button class="thumb-btn" data-img="/diagramas/estados_pedido.svg" aria-label="04. Estados"><img src="/diagramas/estados_pedido.svg" alt="04. Estados"><span class="thumb-caption">04. Estados</span></button>
+        </div>
+      </div>
+
+      <button class="replay-btn" id="replayAnimBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>Reproducir animación de trazos</button>
+    </section>
+
+    <!-- Columna Derecha: Póster Fiel a la Imagen -->
+    <section class="poster-stage">
+      <article class="poster-card" id="posterCard">
+        <!-- Tiras recortadas dinámicamente -->
+        <div class="shredded-photo-container" id="slicesContainer"></div>
+
+        <!-- Texto Vertical "H A P P Y" -->
+        <div class="vertical-happy" aria-label="HAPPY">
+          <span class="happy-letter" style="--l-idx: 0">H</span>
+          <span class="happy-letter" style="--l-idx: 1">A</span>
+          <span class="happy-letter" style="--l-idx: 2">P</span>
+          <span class="happy-letter" style="--l-idx: 3">P</span>
+          <span class="happy-letter" style="--l-idx: 4">Y</span>
+        </div>
+
+        <!-- Tipografía Inferior Izquierda "A WORLD ARCHITECTURE DAY" -->
+        <div class="bottom-left-title">
+          <span class="giant-a">A</span>
+          <span class="world-text">LA</span>
+          <span class="architecture-text">CUMBRE</span>
+          <span class="day-text">UML</span>
+        </div>
+
+        <!-- Brillo interactivo 3D -->
+        <div class="glare-overlay"></div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // Perfil exacto de recorte horizontal [izquierda%, derecha%] replicando la silueta de la imagen
+    const sliceBounds = [
+      [0, 44], [0, 38], [0, 52], [0, 47], [0, 57], [0, 53],
+      [0, 68], [0, 63], [0, 74], [0, 45], [0, 78], [0, 81],
+      [0, 86], [0, 83], [0, 88], [0, 81], [0, 84], [0, 78],
+      [0, 81], [0, 79], [0, 83], [0, 76], [2, 82], [5, 79],
+      [4, 83], [14, 79], [8, 86], [12, 81], [15, 85], [13, 81],
+      [14, 84], [13, 79], [28, 83], [27, 81], [31, 86], [29, 82],
+      [35, 85], [44, 83], [48, 88], [46, 84], [49, 86], [51, 82]
+    ];
+
+    const slicesContainer = document.getElementById('slicesContainer');
+    const posterCard = document.getElementById('posterCard');
+    const thumbButtons = document.querySelectorAll('.thumb-btn');
+    const replayAnimBtn = document.getElementById('replayAnimBtn');
+
+    let currentImageUrl = thumbButtons[0].dataset.img;
+
+    function buildSlices(imageUrl) {
+      slicesContainer.innerHTML = '';
+      const total = sliceBounds.length;
+
+      sliceBounds.forEach(([leftPct, rightPct], index) => {
+        const slice = document.createElement('div');
+        slice.className = 'photo-slice';
+        slice.style.setProperty('--i', index);
+        slice.style.setProperty('--total-slices', total);
+        slice.style.setProperty('--start-x', index % 2 === 0 ? '-45px' : '45px');
+
+        // Recorte poligonal con ligera inclinación orgánica como trazos de pincel/papel rasgado
+        const skew = (index % 3 - 1) * 0.8;
+        const topL = Math.max(0, leftPct);
+        const botL = Math.max(0, leftPct + skew);
+        const topR = Math.min(100, rightPct);
+        const botR = Math.min(100, rightPct - skew);
+
+        slice.style.clipPath = `polygon(${topL}% 0%, ${topR}% 0%, ${botR}% 102%, ${botL}% 102%)`;
+
+        const inner = document.createElement('div');
+        inner.className = 'photo-slice-inner';
+        inner.style.backgroundImage = `url('${imageUrl}')`;
+
+        slice.appendChild(inner);
+        slicesContainer.appendChild(slice);
+      });
+    }
+
+    // Cambio de imágenes desde la galería
+    thumbButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        thumbButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentImageUrl = btn.dataset.img;
+        buildSlices(currentImageUrl);
+      });
+    });
+
+    // Botón para volver a disparar la animación de entrada
+    replayAnimBtn.addEventListener('click', () => {
+      buildSlices(currentImageUrl);
+      const letters = document.querySelectorAll('.happy-letter');
+      letters.forEach(letter => {
+        letter.style.animation = 'none';
+        void letter.offsetWidth;
+        letter.style.animation = '';
+      });
+    });
+
+    // Efecto Tilt 3D suave e iluminación dinámica al mover el ratón sobre el póster
+    posterCard.addEventListener('mousemove', (e) => {
+      const rect = posterCard.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = ((y - centerY) / centerY) * -5;
+      const rotateY = ((x - centerX) / centerX) * 5;
+
+      posterCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      posterCard.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+      posterCard.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+    });
+
+    posterCard.addEventListener('mouseleave', () => {
+      posterCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+
+    // Inicializar
+    buildSlices(currentImageUrl);
+  </script>
+<% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/popup') %><% } %><script>(function(){var guia=location.pathname.indexOf('/p/guia')===0,emb=location.search.indexOf('embed=1')>-1;var m={'ver catálogo':'/tienda','ver la tienda':'/tienda','explorar catálogo':'/tienda','ver catálogo completo':'/tienda','ver todos los productos →':'/tienda','ir al catálogo':'/tienda','ver todo':'/tienda','ver tienda':'/tienda','explorar':'/tienda','descubrir':'/tienda','ver ahora':'/tienda','ver pieza':'/tienda','ir a pagar':'/tienda','ingresar':'/login','crear cuenta':'/registro','suscribirme':'/registro','cómo se hizo este sistema':'/guia','leer más':'/guia','ver el recorrido':'/guia#pasos','ver más':'/guia'};
+document.querySelectorAll('a').forEach(function(a){var h=a.getAttribute('href'),t=(a.textContent||'').trim().toLowerCase();if((h===null||h===''||h==='#'||h==='#!')&&m[t]){a.setAttribute('href',m[t]);h=m[t];}if(emb&&h&&h.charAt(0)!=='#'&&h.indexOf('javascript')!==0)a.target='_top';});
+if(emb)document.querySelectorAll('button').forEach(function(b){var t=(b.textContent||'').trim().toLowerCase();if(!b.onclick&&!b.id&&['ver catálogo','ver la tienda','ir al catálogo','explorar catálogo','ver tienda'].indexOf(t)>-1)b.addEventListener('click',function(){top.location.href='/tienda';});});})();</script></body>
+</html>

@@ -1,0 +1,15 @@
+<%- include('partials/header', { titulo: 'Videos de la guía' }) %>
+<style>.v-intro{max-width:760px;color:var(--mut)}.equipo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:14px 0 40px}.equipo div{background:var(--bg2);border:1px solid var(--lin);border-radius:12px;padding:14px 16px}.equipo b{display:block}.equipo small{color:#3fb8c9}</style>
+<div class="ruta" style="font-size:.82rem;color:var(--mut)">Guía del sistema › <b style="color:#3fb8c9">Videos</b></div>
+<h1>Videos: cómo se hace cada diagrama</h1>
+<p class="v-intro">Cada integrante del equipo explica, en 2 o 3 minutos, el diagrama que le tocó. Mira primero el video y después abre el diagrama en las pestañas <a href="/guia/estructurado">Análisis estructurado</a> y <a href="/guia/objetos">Orientado a objetos</a>.</p>
+<div class="videos"><% videos.forEach((v, i) => { %>
+  <article class="video"><div class="marco-video">
+    <% if (v.youtube && /^[\w-]{6,20}$/.test(v.youtube)) { %><iframe src="https://www.youtube-nocookie.com/embed/<%= v.youtube %>" title="<%= v.titulo %>" loading="lazy" allowfullscreen></iframe>
+    <% } else { %><div class="pronto"><b>Video <%= i + 1 %></b><span>Próximamente</span></div><% } %></div>
+    <h3><%= v.titulo %></h3><small>Explica: <%= v.integrante %></small><p><%= v.descripcion %></p></article>
+<% }) %></div>
+<h2 style="margin-top:40px">Quién explica cada video</h2>
+<p class="v-intro">El equipo de La Cumbre, ordenado por apellido. Cada nombre se asocia a los videos que le tocaron cuando se asignen en <code>data/videos.js</code>.</p>
+<div class="equipo"><% ['Mamani Morales Ivar Mijail','Pocoata Quispe Carlos Daniel','Quisbert Flores Guillermo Miguel','Quispe Flores Amy Rizel','Yujra Poma Joel Antony'].forEach(n => { %><div><b><%= n %></b><small><%= n.indexOf('Pocoata') === 0 ? 'Encargado del equipo' : 'Integrante' %></small></div><% }) %></div>
+<%- include('partials/footer') %>

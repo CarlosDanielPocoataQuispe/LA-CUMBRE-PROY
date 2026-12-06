@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Cumbre — Taller de estaño</title>
+  <!-- Tailwind CSS para utilidades responsivas y estructura -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías Google Fonts: Montserrat & Cormorant Garamond para estética cálida y moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES Y ESTILOS BASE (PALETA LA CUMBRE EXACTA DE LA IMAGEN)
+       ========================================================================== */
+    :root {
+      --bg-espresso: #071423;
+      --bg-espresso-dark: #06101e;
+      --card-glass: rgba(11,27,48, 0.44);
+      --card-border: rgba(221,193,140, 0.14);
+      --cup-backdrop: #4c617b;
+      --accent-sage: #495e78;
+      --accent-sage-hover: #d2b37a;
+      --text-gold: #d6b880;
+      --text-cream: #e9d6ae;
+      --text-muted: #8392a6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-espresso);
+      color: var(--text-cream);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       TEXTURA ORGÁNICA MARMOLADA DE FONDO (COMO EN LA CAPTURA)
+       ========================================================================== */
+    .coffee-marble-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(11,27,47, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 82% 75%, rgba(9,24,42, 0.6) 0%, transparent 52%),
+        radial-gradient(circle at 50% 50%, #081424 0%, #06111f 100%);
+      overflow: hidden;
+    }
+
+    /* Ondas orgánicas SVG superpuestas para replicar las vetas sutiles del fondo */
+    .marble-waves {
+      position: fixed;
+      inset: -10%;
+      width: 120%;
+      height: 120%;
+      z-index: -2;
+      opacity: 0.22;
+      pointer-events: none;
+      animation: slowDrift 28s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowDrift {
+      0% { transform: translate3d(-1.5%, -1%, 0) scale(1.02); }
+      100% { transform: translate3d(1.5%, 1.5%, 0) scale(1.06); }
+    }
+
+    /* ==========================================================================
+       TIPOGRAFÍA GIGANTE DE FONDO "TOP"
+       ========================================================================== */
+    .bg-watermark-top {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(13rem, 33vw, 29rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 0.85;
+      color: rgba(245,239,226, 0.032);
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       GRANOS DE CAFÉ FLOTANTES CON DEPTH-OF-FIELD (DESENFOQUE DE PROFUNDIDAD)
+       ========================================================================== */
+    .floating-bean {
+      position: absolute;
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 18px 24px rgba(4,12,23, 0.72));
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
+
+    .bean-blur-sm {
+      filter: blur(1.4px) drop-shadow(0 16px 22px rgba(4,12,23, 0.65));
+    }
+
+    .bean-blur-lg {
+      filter: blur(3.2px) drop-shadow(0 20px 28px rgba(4,12,23, 0.75));
+    }
+
+    @keyframes floatBean {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-12px) rotate(calc(var(--rot, 0deg) + 6deg)); }
+    }
+
+    .bean-animate {
+      animation: floatBean var(--dur, 7s) ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       TARJETAS DE PRODUCTO GLASSMORPHISM (TOP 3)
+       ========================================================================== */
+    .product-card {
+      position: relative;
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 96px 22px 24px 22px;
+      box-shadow:
+        0 24px 48px -12px rgba(4,12,24, 0.62),
+        inset 0 1px 0 rgba(246,240,228, 0.09);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+      transform-style: preserve-3d;
+    }
+
+    .product-card:hover {
+      border-color: rgba(221,193,140, 0.32);
+      box-shadow:
+        0 32px 60px -10px rgba(4,12,23, 0.8),
+        inset 0 1px 0 rgba(246,240,228, 0.18);
+    }
+
+    /* Contenedor beige/arena redondeado detrás de cada vaso */
+    .cup-pedestal {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 108px;
+      background: linear-gradient(165deg, #65788f 0%, #364d69 100%);
+      border-radius: 22px;
+      box-shadow: 0 12px 24px rgba(4,13,25, 0.45);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: visible;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .cup-pedestal {
+      transform: translateX(-50%) translateY(-6px);
+    }
+
+    /* Vaso que sobresale por encima del pedestal */
+    .card-cup-svg {
+      width: 92px;
+      height: 146px;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 14px 16px rgba(5,14,26, 0.55));
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .card-cup-svg {
+      transform: translateY(-6px) scale(1.04) rotate(-1.5deg);
+    }
+
+    /* Insignia blanca con rating y estrella dorada (4.9 ★) */
+    .rating-pill {
+      position: absolute;
+      bottom: -9px;
+      right: -12px;
+      background: #fffaf0;
+      color: #071220;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 4px 12px rgba(3,10,20, 0.32);
+      z-index: 4;
+    }
+
+    /* Botón circular "+" verde salvia */
+    .btn-add-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent-sage);
+      color: #081525;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(73,94,120, 0.35);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-add-circle:hover {
+      background: var(--accent-sage-hover);
+      transform: scale(1.12) rotate(90deg);
+      box-shadow: 0 8px 22px rgba(73,94,120, 0.55);
+    }
+
+    .btn-add-circle:active {
+      transform: scale(0.95);
+    }
+
+    /* ==========================================================================
+       SECCIÓN INFERIOR: "LA CUMBRE ES" Y NÚMEROS GIGANTES 1, 2, 3, 4
+       ========================================================================== */
+    .feature-block {
+      position: relative;
+      padding-left: 34px;
+      padding-top: 10px;
+      z-index: 2;
+    }
+
+    .feature-big-num {
+      position: absolute;
+      top: -26px;
+      left: -6px;
+      font-size: 7.4rem;
+      font-weight: 800;
+      line-height: 1;
+      color: rgba(246,239,227, 0.065);
+      user-select: none;
+      pointer-events: none;
+      z-index: -1;
+      transition: color 0.4s ease, transform 0.4s ease;
+    }
+
+    .feature-block:hover .feature-big-num {
+      color: rgba(214,184,128, 0.14);
+      transform: translateY(-4px);
+    }
+
+    /* ==========================================================================
+       VASO CENTRAL HERO CON VAPOR ANIMADO Y PARALAJE 3D
+       ========================================================================== */
+    .hero-cup-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+    }
+
+    .hero-cup-wrapper {
+      position: relative;
+      transition: transform 0.2s ease-out;
+      animation: heroFloat 5.5s ease-in-out infinite;
+      filter: drop-shadow(0 32px 38px rgba(4,12,23, 0.78));
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Ondas de vapor sutiles sobre el vaso central */
+    .steam-container {
+      position: absolute;
+      top: -42px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 55px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    .steam-line {
+      fill: none;
+      stroke: #edddb9;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-dasharray: 45;
+      stroke-dashoffset: 45;
+      animation: steamRise 3.8s ease-in-out infinite;
+    }
+
+    .steam-line:nth-child(2) {
+      animation-delay: 1.2s;
+    }
+
+    .steam-line:nth-child(3) {
+      animation-delay: 2.4s;
+    }
+
+    @keyframes steamRise {
+      0% {
+        stroke-dashoffset: 45;
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      40% {
+        opacity: 0.65;
+      }
+      100% {
+        stroke-dashoffset: -45;
+        opacity: 0;
+        transform: translateY(-16px);
+      }
+    }
+
+    /* Botón píldora "Pedir" */
+    .btn-order-pill {
+      background: linear-gradient(135deg, #576b84 0%, #324965 100%);
+      color: #06111f;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      padding: 13px 54px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255,250,240, 0.22);
+      box-shadow:
+        0 14px 30px rgba(50,73,101, 0.35),
+        inset 0 1px 0 rgba(255,250,240, 0.35);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-order-pill:hover {
+      transform: translateY(-3px) scale(1.03);
+      background: linear-gradient(135deg, #d3b47c 0%, #445a74 100%);
+      box-shadow:
+        0 18px 36px rgba(73,94,120, 0.5),
+        inset 0 1px 0 rgba(255,250,240, 0.45);
+    }
+
+    /* ==========================================================================
+       ANIMACIONES DE ENTRADA AL HACER SCROLL
+       ========================================================================== */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       ESTILOS DE MODALES Y GALERÍA DE IMÁGENES
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4,13,25, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      background: linear-gradient(160deg, #091627 0%, #071220 100%);
+      border: 1px solid rgba(221,193,140, 0.22);
+      border-radius: 26px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 30px 70px rgba(3,10,20, 0.85);
+      transform: scale(0.94) translateY(16px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.active .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06111f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0d2037;
+      border-radius: 99px;
+    }
+  </style>
+<style>.floating-bean,.bean-blur-sm{display:none!important}</style><% if (typeof embed !== "undefined" && embed) { %><style>body{padding-top:0!important}</style><% } %></head>
+<body><% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/barra') %><% } %>
+
+  <!-- ========================================================================
+       CAPA 1: FONDO ORGÁNICO MARMOLADO OSCURO Y GRANOS DE CAFÉ FLOTANTES
+       ======================================================================== -->
+  <div class="coffee-marble-bg"></div>
+
+  <!-- Ondas SVG orgánicas que imitan la textura marmolada del fondo -->
+  <svg class="marble-waves" viewBox="0 0 1440 1200" preserveAspectRatio="none">
+    <defs>
+      <radialGradient id="marbleGlow1" cx="30%" cy="30%" r="60%">
+        <stop offset="0%" stop-color="#957439" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#071423" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="marbleGlow2" cx="75%" cy="70%" r="55%">
+        <stop offset="0%" stop-color="#0d1f36" stop-opacity="0.5" />
+        <stop offset="100%" stop-color="#071423" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <rect width="1440" height="1200" fill="url(#marbleGlow1)" />
+    <rect width="1440" height="1200" fill="url(#marbleGlow2)" />
+    <path d="M-100,220 C240,140 420,390 760,290 C1080,195 1260,360 1560,260" fill="none" stroke="#ae8c51" stroke-width="55" stroke-opacity="0.16" />
+    <path d="M-120,560 C210,680 510,440 840,580 C1150,710 1310,510 1580,620" fill="none" stroke="#050f1c" stroke-width="70" stroke-opacity="0.35" />
+    <path d="M-80,920 C290,820 560,1050 920,910 C1210,795 1360,960 1550,880" fill="none" stroke="#a48348" stroke-width="60" stroke-opacity="0.15" />
+  </svg>
+
+  <!-- Definiciones SVG compartidas para granos de café hiperrealistas -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <radialGradient id="beanGrad" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#937338" />
+        <stop offset="45%" stop-color="#0a182b" />
+        <stop offset="85%" stop-color="#06111f" />
+        <stop offset="100%" stop-color="#050e1a" />
+      </radialGradient>
+      <g id="coffee-bean-graphic">
+        <ellipse cx="50" cy="50" rx="34" ry="46" fill="url(#beanGrad)" />
+        <ellipse cx="38" cy="34" rx="12" ry="20" fill="#b69459" opacity="0.28" transform="rotate(-18 38 34)" />
+        <!-- Surco central orgánico en forma de S -->
+        <path d="M48,7 C41,28 58,46 47,68 C43,77 48,88 51,93" fill="none" stroke="#050e19" stroke-width="5.5" stroke-linecap="round" />
+        <path d="M51,8 C44,29 61,47 50,69" fill="none" stroke="#a58348" stroke-width="1.6" stroke-linecap="round" opacity="0.5" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Granos de café flotantes superiores izquierdos (replicando posición y desenfoque de la foto) -->
+  <div class="floating-bean bean-blur-sm hidden sm:block" data-parallax="0.045" style="top: 12px; left: -24px; width: 78px; --rot: 28deg;">
+    <svg viewBox="0 0 100 100" class="bean-animate" style="--dur: 6.5s;"><use href="#coffee-bean-graphic"/></svg>
+  </div>
+  <div class="floating-bean" data-parallax="0.07" style="top: 105px; left: 14px; width: 92px; --rot: 42deg;">
+    <svg viewBox="0 0 100 100" class="bean-animate" style="--dur: 7.4s;"><use href="#coffee-bean-graphic"/></svg>
+  </div>
+  <div class="floating-bean bean-blur-sm hidden md:block" data-parallax="0.035" style="top: 128px; left: 132px; width: 76px; --rot: -18deg;">
+    <svg viewBox="0 0 100 100" class="bean-animate" style="--dur: 8.1s;"><use href="#coffee-bean-graphic"/></svg>
+  </div>
+  <div class="floating-bean" data-parallax="0.08" style="top: 205px; left: 68px; width: 88px; --rot: -14deg;">
+    <svg viewBox="0 0 100 100" class="bean-animate" style="--dur: 6.8s;"><use href="#coffee-bean-graphic"/></svg>
+  </div>
+  <div class="floating-bean bean-blur-lg" data-parallax="0.055" style="top: 255px; left: -18px; width: 84px; --rot: 65deg;">
+    <svg viewBox="0 0 100 100" class="bean-animate" style="--dur: 7.9s;"><use href="#coffee-bean-graphic"/></svg>
+  </div>
+  <div class="floating-bean" data-parallax="0.065" style="top: 315px; left: 48px; width: 90px; --rot: 38deg;">
+    <svg viewBox="0 0 100 100" class="bean-animate" style="--dur: 6.2s;"><use href="#coffee-bean-graphic"/></svg>
+  </div>
+  <div class="floating-bean hidden sm:block" data-parallax="0.05" style="top: 385px; left: 108px; width: 78px; --rot: 22deg;">
+    <svg viewBox="0 0 100 100" class="bean-animate" style="--dur: 8.5s;"><use href="#coffee-bean-graphic"/></svg>
+  </div>
+
+  <!-- Granos de café flotantes inferiores derechos (replicando composición inferior) -->
+  <div class="floating-bean bean-blur-sm" data-parallax="-0.05" style="bottom: 110px; right: 245px; width: 68px; --rot: -16deg;">
+    <svg viewBox="0 0 100 100" class="bean-animate" style="--dur: 7.2s;"><use href="#coffee-bean-graphic"/></svg>
+  </div>
+  <div class="floating-bean" data-parallax="-0.075" style="bottom: 18px; right: 270px; width: 88px; --rot: -12deg;">
+    <svg viewBox="0 0 100 100" class="bean-animate" style="--dur: 6.7s;"><use href="#coffee-bean-graphic"/></svg>
+  </div>
+  <div class="floating-bean" data-parallax="-0.065" style="bottom: 52px; right: 118px; width: 96px; --rot: 26deg;">
+    <svg viewBox="0 0 100 100" class="bean-animate" style="--dur: 7.8s;"><use href="#coffee-bean-graphic"/></svg>
+  </div>
+  <div class="floating-bean bean-blur-lg hidden sm:block" data-parallax="-0.085" style="bottom: -18px; right: 185px; width: 62px; --rot: 15deg;">
+    <svg viewBox="0 0 100 100" class="bean-animate" style="--dur: 6.1s;"><use href="#coffee-bean-graphic"/></svg>
+  </div>
+  <div class="floating-bean bean-blur-sm" data-parallax="-0.055" style="bottom: -14px; right: 42px; width: 86px; --rot: -28deg;">
+    <svg viewBox="0 0 100 100" class="bean-animate" style="--dur: 8.3s;"><use href="#coffee-bean-graphic"/></svg>
+  </div>
+
+  <!-- Botón flotante discreto del carrito (esquina superior derecha) -->
+  <button id="floatingCartBtn" onclick="openCartModal()"
+    class="fixed top-5 right-5 z-40 flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#09182a]/85 hover:bg-[#0c1c31] border border-[#d6b880]/30 backdrop-blur-md shadow-xl transition-all duration-300 group">
+    <svg class="w-5 h-5 text-[#d6b880] group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+    </svg>
+    <span class="text-xs font-semibold tracking-wide text-[#e9d6ae]">Pedir</span>
+    <span id="cartCountBadge" class="w-5 h-5 rounded-full bg-[#495e78] text-[#06111f] text-[11px] font-extrabold flex items-center justify-center">2</span>
+  </button>
+
+  <!-- ========================================================================
+       CONTENEDOR PRINCIPAL DE LA PÁGINA
+       ======================================================================== -->
+  <main class="relative max-w-[1040px] mx-auto px-5 sm:px-8 pt-16 sm:pt-20 pb-24 z-10">
+
+    <!-- Marca de agua gigante "TOP" detrás de las 3 tarjetas superiores -->
+    <div class="bg-watermark-top" aria-hidden="true">ARRIBA</div>
+
+    <!-- ======================================================================
+         SECCIÓN 1: TOP 3 BEBIDAS (CAPPUCCINO, LATTE, MOCHA)
+         ====================================================================== -->
+    <section aria-label="Piezas más pedidas" class="relative z-10 pt-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-7 max-w-[820px] mx-auto">
+
+        <!-- TARJETA 1: CAPPUCCINO -->
+        <article class="product-card tilt-card reveal-up flex flex-col justify-between text-center" style="transition-delay: 0.05s;">
+          <!-- Pedestal beige + Vaso Plato lijado crema con manga marrón LA CUMBRE -->
+          <div class="cup-pedestal">
+            <img src="/img/recortes/plato-20cm.png" alt="Pieza de estaño de La Cumbre" style="width:100%;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 18px 24px rgba(3,10,20,.55));">
+            <div class="rating-pill">
+              <span>LA CUMBRE</span>
+              <span class="text-[#d1b178] text-xs">★</span>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="text-[20px] font-bold text-[#e8d4ab] tracking-wide mb-2.5">Nuevo</h2>
+            <p class="text-[11.5px] leading-[1.55] text-[#8291a5] max-w-[190px] mx-auto mb-3">Plato lijado</p>
+            <button onclick="openProductDetail('cappuccino')"
+              class="text-[11px] text-[#546881] hover:text-[#dec490] underline underline-offset-4 transition-colors cursor-pointer mb-5">Plato de 20 cm con fondo lijado y relieves</button>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 px-1">
+            <span class="text-[21px] font-bold text-[#e8d4ab]">ver más</span>
+            <button onclick="addToCart('cappuccino')" class="btn-add-circle" aria-label="Agregar Plato lijado">+</button>
+          </div>
+        </article>
+
+        <!-- TARJETA 2: LATTE -->
+        <article class="product-card tilt-card reveal-up flex flex-col justify-between text-center" style="transition-delay: 0.16s;">
+          <!-- Pedestal beige + Vaso Bandeja martillada verde menta pastel con tapa crema y manga LA CUMBRE -->
+          <div class="cup-pedestal">
+            <img src="/img/recortes/bandeja-martillada.png" alt="Pieza de estaño de La Cumbre" style="width:100%;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 18px 24px rgba(3,10,20,.55));">
+            <div class="rating-pill">
+              <span>Bs 75</span>
+              <span class="text-[#d1b178] text-xs">★</span>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="text-[20px] font-bold text-[#e8d4ab] tracking-wide mb-2.5">Bandeja martillada</h2>
+            <p class="text-[11.5px] leading-[1.55] text-[#8291a5] max-w-[180px] mx-auto mb-3">Top</p>
+            <button onclick="openProductDetail('latte')"
+              class="text-[11px] text-[#546881] hover:text-[#dec490] underline underline-offset-4 transition-colors cursor-pointer mb-5">Bandeja martillada</button>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 px-1">
+            <span class="text-[21px] font-bold text-[#e8d4ab]">Bandeja ovalada con asas y borde en relieve</span>
+            <button onclick="addToCart('latte')" class="btn-add-circle" aria-label="Agregar Bandeja martillada">+</button>
+          </div>
+        </article>
+
+        <!-- TARJETA 3: MOCHA -->
+        <article class="product-card tilt-card reveal-up flex flex-col justify-between text-center" style="transition-delay: 0.27s;">
+          <!-- Pedestal beige + Vaso Cervecero de vidrio marrón chocolate oscuro con manga LA CUMBRE -->
+          <div class="cup-pedestal">
+            <img src="/img/recortes/cervecero-vidrio.png" alt="Pieza de estaño de La Cumbre" style="width:100%;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 18px 24px rgba(3,10,20,.55));">
+            <div class="rating-pill">
+              <span>ver más</span>
+              <span class="text-[#d1b178] text-xs">★</span>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="text-[20px] font-bold text-[#e8d4ab] tracking-wide mb-2.5">Bs 220</h2>
+            <p class="text-[11.5px] leading-[1.55] text-[#8291a5] max-w-[205px] mx-auto mb-3">
+              Estaño trabajado a mano con acabado lijado
+            </p>
+            <button onclick="openProductDetail('mocha')"
+              class="text-[11px] text-[#546881] hover:text-[#dec490] underline underline-offset-4 transition-colors cursor-pointer mb-5">Por mayor</button>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 px-1">
+            <span class="text-[21px] font-bold text-[#e8d4ab]">Cervecero de vidrio</span>
+            <button onclick="addToCart('mocha')" class="btn-add-circle" aria-label="Agregar Cervecero de vidrio">+</button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Enlace centrado "Ir al catálogo" -->
+      <div class="text-center mt-8 reveal-up" style="transition-delay: 0.35s;">
+        <button onclick="openMenuGalleryModal()"
+          class="inline-flex items-center gap-2 text-[13px] font-medium text-[#8392a6] hover:text-[#e8d4ab] underline underline-offset-[6px] decoration-[#3a506c] hover:decoration-[#e8d4ab] transition-all cursor-pointer py-2 px-4">
+          <span>Vidrio con soporte y asa de estaño</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 2: "LA CUMBRE ES" (4 CARACTERÍSTICAS + VASO CENTRAL HERO + BOTÓN)
+         ====================================================================== -->
+    <section aria-label="La Cumbre es" class="relative z-10 mt-16 sm:mt-20">
+      <!-- Título centrado "La Cumbre es" -->
+      <h2 class="text-center text-[26px] sm:text-[31px] font-bold tracking-wide text-[#d6b880] mb-12 sm:mb-14 reveal-up">ver más</h2>
+
+      <!-- Grid de 3 columnas en escritorio: Izquierda (1,2) | Centro (Vaso Hero) | Derecha (3,4) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-4 items-center max-w-[960px] mx-auto">
+
+        <!-- COLUMNA IZQUIERDA (Bloques 1 y 2) -->
+        <div class="lg:col-span-4 space-y-12 sm:space-y-14 order-2 lg:order-1">
+          <!-- Característica 1 -->
+          <div class="feature-block reveal-up" style="transition-delay: 0.1s;">
+            <span class="feature-big-num" aria-hidden="true">1</span>
+            <h3 class="text-[17px] sm:text-[18px] font-semibold text-[#e8d4ab] leading-snug mb-3">Bs 95</h3>
+            <p class="text-[12px] leading-[1.68] text-[#8291a5] font-normal">Ir al catálogo</p>
+          </div>
+
+          <!-- Característica 2 -->
+          <div class="feature-block reveal-up" style="transition-delay: 0.22s;">
+            <span class="feature-big-num" aria-hidden="true">2</span>
+            <h3 class="text-[17px] sm:text-[18px] font-semibold text-[#e8d4ab] leading-snug mb-3">LA CUMBRE es<br>Estaño de calidad</h3>
+            <p class="text-[12px] leading-[1.68] text-[#8291a5] font-normal">Trabajamos estaño y plomo, que se consiguen en ferreterías, y los transformamos en piezas de mesa y decoración.</p>
+          </div>
+        </div>
+
+        <!-- COLUMNA CENTRAL: VASO HERO LA CUMBRE MOTEADO + BOTÓN "Pedir" -->
+        <div class="lg:col-span-4 flex flex-col items-center justify-center order-1 lg:order-2 my-4 lg:my-0 reveal-up" style="transition-delay: 0.15s;">
+          <div class="hero-cup-stage" id="heroCupStage">
+            <!-- Vapor animado sutil -->
+            <svg class="steam-container" viewBox="0 0 100 60">
+              <path class="steam-line" d="M30,52 Q22,36 32,22 T28,4" />
+              <path class="steam-line" d="M50,55 Q58,38 48,22 T52,2" />
+              <path class="steam-line" d="M70,52 Q62,36 72,22 T68,4" />
+            </svg>
+
+            <!-- Vaso Central Hiperdetallado LA CUMBRE (Cuerpo crema moteado, manga marrón oscura texturizada y tapa negra) -->
+            <div class="hero-cup-wrapper" id="heroCup3D"><img src="/img/recortes/lapicero-escudo.png" alt="Pieza de estaño de La Cumbre" style="width:100%;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 18px 24px rgba(3,10,20,.55));">
+            </div>
+          </div>
+
+          <!-- Botón píldora "Pedir" -->
+          <button onclick="openCartModal()" class="btn-order-pill mt-6">Oficio artesanal</button>
+        </div>
+
+        <!-- COLUMNA DERECHA (Bloques 3 y 4) -->
+        <div class="lg:col-span-4 space-y-12 sm:space-y-14 order-3">
+          <!-- Característica 3 -->
+          <div class="feature-block reveal-up" style="transition-delay: 0.18s;">
+            <span class="feature-big-num" aria-hidden="true">3</span>
+            <h3 class="text-[17px] sm:text-[18px] font-semibold text-[#e8d4ab] leading-snug mb-3">con identidad boliviana<br>Cada pieza lleva relieves y acabados que se trabajan a mano en el taller de Villa Fátima.</h3>
+            <p class="text-[12px] leading-[1.68] text-[#8291a5] font-normal">CUMB</p>
+          </div>
+
+          <!-- Característica 4 -->
+          <div class="feature-block reveal-up" style="transition-delay: 0.3s;">
+            <span class="feature-big-num" aria-hidden="true">4</span>
+            <h3 class="text-[17px] sm:text-[18px] font-semibold text-[#e8d4ab] leading-snug mb-3">Pedir<br>Atención personalizada</h3>
+            <p class="text-[12px] leading-[1.68] text-[#8291a5] font-normal">para cada cliente</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TIRA VISUAL DISCRETA DE ATMÓSFERA (IMÁGENES REALES DE CAFETERÍA LA CUMBRE)
+         ====================================================================== -->
+    <section aria-label="Ambiente del taller" class="relative z-10 mt-20 pt-10 border-t border-[#d6b880]/15 reveal-up">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-[#d6b880] font-semibold">Aceptamos trabajos a medida: plaquetas, reconocimientos y grabados para tus eventos.</span>
+          <h3 class="text-lg font-bold text-[#e8d4ab]">Taller de un solo</h3>
+        </div>
+        <button onclick="openMenuGalleryModal()" class="text-xs text-[#495e78] hover:text-[#d8bb84] font-semibold transition-colors self-start sm:self-auto">maestro artesano</button>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div onclick="openProductDetail('cappuccino')" class="group relative h-40 rounded-2xl overflow-hidden cursor-pointer border border-[#d6b880]/15 shadow-lg">
+          <img src="/img/galeria/estano-lingotes.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'"
+               onerror="this.src='/img/sin-imagen.svg lijado'"
+               alt="Pieza de estaño de La Cumbre"
+               class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#050f1c]/90 via-transparent to-transparent flex items-end p-3">
+            <span class="text-xs font-semibold text-[#e9d6ae]">Rolando Pablo Quisbert atiende cada pedido de principio a fin.</span>
+          </div>
+        </div>
+
+        <div onclick="openProductDetail('latte')" class="group relative h-40 rounded-2xl overflow-hidden cursor-pointer border border-[#d6b880]/15 shadow-lg">
+          <img src="/img/galeria/ferreteria-metales.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'"
+               onerror="this.src='/img/sin-imagen.svg martillada+Art'"
+               alt="Pieza de estaño de La Cumbre"
+               class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#050f1c]/90 via-transparent to-transparent flex items-end p-3">
+            <span class="text-xs font-semibold text-[#e9d6ae]">Galería del taller</span>
+          </div>
+        </div>
+
+        <div onclick="openProductDetail('mocha')" class="group relative h-40 rounded-2xl overflow-hidden cursor-pointer border border-[#d6b880]/15 shadow-lg">
+          <img src="/img/galeria/envios-cajas.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'"
+               onerror="this.src='/img/sin-imagen.svg de vidrio'"
+               alt="Pieza de estaño de La Cumbre"
+               class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#050f1c]/90 via-transparent to-transparent flex items-end p-3">
+            <span class="text-xs font-semibold text-[#e9d6ae]">Arte en cada detalle</span>
+          </div>
+        </div>
+
+        <div onclick="openMenuGalleryModal()" class="group relative h-40 rounded-2xl overflow-hidden cursor-pointer border border-[#d6b880]/15 shadow-lg">
+          <img src="/img/galeria/envios-camion.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'"
+               onerror="this.src='/img/sin-imagen.svg CUMBRE+Barista'"
+               alt="Pieza de estaño de La Cumbre"
+               class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#050f1c]/90 via-transparent to-transparent flex items-end p-3">
+            <span class="text-xs font-semibold text-[#e9d6ae]">Ver todos los productos →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL 1: DETALLE DE PRODUCTO ("ver más") CON FOTO REAL E INGREDIENTES
+       ======================================================================== -->
+  <div id="productModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'productModal')">
+    <div class="modal-panel p-6 sm:p-8 relative">
+      <button onclick="closeModal('productModal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#0b1b30] hover:bg-[#0f223b] text-[#e9d6ae] flex items-center justify-center transition-colors">
+        ✕
+      </button>
+      <div id="productModalContent" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <!-- Se llena dinámicamente vía JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: MENÚ COMPLETO CON GALERÍA DE IMÁGENES ("Ir al catálogo")
+       ======================================================================== -->
+  <div id="menuModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'menuModal')">
+    <div class="modal-panel p-6 sm:p-8 relative">
+      <div class="flex items-center justify-between border-b border-[#d6b880]/15 pb-4 mb-6">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-[#d6b880] font-semibold">Plato lijado</span>
+          <h3 class="text-2xl font-bold text-[#e9d6ae]">Bandeja martillada</h3>
+        </div>
+        <button onclick="closeModal('menuModal')" class="w-9 h-9 rounded-full bg-[#0b1b30] hover:bg-[#0f223b] text-[#e9d6ae] flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+      <div id="fullMenuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Se llena dinámicamente con 6 bebidas con imágenes reales -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: CARRITO Y PEDIDO INTERACTIVO ("Pedir")
+       ======================================================================== -->
+  <div id="cartModal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'cartModal')">
+    <div class="modal-panel max-w-lg p-6 sm:p-8 relative">
+      <div class="flex items-center justify-between border-b border-[#d6b880]/15 pb-4 mb-5">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-[#495e78] font-semibold">Lapicero con escudo</span>
+          <h3 class="text-xl font-bold text-[#e9d6ae]">Estaño artesanal</h3>
+        </div>
+        <button onclick="closeModal('cartModal')" class="w-9 h-9 rounded-full bg-[#0b1b30] hover:bg-[#0f223b] text-[#e9d6ae] flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <div id="cartItemsList" class="space-y-3 max-h-[45vh] overflow-y-auto pr-1">
+        <!-- Ítems del carrito -->
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-[#d6b880]/15">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm text-[#8291a5]">Lista de productos</span>
+          <span id="cartTotalPrice" class="text-2xl font-bold text-[#e8d4ab]">Catálogo La Cumbre</span>
+        </div>
+
+        <form onsubmit="submitOrder(event)" class="space-y-3">
+          <input type="text" required placeholder="Tu nombre (por ejemplo, Ana)"
+            class="w-full px-4 py-3 rounded-xl bg-[#06111f] border border-[#d6b880]/25 text-sm text-[#e9d6ae] placeholder-[#223b58] focus:outline-none focus:border-[#495e78]" />
+          <div class="grid grid-cols-2 gap-3">
+            <select class="px-3 py-3 rounded-xl bg-[#06111f] border border-[#d6b880]/25 text-xs text-[#e9d6ae] focus:outline-none focus:border-[#495e78]">
+              <option>Pedido rápido</option>
+              <option>Tu pedido La Cumbre</option>
+            </select>
+            <select class="px-3 py-3 rounded-xl bg-[#06111f] border border-[#d6b880]/25 text-xs text-[#e9d6ae] focus:outline-none focus:border-[#495e78]">
+              <option>Total a pagar:</option>
+              <option>Bs 450</option>
+              <option>Envío por pagar</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-order-pill w-full mt-2 text-center">Recojo en el taller</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST FLOTANTE -->
+  <div id="toastNotification"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 z-50 flex items-center gap-3 px-5 py-3 rounded-full bg-[#091728] border border-[#495e78]/50 shadow-2xl transition-all duration-300 pointer-events-none">
+    <span class="w-2.5 h-2.5 rounded-full bg-[#495e78] animate-ping"></span>
+    <span id="toastMessage" class="text-xs sm:text-sm font-medium text-[#e9d6ae]">Plato lijado</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: INTERACTIVIDAD, PARALAJE 3D, CARRITO Y GALERÍA
+       ======================================================================== -->
+  <script>
+    // Catálogo completo con fotografías reales de alta calidad de Unsplash
+    const PRODUCTS = {
+      cappuccino: {
+        id: 'cappuccino',
+        name: 'Plato lijado',
+        price: 120,
+        rating: '4.9',
+        volume: 'Por mayor',
+        calories: 'Hecho a mano',
+        shortDesc: 'Relieves tradicionales y borde en hojas',
+        fullDesc: 'Pieza de estaño trabajada a mano en La Paz.',
+        image: '/img/galeria/fundicion-forja-01.jpg'
+      },
+      latte: {
+        id: 'latte',
+        name: 'Bandeja martillada',
+        price: 140,
+        rating: '5.0',
+        volume: 'Por mayor',
+        calories: 'Hecho a mano',
+        shortDesc: 'Fondo martillado y asas laterales',
+        fullDesc: 'Pieza de estaño trabajada a mano en La Paz.',
+        image: '/img/galeria/taller-martillado-01.jpg'
+      },
+      mocha: {
+        id: 'mocha',
+        name: 'Cervecero de vidrio',
+        price: 140,
+        rating: '4.7',
+        volume: 'Por mayor',
+        calories: 'Hecho a mano',
+        shortDesc: 'Estaño trabajado a mano con acabado lijado',
+        fullDesc: 'Pieza de estaño trabajada a mano en La Paz.',
+        image: '/img/galeria/la-paz-illimani.jpg'
+      },
+      flatwhite: {
+        id: 'flatwhite',
+        name: 'Flat White',
+        price: 150,
+        rating: '4.9',
+        volume: 'Por mayor',
+        calories: 'Hecho a mano',
+        shortDesc: 'Pieza de estaño trabajada a mano en La Paz.',
+        fullDesc: 'Pieza de estaño trabajada a mano en La Paz.',
+        image: '/img/galeria/artesano-metal-01.jpg'
+      },
+      raf: {
+        id: 'raf',
+        name: 'Lavender Raf',
+        price: 170,
+        rating: '5.0',
+        volume: 'Por mayor',
+        calories: 'Hecho a mano',
+        shortDesc: 'Pieza de estaño trabajada a mano en La Paz.',
+        fullDesc: 'Pieza de estaño trabajada a mano en La Paz.',
+        image: '/img/galeria/pulido-esmeril-01.jpg'
+      },
+      americano: {
+        id: 'americano',
+        name: 'Americano',
+        price: 100,
+        rating: '4.8',
+        volume: 'Por mayor',
+        calories: 'Hecho a mano',
+        shortDesc: 'Pieza de estaño trabajada a mano en La Paz.',
+        fullDesc: 'Pieza de estaño trabajada a mano en La Paz.',
+        image: '/img/galeria/la-paz-centro.jpg'
+      }
+    };
+
+    // Estado inicial del carrito
+    let cart = {
+      cappuccino: 1,
+      latte: 1
+    };
+
+    // Inicialización al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+      initScrollReveal();
+      initParallaxAndTilt();
+      updateCartUI();
+    });
+
+    // 1. Animaciones de aparición suave al hacer scroll
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    }
+
+    // 2. Efecto Parallax en los granos de café y inclinación 3D en tarjetas y vaso central
+    function initParallaxAndTilt() {
+      const beans = document.querySelectorAll('.floating-bean');
+      const heroCup = document.getElementById('heroCup3D');
+
+      window.addEventListener('mousemove', (e) => {
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+
+        // Mover granos según su profundidad
+        beans.forEach(bean => {
+          const speed = parseFloat(bean.dataset.parallax || 0.05);
+          const x = dx * speed;
+          const y = dy * speed;
+          bean.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        });
+
+        // Rotación 3D sutil del vaso central LA CUMBRE
+        if (heroCup) {
+          const rotY = (dx / cx) * 7;
+          const rotX = -(dy / cy) * 5;
+          heroCup.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+        }
+      });
+
+      // Efecto Tilt 3D interactivo en cada tarjeta superior
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -6;
+          const rotateY = ((x - centerX) / centerX) * 6;
+          card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    }
+
+    // 3. Gestión del Carrito
+    function addToCart(productId) {
+      cart[productId] = (cart[productId] || 0) + 1;
+      updateCartUI();
+      const prod = PRODUCTS[productId];
+      showToast(`«${prod.name}» agregado a tu pedido (+Bs ${prod.price})`);
+    }
+
+    function changeQty(productId, delta) {
+      if (!cart[productId]) return;
+      cart[productId] += delta;
+      if (cart[productId] <= 0) {
+        delete cart[productId];
+      }
+      updateCartUI();
+      renderCartItems();
+    }
+
+    function updateCartUI() {
+      const totalCount = Object.values(cart).reduce((acc, q) => acc + q, 0);
+      const badge = document.getElementById('cartCountBadge');
+      if (badge) {
+        badge.textContent = totalCount;
+      }
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById('cartItemsList');
+      const totalEl = document.getElementById('cartTotalPrice');
+      const entries = Object.entries(cart);
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-[#8291a5]">
+            <p class="text-sm mb-3">Tu pedido está vacío</p>
+            <button onclick="closeModal('cartModal'); openMenuGalleryModal();" class="text-xs text-[#495e78] underline">Elegir del catálogo</button>
+          </div>
+        `;
+        totalEl.textContent = 'Bs 0';
+        return;
+      }
+
+      let totalRub = 0;
+      container.innerHTML = entries.map(([id, qty]) => {
+        const p = PRODUCTS[id];
+        const sum = p.price * qty;
+        totalRub += sum;
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#071423] border border-[#d6b880]/15">
+            <img src="${p.image}" alt="Pieza de estaño de La Cumbre" class="w-14 h-14 rounded-xl object-cover flex-shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h4 class="text-sm font-bold text-[#e9d6ae] truncate">${p.name}</h4>
+              <span class="text-xs text-[#8291a5]">Bs ${p.price} / pieza</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="changeQty('${id}', -1)" class="w-7 h-7 rounded-full bg-[#0a182b] hover:bg-[#0c1d33] text-[#e9d6ae] text-sm font-bold">−</button>
+              <span class="text-sm font-semibold w-5 text-center">${qty}</span>
+              <button onclick="changeQty('${id}', 1)" class="w-7 h-7 rounded-full bg-[#495e78] text-[#06111f] text-sm font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = `Bs ${totalRub}`;
+    }
+
+    // 4. Modales (Detalle de producto, Menú completo y Carrito)
+    function openProductDetail(productId) {
+      const p = PRODUCTS[productId];
+      if (!p) return;
+      const content = document.getElementById('productModalContent');
+      content.innerHTML = `
+        <div class="relative rounded-2xl overflow-hidden h-64 sm:h-72 border border-[#d6b880]/20">
+          <img src="${p.image}" alt="Pieza de estaño de La Cumbre" class="w-full h-full object-cover" />
+          <div class="absolute top-3 left-3 bg-white text-[#071220] text-xs font-bold px-2.5 py-1 rounded-lg shadow">
+            ${p.rating} ★
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-[#d6b880] font-semibold">LA CUMBRE Signature</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-[#e9d6ae] mt-1">${p.name}</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-[#dfc592] leading-relaxed">${p.fullDesc}</p>
+          <div class="flex items-center gap-4 text-xs text-[#8291a5] pt-1">
+            <span class="px-3 py-1.5 rounded-lg bg-[#061220] border border-[#d6b880]/15">Pedido: <strong class="text-[#e9d6ae]">${p.volume}</strong></span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#061220] border border-[#d6b880]/15">Acabado: <strong class="text-[#e9d6ae]">${p.calories}</strong></span>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-[#d6b880]/15">
+            <span class="text-2xl font-bold text-[#e9d6ae]">Bs ${p.price}</span>
+            <button onclick="addToCart('${p.id}'); closeModal('productModal');" class="btn-order-pill !py-3 !px-7">
+              Agregar al pedido
+            </button>
+          </div>
+        </div>
+      `;
+      openModal('productModal');
+    }
+
+    function openMenuGalleryModal() {
+      const grid = document.getElementById('fullMenuGrid');
+      grid.innerHTML = Object.values(PRODUCTS).map(p => `
+        <div class="rounded-2xl bg-[#071322] border border-[#d6b880]/15 overflow-hidden flex flex-col justify-between group hover:border-[#d6b880]/40 transition-all">
+          <div>
+            <div class="relative h-40 overflow-hidden">
+              <img src="${p.image}" alt="Pieza de estaño de La Cumbre" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-2.5 right-2.5 bg-white text-[#071220] text-[11px] font-bold px-2 py-0.5 rounded-md shadow">
+                ${p.rating} ★
+              </span>
+            </div>
+            <div class="p-4">
+              <h4 class="text-base font-bold text-[#e9d6ae] mb-1">${p.name}</h4>
+              <p class="text-[11.5px] text-[#8291a5] leading-relaxed">${p.shortDesc}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 flex items-center justify-between">
+            <span class="text-lg font-bold text-[#e9d6ae]">Bs ${p.price}</span>
+            <button onclick="addToCart('${p.id}')" class="btn-add-circle !w-9 !h-9 !text-lg">+</button>
+          </div>
+        </div>
+      `).join('');
+      openModal('menuModal');
+    }
+
+    function openCartModal() {
+      renderCartItems();
+      openModal('cartModal');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      cart = {};
+      updateCartUI();
+      closeModal('cartModal');
+      showToast('¡Gracias! Tu pedido fue registrado en La Cumbre.');
+    }
+
+    // Toast visual
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+  </script>
+<% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/popup') %><% } %><script>(function(){var guia=location.pathname.indexOf('/p/guia')===0,emb=location.search.indexOf('embed=1')>-1;var m={'ver catálogo':'/tienda','ver la tienda':'/tienda','explorar catálogo':'/tienda','ver catálogo completo':'/tienda','ver todos los productos →':'/tienda','ir al catálogo':'/tienda','ver todo':'/tienda','ver tienda':'/tienda','explorar':'/tienda','descubrir':'/tienda','ver ahora':'/tienda','ver pieza':'/tienda','ir a pagar':'/tienda','ingresar':'/login','crear cuenta':'/registro','suscribirme':'/registro','cómo se hizo este sistema':'/guia','leer más':'/guia','ver el recorrido':'/guia#pasos','ver más':'/guia'};
+document.querySelectorAll('a').forEach(function(a){var h=a.getAttribute('href'),t=(a.textContent||'').trim().toLowerCase();if((h===null||h===''||h==='#'||h==='#!')&&m[t]){a.setAttribute('href',m[t]);h=m[t];}if(emb&&h&&h.charAt(0)!=='#'&&h.indexOf('javascript')!==0)a.target='_top';});
+if(emb)document.querySelectorAll('button').forEach(function(b){var t=(b.textContent||'').trim().toLowerCase();if(!b.onclick&&!b.id&&['ver catálogo','ver la tienda','ir al catálogo','explorar catálogo','ver tienda'].indexOf(t)>-1)b.addEventListener('click',function(){top.location.href='/tienda';});});})();</script></body>
+</html>

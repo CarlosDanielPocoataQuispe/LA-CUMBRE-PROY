@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marco teórico - Guía La Cumbre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #071322;
+      overflow-x: hidden;
+    }
+
+    .infographic-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      background-image: url('/img/galeria/guia-diagrama-flujo.jpg');
+      background-size: cover;
+      background-position: center;
+      transition: background-image 0.8s ease-in-out;
+    }
+
+    .infographic-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(11,26,46, 0.55) 0%,
+        rgba(8,21,37, 0.72) 55%,
+        rgba(6,17,31, 0.92) 55.5%,
+        rgba(5,15,28, 0.96) 100%
+      );
+      backdrop-filter: blur(3px);
+      z-index: 1;
+    }
+
+    .bg-gallery-bar {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      z-index: 10;
+      display: flex;
+      gap: 10px;
+      background: rgba(6,18,32, 0.75);
+      padding: 8px 12px;
+      border-radius: 50px;
+      border: 1px solid rgba(255,250,240, 0.15);
+      backdrop-filter: blur(8px);
+    }
+
+    .bg-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .bg-thumb:hover,
+    .bg-thumb.active {
+      transform: scale(1.15);
+      border-color: #fffaf0;
+    }
+
+    .infographic-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      height: 680px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hub-wrapper {
+      position: relative;
+      width: 390px;
+      height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 5;
+      animation: scaleIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hub-outer-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(255,250,240, 0.16);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 15px 45px rgba(3,10,20, 0.35);
+      animation: pulseHalo 4s infinite ease-in-out;
+    }
+
+    .hub-inner-circle {
+      position: relative;
+      width: 315px;
+      height: 315px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fffaf0 0%, #f0eadf 100%);
+      box-shadow: 0 18px 40px rgba(3,10,20, 0.45), inset 0 -4px 10px rgba(3,10,20, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+      overflow: hidden;
+      transition: transform 0.4s ease;
+    }
+
+    .hub-inner-circle:hover {
+      transform: scale(1.03);
+    }
+
+    .hub-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.08;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .hub-inner-circle:hover .hub-bg-photo {
+      opacity: 0.15;
+    }
+
+    .hub-icon {
+      font-size: 44px;
+      color: #10253f;
+      margin-bottom: 14px;
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .hub-title-light {
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #10253f;
+      line-height: 1.2;
+    }
+
+    .hub-title-bold {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #0b1c31;
+      margin-bottom: 12px;
+    }
+
+    .hub-divider {
+      width: 130px;
+      border-bottom: 2px dotted #64778f;
+      margin-bottom: 14px;
+    }
+
+    .hub-desc {
+      font-size: 11px;
+      line-height: 1.55;
+      color: #304764;
+      max-width: 215px;
+    }
+
+    .arc-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .arc-main-path {
+      fill: none;
+      stroke: #fffaf0;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 820;
+      stroke-dashoffset: 820;
+      animation: drawLine 1.4s ease forwards 0.3s;
+    }
+
+    .connector-line {
+      stroke: #fffaf0;
+      stroke-width: 2.5;
+      opacity: 0.85;
+      transition: stroke 0.3s ease, stroke-width 0.3s ease;
+    }
+
+    .connector-dot {
+      fill: #fffaf0;
+      transition: r 0.3s ease, fill 0.3s ease;
+    }
+
+    .cards-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+    }
+
+    .step-card {
+      position: absolute;
+      width: 440px;
+      height: 108px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateX(35px);
+      animation: slideCardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .step-card:nth-child(1) { top: 22px;  left: 365px; animation-delay: 0.35s; }
+    .step-card:nth-child(2) { top: 158px; left: 535px; animation-delay: 0.50s; }
+    .step-card:nth-child(3) { top: 292px; left: 585px; animation-delay: 0.65s; }
+    .step-card:nth-child(4) { top: 426px; left: 535px; animation-delay: 0.80s; }
+    .step-card:nth-child(5) { top: 558px; left: 365px; animation-delay: 0.95s; }
+
+    .card-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(9,23,41, 0.88) 0%, rgba(6,17,31, 0.94) 100%);
+      backdrop-filter: blur(8px);
+      border-radius: 54px 0 0 54px;
+      clip-path: polygon(0% 0%, 88% 0%, 100% 50%, 88% 100%, 0% 100%);
+      display: flex;
+      align-items: center;
+      padding: 12px 58px 12px 14px;
+      box-shadow: 0 14px 30px rgba(3,10,20, 0.45);
+      transition: transform 0.35s ease, background 0.35s ease;
+      overflow: hidden;
+    }
+
+    .card-bg-img {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 55%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.14;
+      mask-image: linear-gradient(to right, transparent, black);
+      -webkit-mask-image: linear-gradient(to right, transparent, black);
+      transition: opacity 0.4s ease, transform 0.5s ease;
+      pointer-events: none;
+    }
+
+    .step-card:hover .card-body {
+      transform: translateX(10px);
+      background: linear-gradient(135deg, rgba(11,27,48, 0.95) 0%, rgba(7,19,34, 0.98) 100%);
+    }
+
+    .step-card:hover .card-bg-img {
+      opacity: 0.32;
+      transform: scale(1.08);
+    }
+
+    .card-icon-circle {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fffaf0 0%, #ebe7df 100%);
+      box-shadow: 0 6px 16px rgba(3,10,20, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-right: 18px;
+      z-index: 2;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .step-card:hover .card-icon-circle {
+      transform: rotate(-10deg) scale(1.08);
+    }
+
+    .card-icon-circle i {
+      font-size: 30px;
+      color: #0e2038;
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 2;
+      color: #fffaf0;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      color: #fffaf0;
+    }
+
+    .card-text {
+      font-size: 11px;
+      line-height: 1.45;
+      color: #ade3eb;
+      max-width: 225px;
+    }
+
+    .step-badge {
+      position: absolute;
+      top: -14px;
+      right: 52px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #091728;
+      border: 3px solid #fffaf0;
+      color: #fffaf0;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(3,10,20, 0.45);
+      z-index: 6;
+      transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease;
+    }
+
+    .step-card:hover .step-badge {
+      transform: translateX(10px) scale(1.12);
+      background: #fffaf0;
+      color: #081526;
+    }
+
+    .detail-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5,14,27, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      padding: 20px;
+    }
+
+    .detail-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: #081425;
+      border: 1px solid rgba(255,250,240, 0.15);
+      border-radius: 20px;
+      max-width: 540px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(3,10,20, 0.65);
+      transform: translateY(25px) scale(0.96);
+      transition: transform 0.35s ease;
+      color: #fffaf0;
+    }
+
+    .detail-modal.active .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-banner {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .modal-info {
+      padding: 26px;
+      position: relative;
+    }
+
+    .modal-step-tag {
+      display: inline-block;
+      background: #fffaf0;
+      color: #081425;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #ade3eb;
+      margin-bottom: 20px;
+    }
+
+    .modal-close {
+      background: rgba(255,250,240, 0.12);
+      color: #fffaf0;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255,250,240, 0.25);
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.82); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pulseHalo {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes slideCardIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (max-width: 1060px) {
+      .infographic-container {
+        height: auto;
+        flex-direction: column;
+        padding-top: 40px;
+      }
+
+      .arc-svg {
+        display: none;
+      }
+
+      .hub-wrapper {
+        width: 310px;
+        height: 310px;
+        margin-bottom: 36px;
+      }
+
+      .hub-inner-circle {
+        width: 255px;
+        height: 255px;
+        padding: 20px;
+      }
+
+      .cards-layer {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        width: 100%;
+        max-width: 480px;
+      }
+
+      .step-card {
+        position: relative;
+        top: auto !important;
+        left: auto !important;
+        width: 100%;
+      }
+    }
+  </style>
+<% if (typeof embed !== "undefined" && embed) { %><style>body{padding-top:0!important}</style><% } %></head>
+<body><% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/barra') %><% } %>
+
+  <section class="infographic-section" id="heroSection">
+    <div class="bg-gallery-bar" title="Cambiar escenario urbano">
+      <img class="bg-thumb active" src="/img/galeria/guia-uml.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" data-full="/img/galeria/guia-diagrama-flujo.jpg" alt="Pieza de estaño de La Cumbre">
+      <img class="bg-thumb" src="/img/galeria/guia-base-datos.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" data-full="/img/galeria/guia-codigo.jpg" alt="Pieza de estaño de La Cumbre">
+      <img class="bg-thumb" src="/img/galeria/guia-boceto-pantallas.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" data-full="/img/galeria/guia-tienda-celular.jpg" alt="Pieza de estaño de La Cumbre">
+      <img class="bg-thumb" src="/img/galeria/guia-postits-01.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" data-full="/img/galeria/guia-pizarra-boceto.jpg" alt="Pieza de estaño de La Cumbre">
+    </div>
+
+    <div class="infographic-container">
+      <div class="hub-wrapper">
+        <div class="hub-outer-ring"></div>
+        <div class="hub-inner-circle">
+          <img class="hub-bg-photo" src="/img/galeria/guia-linea-tiempo.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+          <i class="fa-solid fa-globe hub-icon"></i>
+          <div class="hub-title-light">MARCO</div>
+          <div class="hub-title-bold">TEÓRICO</div>
+          <div class="hub-divider"></div>
+          <p class="hub-desc">Conceptos base para analizar y diseñar un sistema de información.</p>
+        </div>
+      </div>
+
+      <svg class="arc-svg" viewBox="0 0 1120 680" preserveAspectRatio="xMidYMid meet">
+        <path class="arc-main-path" d="M 195 105 A 235 235 0 0 1 195 575" />
+
+        <line class="connector-line" id="line-1" x1="312" y1="137" x2="385" y2="85" />
+        <circle class="connector-dot" id="dot-1" cx="312" cy="137" r="6" />
+
+        <line class="connector-line" id="line-2" x1="406" y1="238" x2="545" y2="212" />
+        <circle class="connector-dot" id="dot-2" cx="406" cy="238" r="6" />
+
+        <line class="connector-line" id="line-3" x1="430" y1="340" x2="595" y2="346" />
+        <circle class="connector-dot" id="dot-3" cx="430" cy="340" r="6" />
+
+        <line class="connector-line" id="line-4" x1="406" y1="442" x2="545" y2="480" />
+        <circle class="connector-dot" id="dot-4" cx="406" cy="442" r="6" />
+
+        <line class="connector-line" id="line-5" x1="312" y1="543" x2="385" y2="605" />
+        <circle class="connector-dot" id="dot-5" cx="312" cy="543" r="6" />
+      </svg>
+
+      <div class="cards-layer">
+        <div class="step-card" data-step="1" data-title="DATOS E INFORMACIÓN" data-img="/img/galeria/guia-pizarra-equipo.jpg" data-desc="Los datos son hechos sueltos (un pedido, un precio). La información es lo que entendemos al ordenarlos. Un sistema transforma datos en información útil para decidir, por ejemplo cuánto estaño comprar.">
+          <span class="step-badge">01</span>
+          <div class="card-body">
+            <img class="card-bg-img" src="/img/galeria/guia-kanban-01.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+            <div class="card-icon-circle">
+              <i class="fa-regular fa-lightbulb"></i>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">DATOS E INFORMACIÓN</h3>
+              <p class="card-text">Hechos sueltos que, al ordenarse, ayudan a decidir.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card" data-step="2" data-title="LA ORGANIZACIÓN" data-img="/img/galeria/guia-requisitos-equipo.jpg" data-desc="Una empresa recibe entradas (metal, pedidos), las procesa (fabricación) y entrega salidas (piezas y envíos). Entender ese ciclo es el primer paso del análisis.">
+          <span class="step-badge">02</span>
+          <div class="card-body">
+            <img class="card-bg-img" src="/img/galeria/guia-planificacion.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+            <div class="card-icon-circle">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">LA ORGANIZACIÓN</h3>
+              <p class="card-text">Una empresa funciona como un sistema.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card" data-step="3" data-title="ANÁLISIS Y DISEÑO" data-img="/img/galeria/guia-lluvia-ideas.jpg" data-desc="El análisis responde qué debe hacer el sistema; el diseño responde cómo lo hará. Primero se entiende el problema y después se decide la solución.">
+          <span class="step-badge">03</span>
+          <div class="card-body">
+            <img class="card-bg-img" src="/img/galeria/guia-kanban-02.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+            <div class="card-icon-circle">
+              <i class="fa-solid fa-hand-holding-dollar"></i>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">ANÁLISIS Y DISEÑO</h3>
+              <p class="card-text">Qué debe hacer y cómo lo hará.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card" data-step="4" data-title="DOS ENFOQUES" data-img="/img/galeria/guia-postits-02.jpg" data-desc="El enfoque estructurado ve procesos que mueven datos; el orientado a objetos ve objetos que colaboran. Se complementan y ambos se documentan con diagramas.">
+          <span class="step-badge">04</span>
+          <div class="card-body">
+            <img class="card-bg-img" src="/img/galeria/guia-postits-03.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+            <div class="card-icon-circle">
+              <i class="fa-solid fa-gear"></i>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">DOS ENFOQUES</h3>
+              <p class="card-text">Procesos y datos, u objetos que colaboran.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card" data-step="5" data-title="CICLO DE VIDA" data-img="/img/galeria/guia-kanban-03.jpg" data-desc="Todo sistema pasa por requisitos, análisis, diseño, construcción, pruebas y mantenimiento. Se trabaja por iteraciones para corregir a tiempo.">
+          <span class="step-badge">05</span>
+          <div class="card-body">
+            <img class="card-bg-img" src="/img/galeria/guia-diagrama-flujo.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+            <div class="card-icon-circle">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">CICLO DE VIDA</h3>
+              <p class="card-text">Del requisito al mantenimiento.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="detail-modal" id="detailModal">
+    <div class="modal-card">
+      <img class="modal-banner" id="modalBanner" src="" alt="Pieza de estaño de La Cumbre">
+      <div class="modal-info">
+        <span class="modal-step-tag" id="modalStep">PASO 01</span>
+        <h2 class="modal-title" id="modalTitle">SISTEMA</h2>
+        <p class="modal-desc" id="modalDesc"></p>
+        <button class="modal-close" id="modalClose">Cerrar vista</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.step-card');
+    const thumbs = document.querySelectorAll('.bg-thumb');
+    const heroSection = document.getElementById('heroSection');
+    const modal = document.getElementById('detailModal');
+    const modalBanner = document.getElementById('modalBanner');
+    const modalStep = document.getElementById('modalStep');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalClose = document.getElementById('modalClose');
+
+    thumbs.forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        thumbs.forEach(t => t.classList.remove('active'));
+        thumb.classList.add('active');
+        heroSection.style.backgroundImage = `url('${thumb.dataset.full}')`;
+      });
+    });
+
+    cards.forEach(card => {
+      const step = card.dataset.step;
+      const line = document.getElementById(`line-${step}`);
+      const dot = document.getElementById(`dot-${step}`);
+
+      card.addEventListener('mouseenter', () => {
+        if (line && dot) {
+          line.style.stroke = '#5ec5d3';
+          line.style.strokeWidth = '4';
+          dot.style.fill = '#5ec5d3';
+          dot.setAttribute('r', '9');
+        }
+      });
+
+      card.addEventListener('mouseleave', () => {
+        if (line && dot) {
+          line.style.stroke = '#fffaf0';
+          line.style.strokeWidth = '2.5';
+          dot.style.fill = '#fffaf0';
+          dot.setAttribute('r', '6');
+        }
+      });
+
+      card.addEventListener('click', () => {
+        modalStep.textContent = `CONCEPTO 0${step}`;
+        modalTitle.textContent = card.dataset.title;
+        modalDesc.textContent = card.dataset.desc;
+        modalBanner.src = card.dataset.img;
+        modal.classList.add('active');
+      });
+    });
+
+    modalClose.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+  </script>
+<% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/popup') %><% } %><script>(function(){var guia=location.pathname.indexOf('/p/guia')===0,emb=location.search.indexOf('embed=1')>-1;var m={'ver catálogo':'/tienda','ver la tienda':'/tienda','explorar catálogo':'/tienda','ver catálogo completo':'/tienda','ver todos los productos →':'/tienda','ir al catálogo':'/tienda','ver todo':'/tienda','ver tienda':'/tienda','explorar':'/tienda','descubrir':'/tienda','ver ahora':'/tienda','ver pieza':'/tienda','ir a pagar':'/tienda','ingresar':'/login','crear cuenta':'/registro','suscribirme':'/registro','cómo se hizo este sistema':'/guia','leer más':'/guia','ver el recorrido':'/guia#pasos','ver más':'/guia'};
+document.querySelectorAll('a').forEach(function(a){var h=a.getAttribute('href'),t=(a.textContent||'').trim().toLowerCase();if((h===null||h===''||h==='#'||h==='#!')&&m[t]){a.setAttribute('href',m[t]);h=m[t];}if(emb&&h&&h.charAt(0)!=='#'&&h.indexOf('javascript')!==0)a.target='_top';});
+if(emb)document.querySelectorAll('button').forEach(function(b){var t=(b.textContent||'').trim().toLowerCase();if(!b.onclick&&!b.id&&['ver catálogo','ver la tienda','ir al catálogo','explorar catálogo','ver tienda'].indexOf(t)>-1)b.addEventListener('click',function(){top.location.href='/tienda';});});})();</script></body>
+</html>
