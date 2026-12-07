@@ -376,6 +376,9 @@
     }
 
     .modal-card {
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
       background: #081425;
       border: 1px solid rgba(255,250,240, 0.15);
       border-radius: 20px;
@@ -393,14 +396,16 @@
     }
 
     .modal-banner {
+      flex: 0 0 auto;
       width: 100%;
-      height: 220px;
+      height: 130px;
       object-fit: cover;
     }
 
     .modal-info {
-      padding: 26px;
+      padding: 22px 26px;
       position: relative;
+      overflow-y: auto;
     }
 
     .modal-step-tag {
@@ -421,6 +426,7 @@
     }
 
     .modal-desc {
+      white-space: pre-line;
       font-size: 14px;
       line-height: 1.6;
       color: #ade3eb;
@@ -525,7 +531,7 @@
           <div class="hub-title-light">MARCO</div>
           <div class="hub-title-bold">TEÓRICO</div>
           <div class="hub-divider"></div>
-          <p class="hub-desc">Conceptos base para analizar y diseñar un sistema de información.</p>
+          <p class="hub-desc">Conceptos base para analizar y diseñar un sistema de información, aplicados al caso La Cumbre.</p>
         </div>
       </div>
 
@@ -549,7 +555,7 @@
       </svg>
 
       <div class="cards-layer">
-        <div class="step-card" data-step="1" data-title="DATOS E INFORMACIÓN" data-img="/img/galeria/guia-pizarra-equipo.jpg" data-desc="Los datos son hechos sueltos (un pedido, un precio). La información es lo que entendemos al ordenarlos. Un sistema transforma datos en información útil para decidir, por ejemplo cuánto estaño comprar.">
+        <div class="step-card" data-step="1" data-title="DATOS E INFORMACIÓN" data-img="/img/galeria/guia-pizarra-equipo.jpg" data-desc="Los datos son hechos sueltos; la información es lo que entendemos al ordenarlos y nos ayuda a decidir.&#10;&#10;En La Cumbre: el precio de un plato, la cantidad pedida o el código de seguimiento LC-«n° de pedido»-«número» son datos. Cuando el sistema los ordena aparecen el total de cada pedido, las ventas (sin contar cancelados), los productos con stock bajo (menos de 10 unidades) y los clientes: eso es información para decidir cuánto estaño comprar o qué pieza fabricar.&#10;&#10;Por eso el análisis incluye un diccionario de datos: define con la notación de Yourdon cómo está compuesto cada dato (por ejemplo, Pedido = idPedido + fecha + idUsuario + estado + total + metodoPago + direccionEnvio + {Detalle_Pedido}).">
           <span class="step-badge">01</span>
           <div class="card-body">
             <img class="card-bg-img" src="/img/galeria/guia-kanban-01.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
@@ -558,12 +564,12 @@
             </div>
             <div class="card-content">
               <h3 class="card-title">DATOS E INFORMACIÓN</h3>
-              <p class="card-text">Hechos sueltos que, al ordenarse, ayudan a decidir.</p>
+              <p class="card-text">Hechos sueltos que, al ordenarse, ayudan a decidir: del pedido al stock bajo.</p>
             </div>
           </div>
         </div>
 
-        <div class="step-card" data-step="2" data-title="LA ORGANIZACIÓN" data-img="/img/galeria/guia-requisitos-equipo.jpg" data-desc="Una empresa recibe entradas (metal, pedidos), las procesa (fabricación) y entrega salidas (piezas y envíos). Entender ese ciclo es el primer paso del análisis.">
+        <div class="step-card" data-step="2" data-title="LA ORGANIZACIÓN" data-img="/img/galeria/guia-requisitos-equipo.jpg" data-desc="Una empresa funciona como un sistema: recibe entradas, las procesa y entrega salidas, y se relaciona con un entorno.&#10;&#10;La Cumbre – Genuine Pewter es una microempresa artesanal de La Paz (Villa Fátima). Entradas: pedidos al por mayor y metales (estaño y plomo). Proceso: fabricación artesanal de platos, bandejas, cálices, candelabros y juegos de té. Salidas: piezas y envíos a otros departamentos y países.&#10;&#10;Su entorno incluye al cliente, al administrador (el propietario), al desarrollador y a la empresa de transporte; son las cuatro entidades externas del diagrama de contexto.&#10;&#10;El problema: hoy no existe un registro formal de pedidos, existencias ni envíos; todo se maneja con conversaciones y un teléfono personal. Entender ese ciclo es el primer paso del análisis.">
           <span class="step-badge">02</span>
           <div class="card-body">
             <img class="card-bg-img" src="/img/galeria/guia-planificacion.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
@@ -572,12 +578,12 @@
             </div>
             <div class="card-content">
               <h3 class="card-title">LA ORGANIZACIÓN</h3>
-              <p class="card-text">Una empresa funciona como un sistema.</p>
+              <p class="card-text">Una empresa funciona como un sistema: La Cumbre y su entorno.</p>
             </div>
           </div>
         </div>
 
-        <div class="step-card" data-step="3" data-title="ANÁLISIS Y DISEÑO" data-img="/img/galeria/guia-lluvia-ideas.jpg" data-desc="El análisis responde qué debe hacer el sistema; el diseño responde cómo lo hará. Primero se entiende el problema y después se decide la solución.">
+        <div class="step-card" data-step="3" data-title="ANÁLISIS Y DISEÑO" data-img="/img/galeria/guia-lluvia-ideas.jpg" data-desc="El análisis responde qué debe hacer el sistema; el diseño responde cómo lo hará. Primero se entiende el problema y después se decide la solución.&#10;&#10;Análisis en La Cumbre: declaración de propósitos, diagrama de contexto, lista de 15 acontecimientos, DFD de niveles 1 y 2 y diccionario de datos.&#10;&#10;Diseño en La Cumbre: modelo de datos en PostgreSQL (Supabase) con 11 tablas, reglas de integridad (precio y stock no negativos, correo único, siete estados de pedido), acceso por roles y especificación de procesos en lenguaje estructurado.">
           <span class="step-badge">03</span>
           <div class="card-body">
             <img class="card-bg-img" src="/img/galeria/guia-kanban-02.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
@@ -586,12 +592,12 @@
             </div>
             <div class="card-content">
               <h3 class="card-title">ANÁLISIS Y DISEÑO</h3>
-              <p class="card-text">Qué debe hacer y cómo lo hará.</p>
+              <p class="card-text">Qué debe hacer el sistema y cómo lo hará.</p>
             </div>
           </div>
         </div>
 
-        <div class="step-card" data-step="4" data-title="DOS ENFOQUES" data-img="/img/galeria/guia-postits-02.jpg" data-desc="El enfoque estructurado ve procesos que mueven datos; el orientado a objetos ve objetos que colaboran. Se complementan y ambos se documentan con diagramas.">
+        <div class="step-card" data-step="4" data-title="DOS ENFOQUES" data-img="/img/galeria/guia-postits-02.jpg" data-desc="El enfoque estructurado ve procesos que mueven datos; el orientado a objetos ve objetos que colaboran. Se complementan y ambos se documentan con diagramas.&#10;&#10;Estructurado: diagrama de contexto, DFD (5 procesos y 6 almacenes), diccionario de datos y diagrama entidad-relación.&#10;&#10;Orientado a objetos (UML): casos de uso por rol, diagrama de clases (Cliente, Administrador y Desarrollador heredan de Persona; Pedido se compone de DetallePedido), secuencia de la compra y estados del pedido.&#10;&#10;Ambos describen el mismo sistema y deben ser coherentes entre sí.">
           <span class="step-badge">04</span>
           <div class="card-body">
             <img class="card-bg-img" src="/img/galeria/guia-postits-03.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
@@ -605,7 +611,7 @@
           </div>
         </div>
 
-        <div class="step-card" data-step="5" data-title="CICLO DE VIDA" data-img="/img/galeria/guia-kanban-03.jpg" data-desc="Todo sistema pasa por requisitos, análisis, diseño, construcción, pruebas y mantenimiento. Se trabaja por iteraciones para corregir a tiempo.">
+        <div class="step-card" data-step="5" data-title="CICLO DE VIDA" data-img="/img/galeria/guia-kanban-03.jpg" data-desc="Todo sistema pasa por requisitos, análisis, diseño, construcción, pruebas y mantenimiento. Se trabaja por iteraciones para corregir a tiempo.&#10;&#10;En La Cumbre: los requisitos salen de la entrevista con el propietario; el análisis estructurado produce el modelo esencial; el diseño define la base de datos y los roles; la construcción es la tienda web publicada; y el mantenimiento incluye una tarea programada (pg_cron) que evita que la base gratuita se pause tras 6 días sin movimiento.&#10;&#10;Quedan mejoras futuras, como el módulo de producción (lotes y consumo de metal), y datos por validar con el propietario: precios, stock, materia prima, mínimo de piezas y etapas reales de fabricación.">
           <span class="step-badge">05</span>
           <div class="card-body">
             <img class="card-bg-img" src="/img/galeria/guia-diagrama-flujo.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
@@ -614,7 +620,7 @@
             </div>
             <div class="card-content">
               <h3 class="card-title">CICLO DE VIDA</h3>
-              <p class="card-text">Del requisito al mantenimiento.</p>
+              <p class="card-text">Del requisito al mantenimiento, por iteraciones.</p>
             </div>
           </div>
         </div>

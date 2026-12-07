@@ -361,6 +361,27 @@
       justify-content: center;
     }
   }
+
+  /* ================= DETALLE (MODAL) ================= */
+  .hex-node .hex-wrapper, .center-hub { cursor: pointer; }
+  .hint-click { position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); font-size:11px; color:var(--text-muted); letter-spacing:.4px; }
+  .mdl { position:fixed; inset:0; background:rgba(8,20,36,.62); display:flex; align-items:center; justify-content:center; padding:18px; opacity:0; pointer-events:none; transition:opacity .3s ease; z-index:50; }
+  .mdl.on { opacity:1; pointer-events:auto; }
+  .mdl-card { position:relative; background:#fffaf0; color:var(--text-dark); border-radius:18px; width:100%; max-width:760px; max-height:92vh; overflow-y:auto; padding:26px 28px 24px; box-shadow:0 25px 60px rgba(3,10,20,.5); transform:translateY(20px) scale(.97); transition:transform .3s ease; }
+  .mdl.on .mdl-card { transform:none; }
+  .mdl-x { position:absolute; top:10px; right:14px; border:none; background:none; font-size:28px; line-height:1; color:var(--text-muted); cursor:pointer; }
+  .mdl-tag { display:inline-block; background:#0d1f36; color:#fffaf0; font-family:'Oswald',sans-serif; letter-spacing:.8px; font-size:12px; padding:3px 12px; border-radius:20px; margin-bottom:8px; }
+  .mdl-card h2 { font-family:'Oswald',sans-serif; font-size:24px; color:#142c49; margin-bottom:10px; }
+  .mdl-card h4 { font-family:'Oswald',sans-serif; font-size:14px; letter-spacing:.5px; text-transform:uppercase; color:var(--c4); margin:16px 0 6px; }
+  .mdl-card p, .mdl-card li { font-size:13.5px; line-height:1.6; color:#2a3e58; }
+  .mdl-card p { margin-bottom:8px; }
+  .mdl-card ul, .mdl-card ol { margin:4px 0 8px 20px; }
+  .mdl-card table { width:100%; border-collapse:collapse; margin:6px 0 10px; font-size:12px; }
+  .mdl-card th { background:#0d1f36; color:#fffaf0; text-align:left; padding:6px 8px; font-weight:500; }
+  .mdl-card td { padding:6px 8px; border-bottom:1px solid #e4dccb; vertical-align:top; color:#2a3e58; line-height:1.45; }
+  .mdl-card pre { background:#0d1f36; color:#bfeaf0; padding:12px 14px; border-radius:10px; font-size:11.5px; line-height:1.5; overflow-x:auto; margin:6px 0 10px; white-space:pre; }
+  .mdl-card .nota { font-size:12px; color:var(--text-muted); background:#f3ecdf; border-left:3px solid var(--c3); padding:8px 10px; border-radius:6px; }
+  .mdl-btn { margin-top:12px; border:none; background:#0d1f36; color:#fffaf0; padding:9px 22px; border-radius:8px; font-weight:500; cursor:pointer; }
 </style>
 <% if (typeof embed !== "undefined" && embed) { %><style>body{padding-top:0!important}</style><% } %></head>
 <body><% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/barra') %><% } %>
@@ -437,7 +458,7 @@
     <div class="hex-node n1">
       <div class="text-box">
         <h3>DP</h3>
-        <p>Declaración de propósitos: para qué existe el sistema.</p>
+        <p>Declaración de propósitos: digitalizar y centralizar el ciclo comercial de La Cumbre.</p>
       </div>
       <div class="hex-wrapper">
         <div class="hex-outline"></div>
@@ -457,7 +478,7 @@
     <div class="hex-node n2">
       <div class="text-box">
         <h3>DC</h3>
-        <p>Diagrama de contexto: el sistema y sus entidades externas.</p>
+        <p>Diagrama de contexto: el sistema y sus 4 entidades externas.</p>
       </div>
       <div class="hex-wrapper">
         <div class="hex-outline"></div>
@@ -476,7 +497,7 @@
     <div class="hex-node n3">
       <div class="text-box">
         <h3>LA</h3>
-        <p>Lista de acontecimientos: hechos a los que responde el sistema.</p>
+        <p>Lista de acontecimientos: 15 hechos (12 externos y 3 temporales) a los que responde el sistema.</p>
       </div>
       <div class="hex-wrapper">
         <div class="hex-outline"></div>
@@ -500,7 +521,7 @@
     <div class="hex-node n4">
       <div class="text-box">
         <h3>DFD</h3>
-        <p>Diagrama de flujo de datos: procesos, almacenes y flujos.</p>
+        <p>Diagrama de flujo de datos: 5 procesos y 6 almacenes (niveles 1 y 2).</p>
       </div>
       <div class="hex-wrapper">
         <div class="hex-outline"></div>
@@ -519,7 +540,7 @@
     <div class="hex-node n5">
       <div class="text-box">
         <h3>DER</h3>
-        <p>Diagrama entidad-relación: datos y relaciones.</p>
+        <p>Diagrama entidad-relación: 11 tablas en PostgreSQL con sus llaves y relaciones.</p>
       </div>
       <div class="hex-wrapper">
         <div class="hex-outline"></div>
@@ -542,7 +563,7 @@
     <div class="hex-node n6">
       <div class="text-box">
         <h3>D</h3>
-        <p>Diccionario de datos: composición de cada dato.</p>
+        <p>Diccionario de datos: composición de cada dato con notación Yourdon.</p>
       </div>
       <div class="hex-wrapper">
         <div class="hex-outline"></div>
@@ -562,7 +583,7 @@
     <div class="hex-node n7">
       <div class="text-box">
         <h3>DCU</h3>
-        <p>Casos de uso: qué hace cada usuario.</p>
+        <p>Casos de uso: qué hace cada rol (usuario, administrador y desarrollador).</p>
       </div>
       <div class="hex-wrapper">
         <div class="hex-outline"></div>
@@ -583,7 +604,7 @@
     <div class="hex-node n8">
       <div class="text-box">
         <h3>DC UML</h3>
-        <p>Clases: atributos, métodos y relaciones.</p>
+        <p>Clases: atributos, métodos y relaciones (herencia, composición, asociación).</p>
       </div>
       <div class="hex-wrapper">
         <div class="hex-outline"></div>
@@ -602,7 +623,7 @@
     <div class="hex-node n9">
       <div class="text-box">
         <h3>SEC</h3>
-        <p>Secuencia: mensajes entre objetos en el tiempo.</p>
+        <p>Secuencia: mensajes entre objetos al validar y registrar una compra.</p>
       </div>
       <div class="hex-wrapper">
         <div class="hex-outline"></div>
@@ -626,7 +647,7 @@
     <div class="hex-node n10">
       <div class="text-box">
         <h3>EST</h3>
-        <p>Estados: ciclo de vida del pedido.</p>
+        <p>Estados: ciclo de vida del pedido, de Registrado a Entregado.</p>
       </div>
       <div class="hex-wrapper">
         <div class="hex-outline"></div>
@@ -644,6 +665,275 @@
     </div>
   </div>
 </div>
+
+<div class="mdl" id="mdl"><div class="mdl-card"><button class="mdl-x" id="mdlX" aria-label="Cerrar">&times;</button><span class="mdl-tag" id="mdlTag"></span><h2 id="mdlTitle"></h2><div id="mdlBody"></div><button class="mdl-btn" id="mdlClose">Cerrar</button></div></div>
+
+<script>
+// CONTENIDO DETALLADO (se abre al tocar cada hexágono). Basado en el documento «Análisis y Diseño – La Cumbre».
+// Para editar el texto, cambia lo que está entre las comillas invertidas ` `.
+const DETALLE = {
+n0: { tag:'RESUMEN', titulo:'Análisis estructurado de La Cumbre', html:`
+<p>El análisis cubre el sistema de punta a punta: contexto, DFD de niveles 1 y 2, especificación de procesos, diccionario de datos y modelo entidad-relación, todos coherentes entre sí y con la aplicación publicada.</p>
+<h4>Conclusiones</h4>
+<ul>
+<li>La separación en cinco procesos refleja los tres roles del sistema (usuario, administrador y desarrollador) y la participación de la empresa de transporte.</li>
+<li>El documento se reconstruyó a partir del informe del proyecto y del código del sistema; la interpretación del negocio debe confirmarse con el propietario.</li>
+</ul>
+<h4>Datos por validar con el propietario</h4>
+<ul>
+<li>Precios, stock, descripciones y medidas del catálogo (los valores actuales son referenciales).</li>
+<li>Materia prima: la entrevista menciona estaño y plomo; el contacto inicial citó también plata y antimonio.</li>
+<li>Mínimo de piezas por pedido (se asumió 6, configurable) y significado exacto de las «entregas por pagar», con su costo de envío.</li>
+<li>Etapas reales de fabricación y tiempos por pieza, necesarios para el futuro módulo de producción.</li>
+</ul>` },
+
+n1: { tag:'DP', titulo:'Declaración de propósitos', html:`
+<p><b>La Cumbre – Genuine Pewter</b> es una microempresa metalúrgica artesanal de La Paz (zona Villa Fátima) que elabora platos, bandejas, cálices, candelabros, juegos de té y otras piezas de estaño y plomo, y las vende <b>solo por mayor</b>.</p>
+<h4>El problema</h4>
+<p>Hoy no existe un registro formal de pedidos, existencias ni envíos. El propietario, Rolando Pablo Quisbert, gestiona todo con conversaciones y un teléfono personal.</p>
+<h4>El propósito</h4>
+<p>Gestionar e integrar de manera eficiente el ciclo comercial: desde el registro y la presentación de las piezas en un catálogo en línea, pasando por el registro de pedidos al por mayor con validación de existencias y del mínimo de piezas, hasta el seguimiento del envío de cada pedido a otros departamentos y países, el control del inventario de metales y la configuración del sitio.</p>
+<h4>Cinco funciones principales</h4>
+<ul>
+<li>Catálogo en línea con descripción y precios de las piezas.</li>
+<li>Registro de pedidos mayoristas con validación automática de existencias y del mínimo de piezas.</li>
+<li>Seguimiento de envíos a nivel nacional e internacional.</li>
+<li>Control de inventario en tiempo real.</li>
+<li>Configuración del sitio.</li>
+</ul>
+<p class="nota">Beneficio: el propietario obtiene información centralizada, ordenada y trazable, lo que reduce errores y pérdidas de registro.</p>` },
+
+n2: { tag:'DC', titulo:'Diagrama de contexto (nivel 0)', html:`
+<p>Representa los límites del sistema. Todo el software se ve como un único proceso, <b>«0 Sistema web La Cumbre»</b>, que intercambia datos con cuatro entidades externas.</p>
+<table>
+<tr><th>Entidad externa</th><th>Entrega al sistema</th><th>Recibe del sistema</th></tr>
+<tr><td><b>Cliente</b><br>Comprador mayorista de cualquier departamento o país.</td><td>Registro y credenciales; búsquedas, filtros y orden; carrito, método de pago y dirección de envío.</td><td>Catálogo y detalle de productos; confirmaciones; estado y código de seguimiento del pedido.</td></tr>
+<tr><td><b>Administrador</b><br>Propietario; opera la tienda.</td><td>Altas, ediciones y ocultamiento de productos; nuevos estados de pedido; datos de envíos; stock y costo de metales; configuración del sitio.</td><td>Resumen e indicadores (pedidos, ventas, productos activos, stock bajo y clientes).</td></tr>
+<tr><td><b>Empresa de transporte</b><br>Transportista nacional o internacional.</td><td>Confirmación de entrega.</td><td>Guía de envío con código de seguimiento.</td></tr>
+<tr><td><b>Desarrollador</b><br>Responsable técnico; hereda las funciones del administrador.</td><td>Consultas SQL y cambios de rol.</td><td>Resultados, diagramas y estado del sistema.</td></tr>
+</table>` },
+
+n3: { tag:'LA', titulo:'Lista de acontecimientos', html:`
+<p>Son los hechos que obligan al sistema a responder. Se clasifican en <b>externos</b> (los origina una entidad fuera del sistema) y <b>temporales</b> (los origina el paso del tiempo o un umbral interno).</p>
+<table>
+<tr><th>N°</th><th>Acontecimiento</th><th>Tipo</th><th>Respuesta del sistema</th></tr>
+<tr><td>1</td><td>Un visitante se registra con sus datos.</td><td>Externo</td><td>Crea el usuario con la clave cifrada (1.1).</td></tr>
+<tr><td>2</td><td>Un usuario ingresa su correo y clave.</td><td>Externo</td><td>Valida y entrega una sesión con token de 3 horas (1.2).</td></tr>
+<tr><td>3</td><td>Un visitante busca, filtra u ordena el catálogo, o abre el detalle de una pieza.</td><td>Externo</td><td>Muestra productos activos y su detalle (2.1, 2.2).</td></tr>
+<tr><td>4</td><td>Un cliente agrega, cambia o quita productos de su carrito.</td><td>Externo</td><td>Actualiza el carrito (3.1).</td></tr>
+<tr><td>5</td><td>Un cliente confirma su compra con método de pago y dirección.</td><td>Externo</td><td>Valida stock y mínimo, registra el pedido y descuenta el stock (3.2, 3.3).</td></tr>
+<tr><td>6</td><td>El stock de un producto baja de 10 unidades.</td><td>Temporal / interno</td><td>Se cuenta como «stock bajo» en el resumen del administrador (4.1).</td></tr>
+<tr><td>7</td><td>El administrador cambia el estado de un pedido.</td><td>Externo</td><td>Actualiza el estado; si se cancela, devuelve el stock (4.2).</td></tr>
+<tr><td>8</td><td>El administrador marca un pedido como «Enviado».</td><td>Externo</td><td>Crea el envío con su código de seguimiento (4.2 y 4.4).</td></tr>
+<tr><td>9</td><td>La empresa de transporte confirma la entrega.</td><td>Externo</td><td>El administrador actualiza el estado del envío (4.4).</td></tr>
+<tr><td>10</td><td>El administrador agrega, edita u oculta un producto.</td><td>Externo</td><td>Actualiza el catálogo (4.3).</td></tr>
+<tr><td>11</td><td>El administrador actualiza el stock o el costo de un metal.</td><td>Externo</td><td>Actualiza el inventario de metales (4.5).</td></tr>
+<tr><td>12</td><td>El administrador cambia textos, color o contacto del sitio.</td><td>Externo</td><td>Guarda la configuración del sitio (4.6).</td></tr>
+<tr><td>13</td><td>El desarrollador ejecuta una consulta SQL o cambia un rol.</td><td>Externo</td><td>Ejecuta la consulta o actualiza el rol (5.1, 5.2).</td></tr>
+<tr><td>14</td><td>Transcurren 3 horas desde que se inició la sesión.</td><td>Temporal</td><td>El token caduca y se pide ingresar de nuevo (1.3).</td></tr>
+<tr><td>15</td><td>Pasan 6 días sin movimiento en la base de datos gratuita.</td><td>Temporal</td><td>Una tarea programada (pg_cron) ejecuta una consulta simple para mantener activo el proyecto.</td></tr>
+</table>` },
+
+n4: { tag:'DFD', titulo:'Diagrama de flujo de datos (niveles 1 y 2)', html:`
+<p>El nivel 1 es la primera descomposición del proceso único del contexto: el sistema se desglosa en <b>cinco procesos</b> que leen y escriben <b>seis almacenes</b> de datos.</p>
+<h4>Cómo fluye la información</h4>
+<p>El <b>cliente</b> se registra o ingresa (1.0), consulta el catálogo (2.0) y arma su compra (3.0): guarda ítems en el carrito (D3), consulta y descuenta el stock en D2 y registra el pedido en D4. El <b>administrador</b> opera la tienda (4.0): cambia estados en D4, edita productos en D2, gestiona los envíos en D5 y actualiza metales y diseño en D6; cuando un pedido sale, intercambia la guía y la confirmación de entrega con la <b>empresa de transporte</b>. El <b>desarrollador</b> administra el sistema (5.0) con consultas SQL, roles y diagramas.</p>
+<h4>Procesos del nivel 1</h4>
+<table>
+<tr><th>Proceso</th><th>Entradas</th><th>Salidas</th><th>Almacenes</th></tr>
+<tr><td><b>1.0</b> Gestionar acceso</td><td>Registro y credenciales.</td><td>Sesión (token).</td><td>D1</td></tr>
+<tr><td><b>2.0</b> Consultar catálogo</td><td>Búsqueda, filtro y orden.</td><td>Catálogo y detalle.</td><td>D2</td></tr>
+<tr><td><b>3.0</b> Gestionar compras</td><td>Carrito, pago y dirección.</td><td>Pedido registrado; estado y seguimiento.</td><td>D2, D3, D4, D5</td></tr>
+<tr><td><b>4.0</b> Administrar tienda</td><td>Productos, estados, envíos, metales y diseño; confirmación de entrega.</td><td>Resumen e indicadores; guía de envío.</td><td>D2, D4, D5, D6</td></tr>
+<tr><td><b>5.0</b> Administrar sistema</td><td>Consultas SQL y cambios de rol.</td><td>Resultados, diagramas y estado.</td><td>D1 a D6</td></tr>
+</table>
+<h4>Almacenes de datos</h4>
+<table>
+<tr><th>Código</th><th>Almacén</th><th>Contenido</th><th>Tablas</th></tr>
+<tr><td>D1</td><td>Usuarios y roles</td><td>Cuentas de acceso con clave cifrada y el rol de cada una.</td><td>usuarios, roles</td></tr>
+<tr><td>D2</td><td>Productos</td><td>Catálogo con precio, stock, imagen, material, medidas y visibilidad.</td><td>productos</td></tr>
+<tr><td>D3</td><td>Carrito</td><td>Productos guardados por cada usuario para pagar después.</td><td>carrito</td></tr>
+<tr><td>D4</td><td>Pedidos y detalle</td><td>Cabecera de cada compra, su estado y las líneas de producto.</td><td>pedidos, detalle_pedido</td></tr>
+<tr><td>D5</td><td>Envíos</td><td>Transportista, código de seguimiento, estado y destino.</td><td>envios</td></tr>
+<tr><td>D6</td><td>Configuración y metales</td><td>Textos, color y contacto del sitio; inventario de metales.</td><td>configuracion, metales</td></tr>
+</table>
+<h4>Nivel 2: subprocesos</h4>
+<ul>
+<li><b>1.0 Gestionar acceso:</b> 1.1 Registrar usuario · 1.2 Iniciar sesión · 1.3 Controlar acceso por rol.</li>
+<li><b>2.0 Consultar catálogo:</b> 2.1 Buscar, filtrar y ordenar · 2.2 Mostrar detalle del producto · 2.3 Cambiar idioma.</li>
+<li><b>3.0 Gestionar compras:</b> 3.1 Gestionar carrito · 3.2 Validar stock y mínimo de piezas · 3.3 Registrar pedido · 3.4 Consultar mis pedidos.</li>
+<li><b>4.0 Administrar tienda:</b> 4.1 Resumir indicadores · 4.2 Gestionar pedidos y estados · 4.3 Gestionar productos · 4.4 Gestionar envíos · 4.5 Controlar inventario de metales · 4.6 Configurar diseño del sitio.</li>
+<li><b>5.0 Administrar sistema:</b> 5.1 Ejecutar consola SQL · 5.2 Administrar usuarios y roles · 5.3 Consultar diagramas.</li>
+</ul>
+<p class="nota">Las tablas lotes_produccion y consumo_metal existen en la base de datos, pero todavía no tienen un proceso en la aplicación: quedan reservadas para el módulo de producción propuesto como mejora futura.</p>` },
+
+n5: { tag:'DER', titulo:'Modelo entidad-relación', html:`
+<p>El modelo físico en PostgreSQL (Supabase) tiene <b>11 tablas</b>. Un cliente es un usuario con el rol «usuario», por lo que no existe una tabla de clientes separada.</p>
+<table>
+<tr><th>Tabla</th><th>Llave primaria</th><th>Llaves foráneas</th><th>Relaciones</th></tr>
+<tr><td><b>roles</b></td><td>id_rol</td><td>—</td><td>1:N con usuarios</td></tr>
+<tr><td><b>usuarios</b></td><td>id_usuario</td><td>id_rol</td><td>N:1 con roles; 1:N con carrito y con pedidos</td></tr>
+<tr><td><b>productos</b></td><td>id_producto</td><td>—</td><td>1:N con carrito, detalle_pedido y lotes_produccion</td></tr>
+<tr><td><b>carrito</b></td><td>id_usuario + id_producto</td><td>id_usuario, id_producto</td><td>N:1 con usuarios y con productos</td></tr>
+<tr><td><b>pedidos</b></td><td>id_pedido</td><td>id_usuario</td><td>N:1 con usuarios; 1:N con detalle_pedido y con envios</td></tr>
+<tr><td><b>detalle_pedido</b></td><td>id_detalle</td><td>id_pedido, id_producto</td><td>N:1 con pedidos y con productos</td></tr>
+<tr><td><b>envios</b></td><td>id_envio</td><td>id_pedido</td><td>N:1 con pedidos</td></tr>
+<tr><td><b>metales</b></td><td>id_metal</td><td>—</td><td>1:N con consumo_metal</td></tr>
+<tr><td><b>lotes_produccion</b></td><td>id_lote</td><td>id_producto</td><td>N:1 con productos; 1:N con consumo_metal</td></tr>
+<tr><td><b>consumo_metal</b></td><td>id_consumo</td><td>id_metal, id_lote</td><td>N:1 con metales y con lotes_produccion (resuelve la relación N a M)</td></tr>
+<tr><td><b>configuracion</b></td><td>clave</td><td>—</td><td>Sin relaciones: pares clave-valor del sitio</td></tr>
+</table>
+<h4>Reglas de integridad principales</h4>
+<ul>
+<li>El precio y el stock no pueden ser negativos.</li>
+<li>La cantidad de cada línea de pedido debe ser mayor que cero.</li>
+<li>El estado del pedido solo admite los siete valores definidos.</li>
+<li>El correo de cada usuario es único.</li>
+<li>Al eliminar un pedido se eliminan sus líneas de detalle.</li>
+<li>Todas las tablas tienen activada la seguridad por fila (RLS) de Supabase.</li>
+</ul>` },
+
+n6: { tag:'D', titulo:'Diccionario de datos', html:`
+<p>Define cada dato del sistema con la notación de Yourdon: <b>=</b> es equivalente a · <b>+</b> y · <b>[ | ]</b> selección · <b>{ }</b> iteración · <b>( )</b> opcional.</p>
+<h4>Almacenes y estructuras</h4>
+<table>
+<tr><th>Dato</th><th>Composición</th><th>Descripción</th></tr>
+<tr><td><b>Pedido</b></td><td>idPedido + fecha + idUsuario + estado + total + metodoPago + direccionEnvio + {Detalle_Pedido}</td><td>Compra mayorista de un cliente.</td></tr>
+<tr><td><b>Detalle_Pedido</b></td><td>idProducto + cantidad + precioUnit</td><td>Línea de producto dentro del pedido.</td></tr>
+<tr><td><b>Estado_Pedido</b></td><td>[Registrado | Confirmado | En producción | Listo | Enviado | Entregado | Cancelado]</td><td>Ciclo de vida del pedido.</td></tr>
+<tr><td><b>Carrito</b></td><td>idUsuario + {idProducto + cantidad}</td><td>Productos guardados para pagar después.</td></tr>
+<tr><td><b>Usuario</b></td><td>idUsuario + nombre + email + passwordHash + telefono + pais + ciudad + rol</td><td>Persona con acceso al sistema.</td></tr>
+<tr><td><b>Rol</b></td><td>[usuario | administrador | desarrollador]</td><td>Permisos de navegación.</td></tr>
+<tr><td><b>Producto</b></td><td>idProducto + nombre + categoria + precio + stock + imagen + descripcion + material + (medidas) + activo</td><td>Pieza del catálogo.</td></tr>
+<tr><td><b>Envio</b></td><td>idEnvio + idPedido + transportista + codSeguimiento + fechaDespacho + estado + destino</td><td>Salida del pedido hacia el cliente.</td></tr>
+<tr><td><b>Estado_Envio</b></td><td>[Preparando | En camino | Entregado]</td><td>Situación del envío.</td></tr>
+<tr><td><b>Metal</b></td><td>idMetal + nombre + stockKg + costoKg</td><td>Materia prima en inventario.</td></tr>
+<tr><td><b>Configuracion</b></td><td>{clave + valor}</td><td>Textos, color y datos de contacto del sitio.</td></tr>
+<tr><td><b>Lote_Produccion</b></td><td>idLote + idProducto + cantidad + fechaInicio + (fechaFin) + estado</td><td>Fabricación de un conjunto de piezas (reservado para mejora futura).</td></tr>
+<tr><td><b>Consumo_Metal</b></td><td>idConsumo + idMetal + idLote + kgUsados</td><td>Metal usado por lote (reservado para mejora futura).</td></tr>
+</table>
+<h4>Flujos principales</h4>
+<table>
+<tr><th>Flujo</th><th>Composición</th><th>Va de … a …</th></tr>
+<tr><td><b>Registro_Credenciales</b></td><td>nombre + email + password + (telefono) + (pais) + (ciudad)</td><td>Cliente → 1.0</td></tr>
+<tr><td><b>Sesion</b></td><td>token [idUsuario + nombre + rol + vencimiento de 3 horas]</td><td>1.0 → Usuario</td></tr>
+<tr><td><b>Criterio_Busqueda</b></td><td>(texto) + (categoria) + orden [nuevos | az | menor | mayor]</td><td>Cliente → 2.0</td></tr>
+<tr><td><b>Compra</b></td><td>idUsuario + metodoPago + direccionEnvio + {idProducto + cantidad}</td><td>Cliente → 3.0</td></tr>
+<tr><td><b>Cambio_Estado</b></td><td>idPedido + estado + (transportista)</td><td>Administrador → 4.0</td></tr>
+<tr><td><b>Datos_Envio</b></td><td>idEnvio + transportista + codSeguimiento + estado</td><td>Administrador ↔ 4.0</td></tr>
+<tr><td><b>Diseno_Sitio</b></td><td>{clave + valor} + color [#RRGGBB]</td><td>Administrador → 4.0</td></tr>
+<tr><td><b>Consulta_SQL</b></td><td>sentencia + (permitirCambios)</td><td>Desarrollador → 5.0</td></tr>
+</table>` },
+
+n7: { tag:'DCU', titulo:'Casos de uso: roles del sistema', html:`
+<p>El sistema tiene tres roles. La <b>empresa de transporte</b> participa solo como actor externo en el envío.</p>
+<h4>Usuario (cliente)</h4>
+<ul><li>Registrarse e iniciar sesión.</li><li>Buscar, filtrar y ordenar el catálogo; ver el detalle de una pieza.</li><li>Cambiar el idioma (español o inglés).</li><li>Gestionar el carrito y confirmar la compra.</li><li>Consultar mis pedidos, con su estado y código de seguimiento.</li></ul>
+<h4>Administrador (propietario)</h4>
+<ul><li>Ver el resumen del día e indicadores.</li><li>Gestionar pedidos y estados.</li><li>Gestionar productos (agregar, editar y ocultar).</li><li>Gestionar envíos, el inventario de metales y el diseño del sitio.</li></ul>
+<h4>Desarrollador</h4>
+<ul><li>Conserva todo lo del administrador.</li><li>Ejecutar consultas en la consola SQL.</li><li>Administrar usuarios y roles.</li><li>Consultar los diagramas del sistema.</li></ul>
+<h4>Ejemplo de especificación: iniciar sesión (1.2)</h4>
+<pre>SI no existe un usuario con ese correo
+O la clave no coincide con la clave cifrada ENTONCES
+    Mostrar «Correo o clave incorrectos»
+SINO
+    Generar un token con idUsuario, nombre y rol, válido por 3 horas
+    Guardar el token en una cookie httpOnly
+    SEGÚN el rol:
+        usuario       → ir a la página principal
+        administrador → ir al panel de administración
+        desarrollador → ir al panel del desarrollador
+FIN SI</pre>` },
+
+n8: { tag:'DC UML', titulo:'Diagrama de clases', html:`
+<p>Cada clase tiene nombre, atributos y métodos. Estas son las relaciones principales del sistema de La Cumbre:</p>
+<table>
+<tr><th>Clase</th><th>Relación</th><th>Clase</th></tr>
+<tr><td>Cliente, Administrador, Desarrollador</td><td>Herencia</td><td>Persona</td></tr>
+<tr><td>Cliente</td><td>Composición «tiene» (1 → 1)</td><td>Carrito</td></tr>
+<tr><td>Carrito</td><td>Composición «contiene» (1 → 0..*)</td><td>ItemCarrito</td></tr>
+<tr><td>ItemCarrito</td><td>Asociación «de» (0..* — 1)</td><td>Producto</td></tr>
+<tr><td>Cliente</td><td>Asociación «realiza» (1 — 0..*)</td><td>Pedido</td></tr>
+<tr><td>Pedido</td><td>Composición «detalla» (1 → 1..*)</td><td>DetallePedido</td></tr>
+<tr><td>DetallePedido</td><td>Asociación «corresponde a» (0..* — 1)</td><td>Producto</td></tr>
+<tr><td>Pedido</td><td>Asociación «se despacha en» (1 — 0..*)</td><td>Envio</td></tr>
+<tr><td>Administrador</td><td>Asociación «gestiona» (1 — 0..*)</td><td>Pedido</td></tr>
+<tr><td>Pedido</td><td>Dependencia</td><td>EstadoPedido</td></tr>
+<tr><td>Producto</td><td>Asociación «se fabrica en» (1 — 0..*)</td><td>LoteProduccion</td></tr>
+<tr><td>LoteProduccion</td><td>Composición «consume» (1 → 1..*)</td><td>ConsumoMetal</td></tr>
+<tr><td>ConsumoMetal</td><td>Asociación «de» (0..* — 1)</td><td>Metal</td></tr>
+</table>
+<p class="nota">LoteProduccion y ConsumoMetal están reservadas para el módulo de producción, una mejora futura.</p>` },
+
+n9: { tag:'SEC', titulo:'Secuencia: validar y registrar una compra', html:`
+<h4>Mensajes en el tiempo</h4>
+<ol>
+<li>El <b>cliente</b> confirma su compra con método de pago y dirección.</li>
+<li>El sistema <b>valida</b> que cada producto siga activo, que haya stock suficiente y que se alcance el mínimo de piezas (configurable; 6 por defecto) — subproceso 3.2.</li>
+<li>Si algo falla, avisa y <b>no registra nada</b>.</li>
+<li>Si todo está bien, <b>registra el pedido</b> en una sola transacción con bloqueo de filas — subproceso 3.3.</li>
+<li>El cliente recibe la confirmación y puede consultar su pedido en «Mis pedidos» (3.4).</li>
+</ol>
+<h4>Especificación en lenguaje estructurado (3.2 y 3.3)</h4>
+<pre>SI las piezas del pedido no alcanzan el mínimo configurado ENTONCES
+    Rechazar la compra con un aviso
+FIN SI
+INICIAR TRANSACCIÓN
+    Crear pedido (estado = «Registrado», método de pago, dirección)
+    PARA CADA producto del pedido:
+        Bloquear la fila del producto
+        SI el producto no está activo ENTONCES DESHACER («ya no está disponible»)
+        SI stock &lt; cantidad ENTONCES DESHACER («Stock insuficiente»)
+        Guardar la línea en detalle_pedido con el precio vigente
+        stock = stock - cantidad
+        total = total + precio * cantidad
+    FIN PARA
+    Guardar el total del pedido y vaciar el carrito
+CONFIRMAR TRANSACCIÓN</pre>` },
+
+n10: { tag:'EST', titulo:'Estados del pedido y del envío', html:`
+<h4>Estados del pedido</h4>
+<p><b>Registrado → Confirmado → En producción → Listo → Enviado → Entregado</b>, o <b>Cancelado</b>.</p>
+<ul>
+<li>Al <b>cancelar</b>, el stock vuelve al inventario.</li>
+<li>Al marcar <b>«Enviado»</b>, se crea el envío con su código de seguimiento (formato LC-n° de pedido-número).</li>
+<li>Los pedidos cancelados no cuentan en las ventas del resumen.</li>
+</ul>
+<h4>Estados del envío</h4>
+<p><b>Preparando → En camino → Entregado</b>. El administrador los actualiza cuando la empresa de transporte confirma la entrega (4.4).</p>
+<h4>Especificación en lenguaje estructurado (4.2)</h4>
+<pre>SI el nuevo estado no está en [Registrado | Confirmado | En producción |
+   Listo | Enviado | Entregado | Cancelado] ENTONCES rechazar
+Actualizar el estado del pedido
+SI nuevo estado = «Cancelado» Y el estado anterior era distinto ENTONCES
+    PARA CADA línea del pedido: stock del producto = stock + cantidad
+FIN SI
+SI nuevo estado = «Enviado» Y el pedido aún no tiene envío ENTONCES
+    Crear el envío con transportista, código «LC-&lt;n° de pedido&gt;-&lt;número&gt;»,
+    fecha de despacho y destino
+FIN SI</pre>` }
+};
+
+function abrirDetalle(k){
+  const d = DETALLE[k]; if(!d) return;
+  document.getElementById('mdlTag').textContent = d.tag;
+  document.getElementById('mdlTitle').textContent = d.titulo;
+  document.getElementById('mdlBody').innerHTML = d.html;
+  document.getElementById('mdl').classList.add('on');
+  document.querySelector('.mdl-card').scrollTop = 0;
+}
+function cerrarDetalle(){ document.getElementById('mdl').classList.remove('on'); }
+document.querySelectorAll('.hex-node').forEach(function(n){
+  const m = n.className.match(/\bn(\d+)\b/);
+  if(m) n.addEventListener('click', function(){ abrirDetalle('n'+m[1]); });
+});
+document.querySelector('.center-hub').addEventListener('click', function(){ abrirDetalle('n0'); });
+document.getElementById('mdlX').addEventListener('click', cerrarDetalle);
+document.getElementById('mdlClose').addEventListener('click', cerrarDetalle);
+document.getElementById('mdl').addEventListener('click', function(e){ if(e.target.id==='mdl') cerrarDetalle(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') cerrarDetalle(); });
+</script>
 
 <script>
   // Genera dinámicamente los 10 arcos del anillo segmentado central
