@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel del administrador - La Cumbre</title>
+  <title>Muestra del panel administrador - La Cumbre</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -94,8 +94,8 @@
       color: #fffaf0;
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 2px;
-      padding: 6px 26px;
+      letter-spacing: 1.8px;
+      padding: 6px 22px;
       border-radius: 50px;
       text-transform: uppercase;
       box-shadow: 0 4px 12px rgba(15,35,59, 0.25);
@@ -106,6 +106,7 @@
       height: 14px;
       background-color: var(--burgundy);
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
     .hero-grid {
@@ -179,7 +180,7 @@
       background-color: #fffaf0;
       border: 1px solid var(--border-line);
       border-radius: 50px;
-      padding: 3px 16px;
+      padding: 3px 14px;
       font-size: 9px;
       font-weight: 700;
       letter-spacing: 1px;
@@ -190,68 +191,6 @@
     .hero-right {
       display: flex;
       flex-direction: column;
-    }
-
-    .search-navbar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-      animation: fadeDown 0.9s ease forwards;
-    }
-
-    .search-input-box {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      background-color: #fffaf0;
-      border: 1.3px solid var(--border-line);
-      border-radius: 50px;
-      padding: 6px 14px;
-      transition: box-shadow 0.3s ease;
-    }
-
-    .search-input-box:focus-within {
-      box-shadow: 0 0 0 3px rgba(15,35,59, 0.15);
-    }
-
-    .search-input-box input {
-      border: none;
-      outline: none;
-      background: transparent;
-      width: 100%;
-      padding: 0 8px;
-      font-size: 12px;
-      font-family: inherit;
-    }
-
-    .menu-btn {
-      background: none;
-      border: none;
-      font-size: 18px;
-      color: var(--text-main);
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-
-    .menu-btn:hover {
-      transform: scale(1.1);
-      color: var(--burgundy);
-    }
-
-    .brand-circle {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background-color: var(--burgundy);
-      color: #fffaf0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 10px;
-      box-shadow: 0 3px 8px rgba(15,35,59, 0.3);
     }
 
     .editorial-box {
@@ -265,10 +204,10 @@
 
     .editorial-title {
       font-family: 'Cinzel Decorative', 'Playfair Display', serif;
-      font-size: 36px;
+      font-size: 32px;
       font-weight: 700;
       color: var(--burgundy);
-      line-height: 1.1;
+      line-height: 1.12;
       margin-bottom: 14px;
       letter-spacing: -0.5px;
     }
@@ -283,7 +222,7 @@
       font-size: 11.5px;
       line-height: 1.65;
       color: var(--text-muted);
-      max-width: 245px;
+      max-width: 255px;
       margin-bottom: 16px;
     }
 
@@ -292,16 +231,20 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
     }
 
     .more-pill {
       border: 1.2px solid var(--border-line);
       background-color: #fffaf0;
       border-radius: 50px;
-      padding: 3px 16px;
+      padding: 4px 16px;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 1px;
+      color: var(--text-main);
       transition: all 0.25s ease;
     }
 
@@ -312,8 +255,8 @@
     }
 
     .more-arrow {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border: 1.2px solid var(--border-line);
       border-radius: 50%;
       display: flex;
@@ -321,6 +264,7 @@
       justify-content: center;
       font-size: 9px;
       background-color: #fffaf0;
+      color: var(--text-main);
       transition: transform 0.25s ease;
     }
 
@@ -331,7 +275,7 @@
     .star-badge {
       position: absolute;
       right: -19px;
-      top: 52%;
+      top: 50%;
       width: 38px;
       height: 38px;
       border-radius: 50%;
@@ -360,12 +304,12 @@
       position: absolute;
       right: -35px;
       bottom: -95px;
-      width: 195px;
-      height: 225px;
+      width: 190px;
+      height: 220px;
       object-fit: cover;
       border-radius: 50% 20% 50% 30%;
       mix-blend-mode: multiply;
-      filter: contrast(1.08) saturate(1.15) drop-shadow(6px 12px 14px rgba(3,10,20,0.18));
+      filter: contrast(1.06) saturate(1.1) drop-shadow(6px 12px 14px rgba(3,10,20,0.18));
       pointer-events: none;
       z-index: 25;
       animation: swayRose 5s ease-in-out infinite;
@@ -421,13 +365,14 @@
     .spotify-icon {
       width: 28px;
       height: 28px;
-      background-color: rgba(255,250,240, 0.9);
+      background-color: rgba(255,250,240, 0.92);
       color: var(--burgundy);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 13px;
+      flex-shrink: 0;
     }
 
     .song-meta h4 {
@@ -437,7 +382,7 @@
 
     .song-meta span {
       font-size: 10px;
-      opacity: 0.8;
+      opacity: 0.82;
       display: block;
     }
 
@@ -448,10 +393,29 @@
     }
 
     .lyrics-highlight {
-      background-color: rgba(255,250,240, 0.24);
+      background-color: rgba(47,154,171, 0.35);
       padding: 1px 4px;
       border-radius: 4px;
       font-weight: 600;
+      color: #fffaf0;
+    }
+
+    .card-route {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255,250,240, 0.28);
+      font-size: 9.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(255,250,240, 0.85);
+    }
+
+    .card-route code {
+      background: rgba(255,250,240, 0.16);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 9px;
       color: #fffaf0;
     }
 
@@ -466,7 +430,7 @@
       display: flex;
       gap: 8px;
       margin-bottom: 10px;
-      font-size: 12px;
+      font-size: 11px;
     }
 
     .hearts-row .active {
@@ -479,11 +443,11 @@
 
     .playlist-box {
       width: 100%;
-      max-width: 205px;
+      max-width: 220px;
       background-color: #fffaf0;
       border: 1.4px solid var(--border-line);
       border-radius: 18px;
-      padding: 14px 14px 22px;
+      padding: 14px 14px 24px;
       position: relative;
       box-shadow: 0 8px 20px rgba(3,10,20, 0.05);
     }
@@ -498,26 +462,34 @@
     }
 
     .track-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text-main);
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 5px 6px;
+      padding: 6px;
       border-radius: 8px;
       cursor: pointer;
       transition: background 0.2s;
     }
 
     .track-item:hover, .track-item.playing {
-      background-color: #f9f2e7;
+      background-color: #f3ead8;
     }
 
     .track-item i {
       font-size: 12px;
       color: var(--text-main);
+      width: 14px;
+      text-align: center;
     }
 
     .track-item.playing i {
-      color: var(--burgundy);
+      color: var(--burgundy-light);
     }
 
     .track-info p {
@@ -573,10 +545,11 @@
     }
 
     .pill-btn {
-      padding: 3px 16px;
+      padding: 4px 16px;
       border-radius: 50px;
       font-size: 9.5px;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -599,6 +572,174 @@
 
     .pill-btn.solid:hover {
       background: var(--burgundy-dark);
+    }
+
+    /* Mapa de los 13 módulos del panel /admin/:sec */
+    .modules-section {
+      margin-top: 30px;
+      border: 1.5px solid var(--border-line);
+      border-radius: 24px;
+      padding: 18px;
+      background-color: rgba(255,250,240, 0.78);
+      position: relative;
+      z-index: 15;
+    }
+
+    .modules-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modules-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--burgundy);
+    }
+
+    .modules-badge {
+      background-color: var(--burgundy);
+      color: #fffaf0;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 3px 12px;
+      border-radius: 50px;
+      text-transform: uppercase;
+    }
+
+    .chip-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .mod-chip {
+      border: 1.1px solid var(--border-line);
+      background-color: #fffaf0;
+      color: var(--text-main);
+      border-radius: 50px;
+      padding: 4px 10px;
+      font-size: 9.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mod-chip:hover {
+      background-color: #f1e7d4;
+    }
+
+    .mod-chip.active {
+      background-color: var(--burgundy);
+      color: #fffaf0;
+      border-color: var(--burgundy);
+    }
+
+    .mod-preview {
+      background-color: #fffaf0;
+      border: 1.2px solid var(--border-line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .mod-preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mod-preview-top h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+
+    .mod-preview-top code {
+      font-size: 9.5px;
+      background-color: #f3ead8;
+      color: var(--burgundy);
+      padding: 2px 8px;
+      border-radius: 50px;
+    }
+
+    .mod-preview-desc {
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .mod-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mod-meta-box {
+      background-color: var(--bg-paper);
+      border: 1px solid rgba(7,18,33, 0.2);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .mod-meta-box strong {
+      display: block;
+      font-size: 8.5px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--burgundy-light);
+      margin-bottom: 2px;
+    }
+
+    .mod-meta-box span {
+      font-size: 10px;
+      color: var(--text-main);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .demo-table-wrap {
+      overflow-x: auto;
+      border: 1px solid rgba(7,18,33, 0.18);
+      border-radius: 10px;
+    }
+
+    .demo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5px;
+    }
+
+    .demo-table th {
+      background-color: var(--burgundy);
+      color: #fffaf0;
+      text-align: left;
+      padding: 5px 8px;
+      font-weight: 600;
+    }
+
+    .demo-table td {
+      padding: 5px 8px;
+      border-top: 1px solid rgba(7,18,33, 0.12);
+      color: var(--text-main);
+    }
+
+    .demo-note {
+      margin-top: 8px;
+      font-size: 9px;
+      color: var(--text-muted);
+      font-style: italic;
     }
 
     .bottom-grid {
@@ -625,6 +766,7 @@
       position: relative;
       box-shadow: 0 10px 22px rgba(3,10,20, 0.08);
       cursor: pointer;
+      border: 1.2px solid var(--border-line);
     }
 
     .media-card img {
@@ -638,9 +780,22 @@
       transform: scale(1.06);
     }
 
+    .media-caption {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(15,35,59, 0.86);
+      color: #fffaf0;
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 9px;
+      line-height: 1.35;
+    }
+
     .video-play-overlay {
       position: absolute;
-      top: 50%;
+      top: 44%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 44px;
@@ -659,7 +814,7 @@
 
     .media-card:hover .video-play-overlay {
       transform: translate(-50%, -50%) scale(1.12);
-      background: rgba(15,35,59, 0.8);
+      background: rgba(15,35,59, 0.85);
     }
 
     .dual-pill {
@@ -671,6 +826,7 @@
       background: #fffaf0;
       font-size: 9px;
       font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
       transition: transform 0.2s;
     }
@@ -707,6 +863,7 @@
 
     .chat-widget {
       background-color: #fffaf0;
+      border: 1.2px solid var(--border-line);
       border-radius: 16px;
       padding: 18px 12px 12px;
       box-shadow: 0 10px 25px rgba(3,10,20, 0.06);
@@ -724,8 +881,9 @@
       font-size: 9px;
       font-weight: 700;
       letter-spacing: 1px;
-      padding: 3px 18px;
+      padding: 3px 14px;
       border-radius: 50px;
+      white-space: nowrap;
     }
 
     .bow-decoration {
@@ -747,10 +905,16 @@
     .chat-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .chat-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text-main);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -761,7 +925,7 @@
     }
 
     .chat-row:hover {
-      background-color: #f9f3e8;
+      background-color: #f3ead8;
     }
 
     .chat-avatar {
@@ -814,6 +978,10 @@
       border-radius: 8px;
       overflow: hidden;
       position: relative;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      background: #0a192c;
     }
 
     .mini-thumb img {
@@ -826,16 +994,16 @@
       position: absolute;
       bottom: -8px;
       right: -8px;
-      width: 82px;
-      height: 82px;
-      background: rgba(255,250,240, 0.65);
+      width: 52px;
+      height: 52px;
+      background: rgba(255,250,240, 0.85);
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,250,240, 0.9);
+      border: 1.2px solid var(--border-line);
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(3,10,20, 0.12);
+      box-shadow: 0 8px 20px rgba(3,10,20, 0.14);
       cursor: pointer;
       transition: transform 0.25s ease;
     }
@@ -845,7 +1013,95 @@
     }
 
     .expand-glass-card i {
-      font-size: 22px;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    /* Ventana modal de inspección */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8,22,39, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background-color: var(--card-white);
+      border: 1.5px solid var(--border-line);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 24px 50px rgba(3,10,20, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(7,18,33, 0.15);
+    }
+
+    .modal-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--burgundy);
+    }
+
+    .modal-close {
+      border: 1.2px solid var(--border-line);
+      background: var(--bg-paper);
+      color: var(--text-main);
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: var(--burgundy);
+      color: #fffaf0;
+    }
+
+    .modal-body {
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .modal-body img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border-line);
+      margin-bottom: 12px;
+    }
+
+    .modal-list {
+      margin: 10px 0 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-list strong {
       color: var(--text-main);
     }
 
@@ -864,6 +1120,7 @@
       .hero-grid { grid-template-columns: 1fr; }
       .middle-section { grid-template-columns: 1fr; }
       .bottom-grid { grid-template-columns: 1fr; }
+      .mod-meta-grid { grid-template-columns: 1fr; }
       .rose-cutout { width: 140px; height: 160px; right: -15px; bottom: -40px; }
     }
   </style>
@@ -873,7 +1130,6 @@
   <main class="canvas-container">
     <div class="sunlight-overlay"></div>
 
-    <!-- Listón superior derecho -->
     <svg class="top-ribbon" viewBox="0 0 260 140" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M-10 -20 C 30 60, 110 40, 150 95 C 185 140, 230 120, 270 85 L 270 115 C 225 145, 175 155, 135 110 C 95 65, 15 85, -25 5 Z" fill="url(#ribbonGrad)" />
       <defs>
@@ -885,152 +1141,171 @@
       </defs>
     </svg>
 
-    <!-- Barra superior -->
     <header class="top-banner-wrapper">
-      <div class="top-pill">-- MODO ADMINISTRADOR: TODO EL SEGUIMIENTO --</div>
+      <div class="top-pill">MUESTRA DEL SISTEMA · ROL ADMINISTRADOR</div>
       <div class="top-dot"></div>
     </header>
 
-    <!-- Sección Hero -->
     <section class="hero-grid">
-      <!-- Marco foto izquierda -->
       <div class="photo-frame-wrapper">
-        <div class="heart-badge"><i class="fa-solid fa-heart"></i></div>
+        <div class="heart-badge" title="Control de fundición y mayorista"><i class="fa-solid fa-industry"></i></div>
         <div class="photo-outer-box">
           <div class="photo-inner">
-            <img src="/img/galeria/guia-diagrama-flujo.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
-            <div class="date-pill">NOVIEMBRE 2026</div>
+            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=640&q=80" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Taller metalúrgico artesanal de estaño">
+            <div class="date-pill">EJEMPLO ILUSTRATIVO</div>
           </div>
         </div>
       </div>
 
-      <!-- Columna derecha: Buscador y texto principal -->
-      <div class="hero-right"><!--
-        <nav class="search-navbar">
-          <div class="search-input-box">
-            <i class="fa-solid fa-magnifying-glass" style="font-size: 12px; color: #122843;"></i>
-            <input type="text" placeholder="">
-            <i class="fa-solid fa-microphone" style="font-size: 12px; color: #122843;"></i>
-          </div>
-          <button class="menu-btn" aria-label="Menú"><i class="fa-solid fa-bars"></i></button>
-          <div class="brand-circle">Hola</div>
-        </nav>-->
-
+      <div class="hero-right">
         <div class="editorial-box">
-          <h1 class="editorial-title">Buen<span>día!!</span></h1>
-          <p class="editorial-text">Este es el resumen de tu taller: pedidos, ventas, inventario y envíos en un solo lugar.</p>
-          <div class="more-action">
-            <span class="more-pill">MÁS</span>
+          <h1 class="editorial-title">Panel <span>Admin</span></h1>
+          <p class="editorial-text">Esta pantalla no muestra cifras reales de PostgreSQL: documenta qué controla el administrador en la microempresa mayorista de estaño (costos, proveedores, lotes, cuentas y despachos).</p>
+          <button type="button" class="more-action" id="openArchitectureBtn">
+            <span class="more-pill">ALCANCE MVC</span>
             <span class="more-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+          </button>
+
+          <div class="star-badge" title="Acceso protegido por JWT">
+            <div class="star-badge-inner"><i class="fa-solid fa-shield-halved"></i></div>
           </div>
 
-          <!-- Estrella flotante en el borde derecho -->
-          <div class="star-badge">
-            <div class="star-badge-inner"><i class="fa-solid fa-star"></i></div>
-          </div>
-
-          <!-- Rosa roja decorativa -->
-          <img class="rose-cutout" src="/img/galeria/guia-uml.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+          <img class="rose-cutout" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=500&q=80" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Control técnico de producción en taller">
         </div>
       </div>
     </section>
 
-    <!-- Sección Media: Tarjeta de mensaje / canción y Playlist -->
     <section class="middle-section">
       <div class="connector-line"></div>
 
-      <!-- Tarjeta Roja -->
       <div class="lyrics-outer-frame">
         <div class="lyrics-card">
           <div class="song-header">
-            <div class="spotify-icon"><i class="fa-brands fa-chart-line"></i></div>
+            <div class="spotify-icon"><i class="fa-solid fa-layer-group" id="cardIcon"></i></div>
             <div class="song-meta">
-              <h4 id="currentSongTitle">Resumen</h4>
-              <span id="currentSongArtist">Pedidos</span>
+              <h4 id="focusTitle">Costos y márgenes</h4>
+              <span id="focusSubtitle">Bloque financiero · datos ficticios</span>
             </div>
           </div>
-          <p class="lyrics-body" id="lyricsContent">Revisa los pedidos por mayor, cambia su estado y registra los envíos de cada día.<span class="lyrics-highlight">Controla tus metales, ventas y cuentas</span>; con cada dato claro puedes decidir cuánto producir, comprar y cobrar.</p>
+          <p class="lyrics-body" id="focusBody">
+            Compara ingresos por pedidos no cancelados contra compras de estaño y gastos operativos.
+            <span class="lyrics-highlight">El costo unitario parte de 55 % estimado</span> y debe calibrarse con el propietario según merma, moldes y mano de obra.
+          </p>
+          <div class="card-route">
+            <span>Ruta real protegida</span>
+            <code id="focusRoute">/admin/finanzas</code>
+          </div>
         </div>
       </div>
 
-      <!-- Playlist y Botones -->
       <div class="playlist-column">
-        <div class="hearts-row">
-          <i class="fa-solid fa-heart active"></i>
-          <i class="fa-solid fa-heart inactive"></i>
-          <i class="fa-solid fa-heart inactive"></i>
+        <div class="hearts-row" id="stepDots">
+          <i class="fa-solid fa-circle active"></i>
+          <i class="fa-solid fa-circle inactive"></i>
+          <i class="fa-solid fa-circle inactive"></i>
         </div>
 
         <div class="playlist-box">
-          <div class="playlist-title">Seguimiento del día</div>
-          
-          <div class="track-item playing" onclick="selectTrack(this, 'Cara Bahagia', 'Yura Yunita')">
-            <i class="fa-solid fa-clipboard-list"></i>
-            <div class="track-info">
-              <p>Pedidos nuevos</p>
-              <small>Por confirmar</small>
-            </div>
-          </div>
+          <div class="playlist-title">Ejes de análisis del rol</div>
 
-          <div class="track-item" onclick="selectTrack(this, 'Rahasia Hati', 'Nidji')">
-            <i class="fa-solid fa-clipboard-list"></i>
+          <button type="button" class="track-item playing" data-step="0">
+            <i class="fa-solid fa-coins"></i>
             <div class="track-info">
-              <p>Producción</p>
-              <small>En proceso</small>
+              <p>Costos y márgenes</p>
+              <small>Ingresos, compras y gastos</small>
             </div>
-          </div>
+          </button>
 
-          <div class="track-item" onclick="selectTrack(this, 'Aurora', 'Kunto Aji')">
-            <i class="fa-solid fa-clipboard-list"></i>
+          <button type="button" class="track-item" data-step="1">
+            <i class="fa-solid fa-truck-field"></i>
             <div class="track-info">
-              <p>Envíos</p>
-              <small>En camino</small>
+              <p>Proveedores y metal</p>
+              <small>Lingote, kg y cuentas</small>
             </div>
-          </div>
+          </button>
 
-          <button class="play-floating-btn" id="playToggleBtn" aria-label="Reproducir">
-            <div class="play-floating-inner"><i class="fa-solid fa-play" id="playIcon"></i></div>
+          <button type="button" class="track-item" data-step="2">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <div class="track-info">
+              <p>Lotes y mayorista</p>
+              <small>Consumo, stock y envío</small>
+            </div>
+          </button>
+
+          <button type="button" class="play-floating-btn" id="autoCycleBtn" title="Alternar recorrido automático" aria-label="Alternar recorrido automático">
+            <div class="play-floating-inner"><i class="fa-solid fa-play" id="cycleIcon"></i></div>
           </button>
         </div>
 
         <div class="nav-pills-row">
-          <button class="pill-btn outline">Atrás</button>
-          <button class="pill-btn solid">Siguiente</button>
+          <button type="button" class="pill-btn outline" id="prevStepBtn">Atrás</button>
+          <button type="button" class="pill-btn solid" id="nextStepBtn">Siguiente</button>
         </div>
       </div>
     </section>
 
-    <!-- Sección Inferior: Fotos, Video y Chat -->
+    <section class="modules-section" aria-label="Mapa funcional de los 13 módulos administrativos">
+      <div class="modules-head">
+        <h2 class="modules-title">Mapa de los 13 módulos en <code>views/admin.ejs</code></h2>
+        <span class="modules-badge">Sin conexión a BD · muestra</span>
+      </div>
+
+      <div class="chip-strip" id="moduleChips"></div>
+
+      <div class="mod-preview" id="modulePreview">
+        <div class="mod-preview-top">
+          <h3 id="modName"></h3>
+          <code id="modRoute"></code>
+        </div>
+        <p class="mod-preview-desc" id="modDesc"></p>
+        <div class="mod-meta-grid">
+          <div class="mod-meta-box">
+            <strong>Entradas y acciones</strong>
+            <span id="modActions"></span>
+          </div>
+          <div class="mod-meta-box">
+            <strong>Impacto en el sistema</strong>
+            <span id="modImpact"></span>
+          </div>
+        </div>
+        <div class="demo-table-wrap">
+          <table class="demo-table">
+            <thead id="modTableHead"></thead>
+            <tbody id="modTableBody"></tbody>
+          </table>
+        </div>
+        <p class="demo-note">Valores de ejemplo para análisis y diseño. Los registros reales viven en el módulo privado del administrador.</p>
+      </div>
+    </section>
+
     <section class="bottom-grid">
-      <!-- Columna 1: Fotos -->
       <div class="media-col">
-        <div class="media-card">
-          <img src="/img/galeria/guia-base-datos.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
+        <div class="media-card" id="openSupplyModalCard" role="button" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Almacén de insumos y despacho mayorista">
+          <div class="media-caption">Abastecimiento: proveedor → compra en kg → stock de metal</div>
         </div>
-        <div class="dual-pill">
-          <span class="left-tag">Fotos</span>
-          <span class="right-tag">Ver más<i class="fa-solid fa-circle-play"></i></span>
-        </div>
+        <button type="button" class="dual-pill" id="openSupplyModalBtn">
+          <span class="left-tag">Insumos</span>
+          <span class="right-tag">Ver flujo<i class="fa-solid fa-arrow-right"></i></span>
+        </button>
       </div>
 
-      <!-- Columna 2: Video -->
       <div class="media-col">
-        <div class="media-card">
-          <img src="/img/galeria/guia-codigo.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
-          <div class="video-play-overlay"><i class="fa-solid fa-play"></i></div>
+        <div class="media-card" id="openLifecycleModalCard" role="button" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Preparación de cajas para entrega mayorista">
+          <div class="video-play-overlay"><i class="fa-solid fa-diagram-project"></i></div>
+          <div class="media-caption">Pedido mayorista → estado Enviado → registro de envío</div>
         </div>
-        <div class="dual-pill">
-          <span class="left-tag">Videos</span>
-          <span class="right-tag">Ver más<i class="fa-solid fa-circle-play"></i></span>
-        </div>
+        <button type="button" class="dual-pill" id="openLifecycleModalBtn">
+          <span class="left-tag">Despacho</span>
+          <span class="right-tag">Ver reglas<i class="fa-solid fa-circle-info"></i></span>
+        </button>
       </div>
 
-      <!-- Columna 3: Chat y Mini Galería -->
       <div class="chat-col">
         <div class="chat-widget">
-          <div class="chat-badge-top">CHAT</div>
+          <div class="chat-badge-top">REGLAS CLAVE</div>
 
-          <!-- Moño borgoña decorativo -->
           <svg class="bow-decoration" viewBox="0 0 60 50" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M30 25 C 15 5, 2 12, 8 26 C 12 35, 24 28, 30 25 Z" fill="#0f233b"/>
             <path d="M30 25 C 45 5, 58 12, 52 26 C 48 35, 36 28, 30 25 Z" fill="#27899a"/>
@@ -1040,76 +1315,2203 @@
           </svg>
 
           <div class="chat-list">
-            <div class="chat-row">
-              <div class="chat-avatar"><i class="fa-solid fa-user"></i></div>
+            <button type="button" class="chat-row" data-rule="costo">
+              <div class="chat-avatar"><i class="fa-solid fa-percent"></i></div>
               <div class="chat-text">
-                <h5>INICIO<i class="fa-solid fa-thumbtack" style="font-size: 8px; color: #0f233b;"></i></h5>
-                <p>Pedido nuevo recibido</p>
+                <h5>Margen 55 %</h5>
+                <p>Supuesto inicial por pieza</p>
               </div>
-            </div>
+            </button>
 
-            <div class="chat-row">
-              <div class="chat-avatar"><i class="fa-solid fa-users"></i></div>
+            <button type="button" class="chat-row" data-rule="mayor">
+              <div class="chat-avatar"><i class="fa-solid fa-cubes"></i></div>
               <div class="chat-text">
-                <h5>Cliente mayorista</h5>
-                <p>Pedido listo para envío</p>
+                <h5>Mínimo mayorista</h5>
+                <p>Configurable en Diseño</p>
               </div>
-            </div>
+            </button>
 
-            <div class="chat-row">
-              <div class="chat-avatar"><i class="fa-solid fa-user"></i></div>
+            <button type="button" class="chat-row" data-rule="envio">
+              <div class="chat-avatar"><i class="fa-solid fa-truck"></i></div>
               <div class="chat-text">
-                <h5>Tutorial</h5>
-                <p><i class="fa-solid fa-microphone" style="font-size: 8px;"></i>2:00</p>
+                <h5>Disparador envío</h5>
+                <p>Al pasar a "Enviado"</p>
               </div>
-            </div>
+            </button>
 
-            <div class="chat-row">
-              <div class="chat-avatar"><i class="fa-solid fa-users"></i></div>
+            <button type="button" class="chat-row" data-rule="respaldo">
+              <div class="chat-avatar"><i class="fa-solid fa-database"></i></div>
               <div class="chat-text">
-                <h5>GUÍA ADMIN</h5>
-                <p>Introducción y contexto...</p>
+                <h5>Respaldo JSON</h5>
+                <p>Excluye contraseñas</p>
               </div>
-            </div>
+            </button>
           </div>
         </div>
 
-        <!-- Mini galería inferior derecha -->
         <div class="mini-gallery-box">
-          <div class="mini-thumb">
-            <img src="/img/galeria/guia-boceto-pantallas.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
-          </div>
-          <div class="mini-thumb">
-            <img src="/img/galeria/guia-tienda-celular.jpg" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Pieza de estaño de La Cumbre">
-          </div>
-          <div class="expand-glass-card" title="Expandir galería">
+          <button type="button" class="mini-thumb" data-photo="0" title="Ver vista de fundición y control">
+            <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=400&q=80" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Inspección de piezas en taller">
+          </button>
+          <button type="button" class="mini-thumb" data-photo="1" title="Ver vista de empaque mayorista">
+            <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=400&q=80" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Logística y cajas de despacho">
+          </button>
+          <button type="button" class="expand-glass-card" id="openGalleryModalBtn" title="Ver láminas de referencia">
             <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
-          </div>
+          </button>
         </div>
       </div>
     </section>
   </main>
 
-  <script>
-    const playToggleBtn = document.getElementById('playToggleBtn');
-    const playIcon = document.getElementById('playIcon');
-    let isPlaying = false;
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Detalle</h3>
+        <button type="button" class="modal-close" id="closeModalBtn">Cerrar</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
 
-    playToggleBtn.addEventListener('click', () => {
-      isPlaying = !isPlaying;
-      playIcon.className = isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+  <script>
+    const focusSteps = [
+      {
+        icon: 'fa-solid fa-layer-group',
+        title: 'Costos y márgenes',
+        subtitle: 'Bloque financiero · datos ficticios',
+        route: '/admin/finanzas',
+        html: 'Compara ingresos por pedidos no cancelados contra compras de estaño y gastos operativos. <span class="lyrics-highlight">El costo unitario parte de 55 % estimado</span> y debe calibrarse con el propietario según merma, moldes y mano de obra.'
+      },
+      {
+        icon: 'fa-solid fa-truck-field',
+        title: 'Proveedores y metal',
+        subtitle: 'Abastecimiento · datos ficticios',
+        route: '/admin/proveedores',
+        html: 'Registra quién vende lingote o insumos, cuánto ingresa en kg y si quedó pagado o pendiente. <span class="lyrics-highlight">Evita compras sin respaldo</span> y separa deuda con proveedores de los gastos diarios.'
+      },
+      {
+        icon: 'fa-solid fa-boxes-stacked',
+        title: 'Lotes y mayorista',
+        subtitle: 'Taller y entrega · datos ficticios',
+        route: '/admin/produccion',
+        html: 'Convierte kg de metal en piezas terminadas listas para pedidos por mayor. <span class="lyrics-highlight">Al cerrar un lote sube el stock</span> y al marcar un pedido como Enviado nace el seguimiento.'
+      }
+    ];
+
+    const modulesData = [
+      {
+        id: 'resumen',
+        label: 'Resumen',
+        route: '/admin/resumen',
+        desc: 'Vista de entrada con cinco indicadores rápidos para detectar quiebres de stock y volumen activo.',
+        actions: 'Lectura de KPIs y salto a cada pestaña operativa.',
+        impact: 'Prioriza reposición de piezas con stock menor a 10 unidades.',
+        cols: ['Indicador (muestra)', 'Valor ficticio', 'Criterio'],
+        rows: [
+          ['Pedidos registrados', '18', 'Incluye historial general'],
+          ['Ventas válidas', 'Bs 14.200', 'Excluye pedidos cancelados'],
+          ['Productos con stock < 10', '3', 'Alerta de nuevo lote']
+        ]
+      },
+      {
+        id: 'finanzas',
+        label: 'Ganancias',
+        route: '/admin/finanzas',
+        desc: 'Cruza ingresos, compras de materia prima, gastos operativos e inversiones.',
+        actions: 'Revisión de ganancia neta operativa y margen por producto.',
+        impact: 'Fórmula base: ingresos − compras de metal − gastos (inversiones aparte).',
+        cols: ['Producto (muestra)', 'Precio', 'Costo est. 55 %'],
+        rows: [
+          ['Jarra colonial', 'Bs 180', 'Bs 99'],
+          ['Bandeja labrada', 'Bs 240', 'Bs 132'],
+          ['Candelabro doble', 'Bs 150', 'Bs 82,50']
+        ]
+      },
+      {
+        id: 'pedidos',
+        label: 'Ventas',
+        route: '/admin/pedidos',
+        desc: 'Controla pedidos mayoristas, método de pago, destino y transición de estados.',
+        actions: 'POST /admin/estado con nuevo estado y transportista opcional.',
+        impact: 'Cambiar a "Enviado" genera automáticamente el registro en Envíos.',
+        cols: ['Pedido', 'Cliente (muestra)', 'Estado ejemplo'],
+        rows: [
+          ['#104', 'Casa Andina', 'Confirmado'],
+          ['#105', 'Galería Sur', 'En producción'],
+          ['#106', 'Tienda Altiplano', 'Enviado']
+        ]
+      },
+      {
+        id: 'productos',
+        label: 'Productos',
+        route: '/admin/productos',
+        desc: 'Alta, edición y ocultamiento lógico del catálogo sin borrar historial de ventas.',
+        actions: 'POST /admin/producto y POST /admin/producto/visibilidad.',
+        impact: 'Define precio, stock, material, medidas e imagen del catálogo.',
+        cols: ['Pieza (muestra)', 'Stock', 'Visible'],
+        rows: [
+          ['Plato decorativo', '24', 'Sí'],
+          ['Azucarero liso', '8', 'Sí'],
+          ['Edición feria 2025', '0', 'No']
+        ]
+      },
+      {
+        id: 'proveedores',
+        label: 'Proveedores',
+        route: '/admin/proveedores',
+        desc: 'Directorio de abastecedores de estaño, fundentes, moldes y empaque.',
+        actions: 'POST /admin/proveedor con contacto, teléfono, ciudad y material.',
+        impact: 'Alimenta el selector de proveedores al registrar compras.',
+        cols: ['Proveedor (muestra)', 'Ciudad', 'Material'],
+        rows: [
+          ['Fundición Norte', 'Oruro', 'Estaño en lingote'],
+          ['Insumos Illimani', 'El Alto', 'Fundente y lijas'],
+          ['Cartones del Valle', 'La Paz', 'Cajas mayoristas']
+        ]
+      },
+      {
+        id: 'compras',
+        label: 'Compras metal',
+        route: '/admin/compras',
+        desc: 'Registra entradas de materia prima en kilogramos, costo total y condición de pago.',
+        actions: 'POST /admin/compra con proveedor, metal, kg, costo y casilla Pagada.',
+        impact: 'Si no se marca pagada, pasa a Cuentas por pagar.',
+        cols: ['Compra', 'Metal', 'Estado ejemplo'],
+        rows: [
+          ['C-21', 'Estaño 99 % (25 kg)', 'Pagada'],
+          ['C-22', 'Estaño 99 % (15 kg)', 'Por pagar']
+        ]
+      },
+      {
+        id: 'produccion',
+        label: 'Producción',
+        route: '/admin/produccion',
+        desc: 'Planifica lotes por producto vinculando piezas esperadas y kg de metal consumidos.',
+        actions: 'POST /admin/lote y POST /admin/lote/finalizar.',
+        impact: 'Controla transformación de materia prima en producto terminado.',
+        cols: ['Lote', 'Piezas', 'Metal / estado'],
+        rows: [
+          ['L-09', '20 jarras', '11,5 kg · En proceso'],
+          ['L-08', '30 platos', '14,0 kg · Terminado']
+        ]
+      },
+      {
+        id: 'cuentas',
+        label: 'Cobrar / Pagar',
+        route: '/admin/cuentas',
+        desc: 'Separa pedidos pendientes de cobro de compras a proveedores aún no liquidadas.',
+        actions: 'POST /admin/cobrar y POST /admin/compra/pagar.',
+        impact: 'Evita confundir facturación mayorista con efectivo disponible.',
+        cols: ['Tipo', 'Referencia (muestra)', 'Monto ficticio'],
+        rows: [
+          ['Por cobrar', 'Pedido #104', 'Bs 2.160'],
+          ['Por pagar', 'Compra C-22', 'Bs 3.450']
+        ]
+      },
+      {
+        id: 'gastos',
+        label: 'Gastos',
+        route: '/admin/gastos',
+        desc: 'Clasifica salidas en Operativo, Inversión, Marketing, Envíos u Otros.',
+        actions: 'POST /admin/gasto con concepto, categoría y monto en Bs.',
+        impact: 'Distingue gasto corriente de inversión en herramientas o moldes.',
+        cols: ['Concepto (muestra)', 'Categoría', 'Monto'],
+        rows: [
+          ['Gas de fundición', 'Operativo', 'Bs 280'],
+          ['Molde de silicona', 'Inversión', 'Bs 620']
+        ]
+      },
+      {
+        id: 'envios',
+        label: 'Envíos',
+        route: '/admin/envios',
+        desc: 'Administra transportista, código de seguimiento y estado de entrega.',
+        actions: 'POST /admin/envio por cada despacho creado desde Ventas.',
+        impact: 'Da trazabilidad al cliente mayorista fuera de taller.',
+        cols: ['Envío', 'Destino (muestra)', 'Estado'],
+        rows: [
+          ['E-12', 'Santa Cruz', 'En tránsito'],
+          ['E-11', 'Cochabamba', 'Entregado']
+        ]
+      },
+      {
+        id: 'metales',
+        label: 'Metales',
+        route: '/admin/metales',
+        desc: 'Ajusta existencias en kg y costo de referencia por kg tras conteo físico.',
+        actions: 'POST /admin/metal con stock_kg y costo_kg.',
+        impact: 'Corrige diferencias por merma, escoria o refundición.',
+        cols: ['Metal (muestra)', 'Stock ref.', 'Costo/kg ref.'],
+        rows: [
+          ['Estaño refinado', '42,5 kg', 'Bs 230'],
+          ['Aleación soldadura', '6,0 kg', 'Bs 185']
+        ]
+      },
+      {
+        id: 'reportes',
+        label: 'Reportes',
+        route: '/admin/reportes',
+        desc: 'Exporta documentos PDF y respaldo completo de tablas en formato JSON.',
+        actions: 'GET /admin/reporte/{ventas,inventario,finanzas} y /admin/respaldo.',
+        impact: 'Respalda datos sin exponer hashes de contraseñas.',
+        cols: ['Salida', 'Formato', 'Uso académico / gestión'],
+        rows: [
+          ['Ventas / Inventario / Finanzas', 'PDF', 'Corte periódico'],
+          ['Respaldo de tablas', 'JSON', 'Archivo de seguridad']
+        ]
+      },
+      {
+        id: 'diseno',
+        label: 'Diseño sitio',
+        route: '/admin/diseno',
+        desc: 'Parametriza textos comerciales, color, horarios, zonas y mínimo mayorista.',
+        actions: 'POST /admin/diseno sobre la tabla de configuración.',
+        impact: 'Cambia reglas comerciales sin editar plantillas ni desplegar.',
+        cols: ['Parámetro', 'Ejemplo', 'Dónde aplica'],
+        rows: [
+          ['minimo_mayor', '6 piezas', 'Validación de compra'],
+          ['paises_envio', 'Bolivia y exterior', 'Información comercial']
+        ]
+      }
+    ];
+
+    const rulesDetail = {
+      costo: {
+        title: 'Regla del costo estimado (55 %)',
+        html: '<p>En el análisis inicial, el sistema estima el costo por pieza como 55 % del precio de venta para no bloquear el arranque.</p><ul class="modal-list"><li><strong>Limitación detectada:</strong> no separa todavía merma de fundición ni desgaste de molde por modelo.</li><li><strong>Siguiente paso:</strong> ajustar el costo por producto junto al propietario con pesos reales.</li></ul>'
+      },
+      mayor: {
+        title: 'Mínimo de venta por mayor',
+        html: '<p>El parámetro <code>minimo_mayor</code> se edita en <code>/admin/diseno</code> sin tocar código fuente.</p><ul class="modal-list"><li><strong>Por qué importa:</strong> evita inconsistencias entre el discurso comercial y la validación del carrito.</li><li><strong>Criterio de diseño:</strong> unificar el valor con el informe del proyecto antes de evaluar.</li></ul>'
+      },
+      envio: {
+        title: 'Creación automática de envíos',
+        html: '<p>El administrador no carga envíos desde cero: primero cambia el pedido a <strong>Enviado</strong> en <code>/admin/pedidos</code>.</p><ul class="modal-list"><li><strong>Efecto:</strong> se crea el registro asociado al pedido y al cliente.</li><li><strong>Seguimiento:</strong> en <code>/admin/envios</code> se completa transportista, código y estado.</li></ul>'
+      },
+      respaldo: {
+        title: 'Reportes PDF y respaldo JSON',
+        html: '<p>Desde <code>/admin/reportes</code> se generan tres PDF (ventas, inventario, finanzas) con <code>pdfkit</code> y un respaldo JSON.</p><ul class="modal-list"><li><strong>Privacidad:</strong> el JSON excluye contraseñas.</li><li><strong>Riesgo operativo:</strong> conviene guardar copias fuera del navegador con fecha.</li></ul>'
+      }
+    };
+
+    const galleryItems = [
+      {
+        title: 'Control de calidad en taller',
+        url: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=900&q=80',
+        text: 'Antes de pasar un lote a Terminado conviene verificar peso, acabado y piezas defectuosas que vuelven a fundición.'
+      },
+      {
+        title: 'Empaque y salida mayorista',
+        url: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80',
+        text: 'Los pedidos por mayor requieren protección entre piezas para evitar abolladuras en el estaño durante el transporte.'
+      }
+    ];
+
+    let currentStep = 0;
+    let cycleTimer = null;
+
+    function renderStep(index) {
+      currentStep = (index + focusSteps.length) % focusSteps.length;
+      const step = focusSteps[currentStep];
+      document.getElementById('cardIcon').className = step.icon;
+      document.getElementById('focusTitle').textContent = step.title;
+      document.getElementById('focusSubtitle').textContent = step.subtitle;
+      document.getElementById('focusBody').innerHTML = step.html;
+      document.getElementById('focusRoute').textContent = step.route;
+
+      document.querySelectorAll('.track-item').forEach((btn, idx) => {
+        btn.classList.toggle('playing', idx === currentStep);
+      });
+      document.querySelectorAll('#stepDots i').forEach((dot, idx) => {
+        dot.className = idx === currentStep ? 'fa-solid fa-circle active' : 'fa-solid fa-circle inactive';
+      });
+    }
+
+    document.querySelectorAll('.track-item').forEach((btn) => {
+      btn.addEventListener('click', () => renderStep(Number(btn.dataset.step)));
     });
 
-    function selectTrack(element, title, artist) {
-      document.querySelectorAll('.track-item').forEach(item => item.classList.remove('playing'));
-      element.classList.add('playing');
-      document.getElementById('currentSongTitle').textContent = title;
-      document.getElementById('currentSongArtist').textContent = artist;
-      isPlaying = true;
-      playIcon.className = 'fa-solid fa-pause';
+    document.getElementById('prevStepBtn').addEventListener('click', () => renderStep(currentStep - 1));
+    document.getElementById('nextStepBtn').addEventListener('click', () => renderStep(currentStep + 1));
+
+    document.getElementById('autoCycleBtn').addEventListener('click', () => {
+      const icon = document.getElementById('cycleIcon');
+      if (cycleTimer) {
+        clearInterval(cycleTimer);
+        cycleTimer = null;
+        icon.className = 'fa-solid fa-play';
+      } else {
+        icon.className = 'fa-solid fa-pause';
+        cycleTimer = setInterval(() => renderStep(currentStep + 1), 3500);
+      }
+    });
+
+    const chipContainer = document.getElementById('moduleChips');
+
+    function renderModule(id) {
+      const mod = modulesData.find((m) => m.id === id) || modulesData[0];
+      document.getElementById('modName').textContent = mod.label;
+      document.getElementById('modRoute').textContent = mod.route;
+      document.getElementById('modDesc').textContent = mod.desc;
+      document.getElementById('modActions').textContent = mod.actions;
+      document.getElementById('modImpact').textContent = mod.impact;
+
+      const thead = document.getElementById('modTableHead');
+      const tbody = document.getElementById('modTableBody');
+      thead.innerHTML = '<tr>' + mod.cols.map((c) => '<th>' + c + '</th>').join('') + '</tr>';
+      tbody.innerHTML = mod.rows
+        .map((r) => '<tr>' + r.map((cell) => '<td>' + cell + '</td>').join('') + '</tr>')
+        .join('');
+
+      document.querySelectorAll('.mod-chip').forEach((chip) => {
+        chip.classList.toggle('active', chip.dataset.mod === mod.id);
+      });
     }
+
+    modulesData.forEach((mod) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mod-chip';
+      btn.dataset.mod = mod.id;
+      btn.textContent = mod.label;
+      btn.addEventListener('click', () => renderModule(mod.id));
+      chipContainer.appendChild(btn);
+    });
+
+    renderModule('resumen');
+
+    const modal = document.getElementById('infoModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+
+    function openModal(title, html) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    document.getElementById('openArchitectureBtn').addEventListener('click', () => {
+      openModal(
+        'Cómo encaja el rol Administrador en MVC',
+        '<p>Esta vista vive en la guía de análisis y diseño para explicar el panel real sin exponer datos internos.</p><ul class="modal-list"><li><strong>Rutas:</strong> <code>/admin/:sec</code> protegida por sesión JWT y rol <code>administrador</code>.</li><li><strong>Controlador:</strong> <code>adminController.js</code> valida formularios y coordina modelos.</li><li><strong>Vista real:</strong> <code>views/admin.ejs</code> renderiza las 13 secciones sobre PostgreSQL.</li><li><strong>Frontera de rol:</strong> configuración de negocio aquí; inspección técnica en el rol <code>desarrollador</code>.</li></ul>'
+      );
+    });
+
+    function openSupplyModal() {
+      openModal(
+        'Flujo de costos, proveedores y materia prima',
+        '<img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Almacén de insumos"><p>El costo real de una microempresa de estaño nace antes de vender:</p><ul class="modal-list"><li><strong>1. Proveedor:</strong> se registra en <code>/admin/proveedores</code>.</li><li><strong>2. Compra:</strong> se anotan kg y monto en <code>/admin/compras</code>; si queda impaga pasa a Cuentas por pagar.</li><li><strong>3. Lote:</strong> <code>/admin/produccion</code> vincula kg consumidos con piezas obtenidas.</li><li><strong>4. Ajuste:</strong> <code>/admin/metales</code> corrige mermas tras conteo físico.</li></ul>'
+      );
+    }
+
+    function openLifecycleModal() {
+      openModal(
+        'Ciclo de un pedido mayorista',
+        '<img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80" alt="Despacho mayorista"><ul class="modal-list"><li><strong>1. Recepción:</strong> el pedido entra desde el checkout cumpliendo el mínimo mayorista.</li><li><strong>2. Cobro:</strong> mientras no se liquide figura en Cuentas por cobrar.</li><li><strong>3. Producción:</strong> si falta stock se abre un lote para completar el pedido.</li><li><strong>4. Despacho:</strong> al marcar <em>Enviado</em> se genera el registro en <code>/admin/envios</code>.</li></ul>'
+      );
+    }
+
+    document.getElementById('openSupplyModalBtn').addEventListener('click', openSupplyModal);
+    document.getElementById('openSupplyModalCard').addEventListener('click', openSupplyModal);
+    document.getElementById('openLifecycleModalBtn').addEventListener('click', openLifecycleModal);
+    document.getElementById('openLifecycleModalCard').addEventListener('click', openLifecycleModal);
+
+    document.querySelectorAll('.chat-row').forEach((row) => {
+      row.addEventListener('click', () => {
+        const item = rulesDetail[row.dataset.rule];
+        if (item) openModal(item.title, item.html);
+      });
+    });
+
+    function openPhotoModal(idx) {
+      const item = galleryItems[idx] || galleryItems[0];
+      openModal(item.title, '<img src="' + item.url + '" alt="' + item.title + '"><p>' + item.text + '</p>');
+    }
+
+    document.querySelectorAll('.mini-thumb').forEach((btn) => {
+      btn.addEventListener('click', () => openPhotoModal(Number(btn.dataset.photo)));
+    });
+
+    document.getElementById('openGalleryModalBtn').addEventListener('click', () => {
+      const html = galleryItems
+        .map((g) => '<img src="' + g.url + '" alt="' + g.title + '"><p style="margin-bottom:12px;"><strong>' + g.title + ':</strong> ' + g.text + '</p>')
+        .join('');
+      openModal('Referencias visuales del taller mayorista', html);
+    });
   </script>
 <% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/popup') %><% } %><script>(function(){var guia=location.pathname.indexOf('/p/guia')===0,emb=location.search.indexOf('embed=1')>-1;var m={'ver catálogo':'/tienda','ver la tienda':'/tienda','explorar catálogo':'/tienda','ver catálogo completo':'/tienda','ver todos los productos →':'/tienda','ir al catálogo':'/tienda','ver todo':'/tienda','ver tienda':'/tienda','explorar':'/tienda','descubrir':'/tienda','ver ahora':'/tienda','ver pieza':'/tienda','ir a pagar':'/tienda','ingresar':'/login','crear cuenta':'/registro','suscribirme':'/registro','cómo se hizo este sistema':'/guia','leer más':'/guia','ver el recorrido':'/guia#pasos','ver más':'/guia'};
 document.querySelectorAll('a').forEach(function(a){var h=a.getAttribute('href'),t=(a.textContent||'').trim().toLowerCase();if((h===null||h===''||h==='#'||h==='#!')&&m[t]){a.setAttribute('href',m[t]);h=m[t];}if(emb&&h&&h.charAt(0)!=='#'&&h.indexOf('javascript')!==0)a.target='_top';});
 if(emb)document.querySelectorAll('button').forEach(function(b){var t=(b.textContent||'').trim().toLowerCase();if(!b.onclick&&!b.id&&['ver catálogo','ver la tienda','ir al catálogo','explorar catálogo','ver tienda'].indexOf(t)>-1)b.addEventListener('click',function(){top.location.href='/tienda';});});})();</script></body>
 </html>
+```[cite: 1, 2, 3]<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muestra del panel administrador - La Cumbre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --burgundy: #0f233b;
+      --burgundy-dark: #0a192c;
+      --burgundy-light: #2f9aab;
+      --bg-paper: #f9f3e7;
+      --card-white: #fffaf0;
+      --text-main: #081627;
+      --text-muted: #2d4562;
+      --border-line: #071221;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ebe7df;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .canvas-container {
+      width: 100%;
+      max-width: 680px;
+      background-color: var(--bg-paper);
+      position: relative;
+      padding: 36px 40px 60px;
+      box-shadow: 0 25px 60px rgba(3,10,20, 0.12);
+      overflow: hidden;
+    }
+
+    .sunlight-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        125deg,
+        rgba(255,250,240, 0.45) 0%,
+        rgba(3,10,20, 0.04) 22%,
+        rgba(255,250,240, 0.35) 45%,
+        rgba(3,10,20, 0.05) 68%,
+        rgba(255,250,240, 0.25) 100%
+      );
+      z-index: 50;
+    }
+
+    .top-ribbon {
+      position: absolute;
+      top: -15px;
+      right: -25px;
+      width: 240px;
+      height: 130px;
+      pointer-events: none;
+      z-index: 40;
+      filter: drop-shadow(0 8px 12px rgba(10,25,44, 0.25));
+      animation: floatRibbon 6s ease-in-out infinite;
+    }
+
+    @keyframes floatRibbon {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(6px) rotate(1.5deg); }
+    }
+
+    .top-banner-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 10;
+      animation: fadeDown 0.8s ease forwards;
+    }
+
+    .top-pill {
+      background-color: var(--burgundy);
+      color: #fffaf0;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      padding: 6px 22px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(15,35,59, 0.25);
+    }
+
+    .top-dot {
+      width: 14px;
+      height: 14px;
+      background-color: var(--burgundy);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      gap: 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .photo-frame-wrapper {
+      position: relative;
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    .heart-badge {
+      position: absolute;
+      top: -12px;
+      left: -12px;
+      width: 38px;
+      height: 38px;
+      background-color: var(--card-white);
+      border: 1.5px solid var(--border-line);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--burgundy);
+      font-size: 14px;
+      z-index: 15;
+      box-shadow: 0 4px 10px rgba(3,10,20, 0.08);
+      animation: pulseHeart 2.5s infinite;
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .photo-outer-box {
+      border: 1.5px solid var(--border-line);
+      border-radius: 26px;
+      padding: 10px;
+      background-color: rgba(255,250,240, 0.65);
+      backdrop-filter: blur(4px);
+    }
+
+    .photo-inner {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      height: 280px;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-outer-box:hover .photo-inner img {
+      transform: scale(1.07);
+    }
+
+    .date-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #fffaf0;
+      border: 1px solid var(--border-line);
+      border-radius: 50px;
+      padding: 3px 14px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(3,10,20, 0.1);
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editorial-box {
+      border-top: 1.5px solid var(--border-line);
+      border-right: 1.5px solid var(--border-line);
+      border-top-right-radius: 28px;
+      padding: 22px 24px 20px 8px;
+      position: relative;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .editorial-title {
+      font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1.12;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .editorial-title span {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .editorial-text {
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 255px;
+      margin-bottom: 16px;
+    }
+
+    .more-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+    }
+
+    .more-pill {
+      border: 1.2px solid var(--border-line);
+      background-color: #fffaf0;
+      border-radius: 50px;
+      padding: 4px 16px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-main);
+      transition: all 0.25s ease;
+    }
+
+    .more-action:hover .more-pill {
+      background-color: var(--burgundy);
+      color: #fffaf0;
+      border-color: var(--burgundy);
+    }
+
+    .more-arrow {
+      width: 22px;
+      height: 22px;
+      border: 1.2px solid var(--border-line);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      background-color: #fffaf0;
+      color: var(--text-main);
+      transition: transform 0.25s ease;
+    }
+
+    .more-action:hover .more-arrow {
+      transform: translateX(3px);
+    }
+
+    .star-badge {
+      position: absolute;
+      right: -19px;
+      top: 50%;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #fffaf0;
+      border: 1.3px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(3,10,20, 0.1);
+      z-index: 20;
+    }
+
+    .star-badge-inner {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--burgundy);
+      color: #fffaf0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+
+    .rose-cutout {
+      position: absolute;
+      right: -35px;
+      bottom: -95px;
+      width: 190px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 50% 20% 50% 30%;
+      mix-blend-mode: multiply;
+      filter: contrast(1.06) saturate(1.1) drop-shadow(6px 12px 14px rgba(3,10,20,0.18));
+      pointer-events: none;
+      z-index: 25;
+      animation: swayRose 5s ease-in-out infinite;
+    }
+
+    @keyframes swayRose {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-2.5deg); }
+    }
+
+    .middle-section {
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 20px;
+      margin-top: 22px;
+      align-items: center;
+      position: relative;
+      z-index: 15;
+    }
+
+    .connector-line {
+      position: absolute;
+      top: -22px;
+      left: 70px;
+      width: 1.5px;
+      height: 22px;
+      background-color: var(--border-line);
+    }
+
+    .lyrics-outer-frame {
+      border: 1.5px solid var(--border-line);
+      border-radius: 26px;
+      padding: 10px;
+      background-color: rgba(255,250,240, 0.6);
+      position: relative;
+    }
+
+    .lyrics-card {
+      background-color: var(--burgundy);
+      color: #fffaf0;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(15,35,59, 0.25);
+    }
+
+    .song-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .spotify-icon {
+      width: 28px;
+      height: 28px;
+      background-color: rgba(255,250,240, 0.92);
+      color: var(--burgundy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .song-meta h4 {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .song-meta span {
+      font-size: 10px;
+      opacity: 0.82;
+      display: block;
+    }
+
+    .lyrics-body {
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: rgba(255,250,240, 0.92);
+    }
+
+    .lyrics-highlight {
+      background-color: rgba(47,154,171, 0.35);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+      color: #fffaf0;
+    }
+
+    .card-route {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255,250,240, 0.28);
+      font-size: 9.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(255,250,240, 0.85);
+    }
+
+    .card-route code {
+      background: rgba(255,250,240, 0.16);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 9px;
+      color: #fffaf0;
+    }
+
+    .playlist-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 24px;
+    }
+
+    .hearts-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 11px;
+    }
+
+    .hearts-row .active {
+      color: var(--burgundy);
+    }
+
+    .hearts-row .inactive {
+      color: #a0acbc;
+    }
+
+    .playlist-box {
+      width: 100%;
+      max-width: 220px;
+      background-color: #fffaf0;
+      border: 1.4px solid var(--border-line);
+      border-radius: 18px;
+      padding: 14px 14px 24px;
+      position: relative;
+      box-shadow: 0 8px 20px rgba(3,10,20, 0.05);
+    }
+
+    .playlist-title {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .track-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .track-item:hover, .track-item.playing {
+      background-color: #f3ead8;
+    }
+
+    .track-item i {
+      font-size: 12px;
+      color: var(--text-main);
+      width: 14px;
+      text-align: center;
+    }
+
+    .track-item.playing i {
+      color: var(--burgundy-light);
+    }
+
+    .track-info p {
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .track-info small {
+      font-size: 8.5px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .play-floating-btn {
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #fffaf0;
+      border: 1.4px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(3,10,20, 0.12);
+      transition: transform 0.2s;
+    }
+
+    .play-floating-btn:hover {
+      transform: translateX(-50%) scale(1.1);
+    }
+
+    .play-floating-inner {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--burgundy);
+      color: #fffaf0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+    }
+
+    .nav-pills-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+      align-self: flex-end;
+    }
+
+    .pill-btn {
+      padding: 4px 16px;
+      border-radius: 50px;
+      font-size: 9.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill-btn.outline {
+      background: #fffaf0;
+      border: 1.2px solid var(--border-line);
+      color: var(--text-main);
+    }
+
+    .pill-btn.outline:hover {
+      background: #f4ede0;
+    }
+
+    .pill-btn.solid {
+      background: var(--burgundy);
+      border: 1.2px solid var(--burgundy);
+      color: #fffaf0;
+    }
+
+    .pill-btn.solid:hover {
+      background: var(--burgundy-dark);
+    }
+
+    /* Mapa de los 13 módulos del panel /admin/:sec */
+    .modules-section {
+      margin-top: 30px;
+      border: 1.5px solid var(--border-line);
+      border-radius: 24px;
+      padding: 18px;
+      background-color: rgba(255,250,240, 0.78);
+      position: relative;
+      z-index: 15;
+    }
+
+    .modules-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modules-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--burgundy);
+    }
+
+    .modules-badge {
+      background-color: var(--burgundy);
+      color: #fffaf0;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 3px 12px;
+      border-radius: 50px;
+      text-transform: uppercase;
+    }
+
+    .chip-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .mod-chip {
+      border: 1.1px solid var(--border-line);
+      background-color: #fffaf0;
+      color: var(--text-main);
+      border-radius: 50px;
+      padding: 4px 10px;
+      font-size: 9.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mod-chip:hover {
+      background-color: #f1e7d4;
+    }
+
+    .mod-chip.active {
+      background-color: var(--burgundy);
+      color: #fffaf0;
+      border-color: var(--burgundy);
+    }
+
+    .mod-preview {
+      background-color: #fffaf0;
+      border: 1.2px solid var(--border-line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .mod-preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mod-preview-top h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+
+    .mod-preview-top code {
+      font-size: 9.5px;
+      background-color: #f3ead8;
+      color: var(--burgundy);
+      padding: 2px 8px;
+      border-radius: 50px;
+    }
+
+    .mod-preview-desc {
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .mod-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mod-meta-box {
+      background-color: var(--bg-paper);
+      border: 1px solid rgba(7,18,33, 0.2);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .mod-meta-box strong {
+      display: block;
+      font-size: 8.5px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--burgundy-light);
+      margin-bottom: 2px;
+    }
+
+    .mod-meta-box span {
+      font-size: 10px;
+      color: var(--text-main);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .demo-table-wrap {
+      overflow-x: auto;
+      border: 1px solid rgba(7,18,33, 0.18);
+      border-radius: 10px;
+    }
+
+    .demo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5px;
+    }
+
+    .demo-table th {
+      background-color: var(--burgundy);
+      color: #fffaf0;
+      text-align: left;
+      padding: 5px 8px;
+      font-weight: 600;
+    }
+
+    .demo-table td {
+      padding: 5px 8px;
+      border-top: 1px solid rgba(7,18,33, 0.12);
+      color: var(--text-main);
+    }
+
+    .demo-note {
+      margin-top: 8px;
+      font-size: 9px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 185px;
+      gap: 14px;
+      margin-top: 28px;
+      position: relative;
+      z-index: 15;
+    }
+
+    .media-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .media-card {
+      width: 100%;
+      height: 285px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 10px 22px rgba(3,10,20, 0.08);
+      cursor: pointer;
+      border: 1.2px solid var(--border-line);
+    }
+
+    .media-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .media-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .media-caption {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(15,35,59, 0.86);
+      color: #fffaf0;
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 9px;
+      line-height: 1.35;
+    }
+
+    .video-play-overlay {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255,250,240, 0.35);
+      backdrop-filter: blur(4px);
+      border: 2px solid #fffaf0;
+      color: #fffaf0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .media-card:hover .video-play-overlay {
+      transform: translate(-50%, -50%) scale(1.12);
+      background: rgba(15,35,59, 0.85);
+    }
+
+    .dual-pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1.2px solid var(--border-line);
+      border-radius: 50px;
+      overflow: hidden;
+      background: #fffaf0;
+      font-size: 9px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .dual-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .dual-pill .left-tag {
+      background-color: var(--burgundy);
+      color: #fffaf0;
+      padding: 4px 10px;
+    }
+
+    .dual-pill .right-tag {
+      padding: 4px 10px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dual-pill .right-tag i {
+      color: var(--burgundy);
+      font-size: 10px;
+    }
+
+    .chat-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .chat-widget {
+      background-color: #fffaf0;
+      border: 1.2px solid var(--border-line);
+      border-radius: 16px;
+      padding: 18px 12px 12px;
+      box-shadow: 0 10px 25px rgba(3,10,20, 0.06);
+      position: relative;
+      margin-top: 8px;
+    }
+
+    .chat-badge-top {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--burgundy);
+      color: #fffaf0;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 3px 14px;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    .bow-decoration {
+      position: absolute;
+      top: -16px;
+      right: -12px;
+      width: 44px;
+      height: 36px;
+      z-index: 20;
+      filter: drop-shadow(0 3px 5px rgba(3,10,20,0.2));
+      animation: wiggleBow 4s ease-in-out infinite;
+    }
+
+    @keyframes wiggleBow {
+      0%, 100% { transform: rotate(8deg); }
+      50% { transform: rotate(15deg); }
+    }
+
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chat-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px;
+      border-radius: 10px;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .chat-row:hover {
+      background-color: #f3ead8;
+    }
+
+    .chat-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--burgundy);
+      color: #fffaf0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .chat-text {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .chat-text h5 {
+      font-size: 9.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-text p {
+      font-size: 8.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-gallery-box {
+      background-color: var(--burgundy);
+      border-radius: 14px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      position: relative;
+      box-shadow: 0 8px 18px rgba(15,35,59, 0.25);
+    }
+
+    .mini-thumb {
+      height: 68px;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      background: #0a192c;
+    }
+
+    .mini-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .expand-glass-card {
+      position: absolute;
+      bottom: -8px;
+      right: -8px;
+      width: 52px;
+      height: 52px;
+      background: rgba(255,250,240, 0.85);
+      backdrop-filter: blur(6px);
+      border: 1.2px solid var(--border-line);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(3,10,20, 0.14);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .expand-glass-card:hover {
+      transform: scale(1.06);
+    }
+
+    .expand-glass-card i {
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    /* Ventana modal de inspección */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8,22,39, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background-color: var(--card-white);
+      border: 1.5px solid var(--border-line);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 24px 50px rgba(3,10,20, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(7,18,33, 0.15);
+    }
+
+    .modal-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--burgundy);
+    }
+
+    .modal-close {
+      border: 1.2px solid var(--border-line);
+      background: var(--bg-paper);
+      color: var(--text-main);
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: var(--burgundy);
+      color: #fffaf0;
+    }
+
+    .modal-body {
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .modal-body img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border-line);
+      margin-bottom: 12px;
+    }
+
+    .modal-list {
+      margin: 10px 0 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-list strong {
+      color: var(--text-main);
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .canvas-container { padding: 24px 18px 40px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .middle-section { grid-template-columns: 1fr; }
+      .bottom-grid { grid-template-columns: 1fr; }
+      .mod-meta-grid { grid-template-columns: 1fr; }
+      .rose-cutout { width: 140px; height: 160px; right: -15px; bottom: -40px; }
+    }
+  </style>
+<% if (typeof embed !== "undefined" && embed) { %><style>body{padding-top:0!important}</style><% } %></head>
+<body><% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/barra') %><% } %>
+
+  <main class="canvas-container">
+    <div class="sunlight-overlay"></div>
+
+    <svg class="top-ribbon" viewBox="0 0 260 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-10 -20 C 30 60, 110 40, 150 95 C 185 140, 230 120, 270 85 L 270 115 C 225 145, 175 155, 135 110 C 95 65, 15 85, -25 5 Z" fill="url(#ribbonGrad)" />
+      <defs>
+        <linearGradient id="ribbonGrad" x1="0" y1="0" x2="260" y2="140" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#268799"/>
+          <stop offset="50%" stop-color="#0a192c"/>
+          <stop offset="100%" stop-color="#2e97a8"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <header class="top-banner-wrapper">
+      <div class="top-pill">MUESTRA DEL SISTEMA · ROL ADMINISTRADOR</div>
+      <div class="top-dot"></div>
+    </header>
+
+    <section class="hero-grid">
+      <div class="photo-frame-wrapper">
+        <div class="heart-badge" title="Control de fundición y mayorista"><i class="fa-solid fa-industry"></i></div>
+        <div class="photo-outer-box">
+          <div class="photo-inner">
+            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=640&q=80" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Taller metalúrgico artesanal de estaño">
+            <div class="date-pill">EJEMPLO ILUSTRATIVO</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="editorial-box">
+          <h1 class="editorial-title">Panel <span>Admin</span></h1>
+          <p class="editorial-text">Esta pantalla no muestra cifras reales de PostgreSQL: documenta qué controla el administrador en la microempresa mayorista de estaño (costos, proveedores, lotes, cuentas y despachos).</p>
+          <button type="button" class="more-action" id="openArchitectureBtn">
+            <span class="more-pill">ALCANCE MVC</span>
+            <span class="more-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+          </button>
+
+          <div class="star-badge" title="Acceso protegido por JWT">
+            <div class="star-badge-inner"><i class="fa-solid fa-shield-halved"></i></div>
+          </div>
+
+          <img class="rose-cutout" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=500&q=80" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Control técnico de producción en taller">
+        </div>
+      </div>
+    </section>
+
+    <section class="middle-section">
+      <div class="connector-line"></div>
+
+      <div class="lyrics-outer-frame">
+        <div class="lyrics-card">
+          <div class="song-header">
+            <div class="spotify-icon"><i class="fa-solid fa-layer-group" id="cardIcon"></i></div>
+            <div class="song-meta">
+              <h4 id="focusTitle">Costos y márgenes</h4>
+              <span id="focusSubtitle">Bloque financiero · datos ficticios</span>
+            </div>
+          </div>
+          <p class="lyrics-body" id="focusBody">
+            Compara ingresos por pedidos no cancelados contra compras de estaño y gastos operativos.
+            <span class="lyrics-highlight">El costo unitario parte de 55 % estimado</span> y debe calibrarse con el propietario según merma, moldes y mano de obra.
+          </p>
+          <div class="card-route">
+            <span>Ruta real protegida</span>
+            <code id="focusRoute">/admin/finanzas</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="playlist-column">
+        <div class="hearts-row" id="stepDots">
+          <i class="fa-solid fa-circle active"></i>
+          <i class="fa-solid fa-circle inactive"></i>
+          <i class="fa-solid fa-circle inactive"></i>
+        </div>
+
+        <div class="playlist-box">
+          <div class="playlist-title">Ejes de análisis del rol</div>
+
+          <button type="button" class="track-item playing" data-step="0">
+            <i class="fa-solid fa-coins"></i>
+            <div class="track-info">
+              <p>Costos y márgenes</p>
+              <small>Ingresos, compras y gastos</small>
+            </div>
+          </button>
+
+          <button type="button" class="track-item" data-step="1">
+            <i class="fa-solid fa-truck-field"></i>
+            <div class="track-info">
+              <p>Proveedores y metal</p>
+              <small>Lingote, kg y cuentas</small>
+            </div>
+          </button>
+
+          <button type="button" class="track-item" data-step="2">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <div class="track-info">
+              <p>Lotes y mayorista</p>
+              <small>Consumo, stock y envío</small>
+            </div>
+          </button>
+
+          <button type="button" class="play-floating-btn" id="autoCycleBtn" title="Alternar recorrido automático" aria-label="Alternar recorrido automático">
+            <div class="play-floating-inner"><i class="fa-solid fa-play" id="cycleIcon"></i></div>
+          </button>
+        </div>
+
+        <div class="nav-pills-row">
+          <button type="button" class="pill-btn outline" id="prevStepBtn">Atrás</button>
+          <button type="button" class="pill-btn solid" id="nextStepBtn">Siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="modules-section" aria-label="Mapa funcional de los 13 módulos administrativos">
+      <div class="modules-head">
+        <h2 class="modules-title">Mapa de los 13 módulos en <code>views/admin.ejs</code></h2>
+        <span class="modules-badge">Sin conexión a BD · muestra</span>
+      </div>
+
+      <div class="chip-strip" id="moduleChips"></div>
+
+      <div class="mod-preview" id="modulePreview">
+        <div class="mod-preview-top">
+          <h3 id="modName"></h3>
+          <code id="modRoute"></code>
+        </div>
+        <p class="mod-preview-desc" id="modDesc"></p>
+        <div class="mod-meta-grid">
+          <div class="mod-meta-box">
+            <strong>Entradas y acciones</strong>
+            <span id="modActions"></span>
+          </div>
+          <div class="mod-meta-box">
+            <strong>Impacto en el sistema</strong>
+            <span id="modImpact"></span>
+          </div>
+        </div>
+        <div class="demo-table-wrap">
+          <table class="demo-table">
+            <thead id="modTableHead"></thead>
+            <tbody id="modTableBody"></tbody>
+          </table>
+        </div>
+        <p class="demo-note">Valores de ejemplo para análisis y diseño. Los registros reales viven en el módulo privado del administrador.</p>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="media-col">
+        <div class="media-card" id="openSupplyModalCard" role="button" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Almacén de insumos y despacho mayorista">
+          <div class="media-caption">Abastecimiento: proveedor → compra en kg → stock de metal</div>
+        </div>
+        <button type="button" class="dual-pill" id="openSupplyModalBtn">
+          <span class="left-tag">Insumos</span>
+          <span class="right-tag">Ver flujo<i class="fa-solid fa-arrow-right"></i></span>
+        </button>
+      </div>
+
+      <div class="media-col">
+        <div class="media-card" id="openLifecycleModalCard" role="button" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Preparación de cajas para entrega mayorista">
+          <div class="video-play-overlay"><i class="fa-solid fa-diagram-project"></i></div>
+          <div class="media-caption">Pedido mayorista → estado Enviado → registro de envío</div>
+        </div>
+        <button type="button" class="dual-pill" id="openLifecycleModalBtn">
+          <span class="left-tag">Despacho</span>
+          <span class="right-tag">Ver reglas<i class="fa-solid fa-circle-info"></i></span>
+        </button>
+      </div>
+
+      <div class="chat-col">
+        <div class="chat-widget">
+          <div class="chat-badge-top">REGLAS CLAVE</div>
+
+          <svg class="bow-decoration" viewBox="0 0 60 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 25 C 15 5, 2 12, 8 26 C 12 35, 24 28, 30 25 Z" fill="#0f233b"/>
+            <path d="M30 25 C 45 5, 58 12, 52 26 C 48 35, 36 28, 30 25 Z" fill="#27899a"/>
+            <path d="M27 26 L 14 46 L 22 44 L 30 28 Z" fill="#0a192c"/>
+            <path d="M33 26 L 46 46 L 38 44 L 30 28 Z" fill="#0c1d33"/>
+            <circle cx="30" cy="25" r="5" fill="#081526"/>
+          </svg>
+
+          <div class="chat-list">
+            <button type="button" class="chat-row" data-rule="costo">
+              <div class="chat-avatar"><i class="fa-solid fa-percent"></i></div>
+              <div class="chat-text">
+                <h5>Margen 55 %</h5>
+                <p>Supuesto inicial por pieza</p>
+              </div>
+            </button>
+
+            <button type="button" class="chat-row" data-rule="mayor">
+              <div class="chat-avatar"><i class="fa-solid fa-cubes"></i></div>
+              <div class="chat-text">
+                <h5>Mínimo mayorista</h5>
+                <p>Configurable en Diseño</p>
+              </div>
+            </button>
+
+            <button type="button" class="chat-row" data-rule="envio">
+              <div class="chat-avatar"><i class="fa-solid fa-truck"></i></div>
+              <div class="chat-text">
+                <h5>Disparador envío</h5>
+                <p>Al pasar a "Enviado"</p>
+              </div>
+            </button>
+
+            <button type="button" class="chat-row" data-rule="respaldo">
+              <div class="chat-avatar"><i class="fa-solid fa-database"></i></div>
+              <div class="chat-text">
+                <h5>Respaldo JSON</h5>
+                <p>Excluye contraseñas</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="mini-gallery-box">
+          <button type="button" class="mini-thumb" data-photo="0" title="Ver vista de fundición y control">
+            <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=400&q=80" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Inspección de piezas en taller">
+          </button>
+          <button type="button" class="mini-thumb" data-photo="1" title="Ver vista de empaque mayorista">
+            <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=400&q=80" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'" alt="Logística y cajas de despacho">
+          </button>
+          <button type="button" class="expand-glass-card" id="openGalleryModalBtn" title="Ver láminas de referencia">
+            <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Detalle</h3>
+        <button type="button" class="modal-close" id="closeModalBtn">Cerrar</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const focusSteps = [
+      {
+        icon: 'fa-solid fa-layer-group',
+        title: 'Costos y márgenes',
+        subtitle: 'Bloque financiero · datos ficticios',
+        route: '/admin/finanzas',
+        html: 'Compara ingresos por pedidos no cancelados contra compras de estaño y gastos operativos. <span class="lyrics-highlight">El costo unitario parte de 55 % estimado</span> y debe calibrarse con el propietario según merma, moldes y mano de obra.'
+      },
+      {
+        icon: 'fa-solid fa-truck-field',
+        title: 'Proveedores y metal',
+        subtitle: 'Abastecimiento · datos ficticios',
+        route: '/admin/proveedores',
+        html: 'Registra quién vende lingote o insumos, cuánto ingresa en kg y si quedó pagado o pendiente. <span class="lyrics-highlight">Evita compras sin respaldo</span> y separa deuda con proveedores de los gastos diarios.'
+      },
+      {
+        icon: 'fa-solid fa-boxes-stacked',
+        title: 'Lotes y mayorista',
+        subtitle: 'Taller y entrega · datos ficticios',
+        route: '/admin/produccion',
+        html: 'Convierte kg de metal en piezas terminadas listas para pedidos por mayor. <span class="lyrics-highlight">Al cerrar un lote sube el stock</span> y al marcar un pedido como Enviado nace el seguimiento.'
+      }
+    ];
+
+    const modulesData = [
+      {
+        id: 'resumen',
+        label: 'Resumen',
+        route: '/admin/resumen',
+        desc: 'Vista de entrada con cinco indicadores rápidos para detectar quiebres de stock y volumen activo.',
+        actions: 'Lectura de KPIs y salto a cada pestaña operativa.',
+        impact: 'Prioriza reposición de piezas con stock menor a 10 unidades.',
+        cols: ['Indicador (muestra)', 'Valor ficticio', 'Criterio'],
+        rows: [
+          ['Pedidos registrados', '18', 'Incluye historial general'],
+          ['Ventas válidas', 'Bs 14.200', 'Excluye pedidos cancelados'],
+          ['Productos con stock < 10', '3', 'Alerta de nuevo lote']
+        ]
+      },
+      {
+        id: 'finanzas',
+        label: 'Ganancias',
+        route: '/admin/finanzas',
+        desc: 'Cruza ingresos, compras de materia prima, gastos operativos e inversiones.',
+        actions: 'Revisión de ganancia neta operativa y margen por producto.',
+        impact: 'Fórmula base: ingresos − compras de metal − gastos (inversiones aparte).',
+        cols: ['Producto (muestra)', 'Precio', 'Costo est. 55 %'],
+        rows: [
+          ['Jarra colonial', 'Bs 180', 'Bs 99'],
+          ['Bandeja labrada', 'Bs 240', 'Bs 132'],
+          ['Candelabro doble', 'Bs 150', 'Bs 82,50']
+        ]
+      },
+      {
+        id: 'pedidos',
+        label: 'Ventas',
+        route: '/admin/pedidos',
+        desc: 'Controla pedidos mayoristas, método de pago, destino y transición de estados.',
+        actions: 'POST /admin/estado con nuevo estado y transportista opcional.',
+        impact: 'Cambiar a "Enviado" genera automáticamente el registro en Envíos.',
+        cols: ['Pedido', 'Cliente (muestra)', 'Estado ejemplo'],
+        rows: [
+          ['#104', 'Casa Andina', 'Confirmado'],
+          ['#105', 'Galería Sur', 'En producción'],
+          ['#106', 'Tienda Altiplano', 'Enviado']
+        ]
+      },
+      {
+        id: 'productos',
+        label: 'Productos',
+        route: '/admin/productos',
+        desc: 'Alta, edición y ocultamiento lógico del catálogo sin borrar historial de ventas.',
+        actions: 'POST /admin/producto y POST /admin/producto/visibilidad.',
+        impact: 'Define precio, stock, material, medidas e imagen del catálogo.',
+        cols: ['Pieza (muestra)', 'Stock', 'Visible'],
+        rows: [
+          ['Plato decorativo', '24', 'Sí'],
+          ['Azucarero liso', '8', 'Sí'],
+          ['Edición feria 2025', '0', 'No']
+        ]
+      },
+      {
+        id: 'proveedores',
+        label: 'Proveedores',
+        route: '/admin/proveedores',
+        desc: 'Directorio de abastecedores de estaño, fundentes, moldes y empaque.',
+        actions: 'POST /admin/proveedor con contacto, teléfono, ciudad y material.',
+        impact: 'Alimenta el selector de proveedores al registrar compras.',
+        cols: ['Proveedor (muestra)', 'Ciudad', 'Material'],
+        rows: [
+          ['Fundición Norte', 'Oruro', 'Estaño en lingote'],
+          ['Insumos Illimani', 'El Alto', 'Fundente y lijas'],
+          ['Cartones del Valle', 'La Paz', 'Cajas mayoristas']
+        ]
+      },
+      {
+        id: 'compras',
+        label: 'Compras metal',
+        route: '/admin/compras',
+        desc: 'Registra entradas de materia prima en kilogramos, costo total y condición de pago.',
+        actions: 'POST /admin/compra con proveedor, metal, kg, costo y casilla Pagada.',
+        impact: 'Si no se marca pagada, pasa a Cuentas por pagar.',
+        cols: ['Compra', 'Metal', 'Estado ejemplo'],
+        rows: [
+          ['C-21', 'Estaño 99 % (25 kg)', 'Pagada'],
+          ['C-22', 'Estaño 99 % (15 kg)', 'Por pagar']
+        ]
+      },
+      {
+        id: 'produccion',
+        label: 'Producción',
+        route: '/admin/produccion',
+        desc: 'Planifica lotes por producto vinculando piezas esperadas y kg de metal consumidos.',
+        actions: 'POST /admin/lote y POST /admin/lote/finalizar.',
+        impact: 'Controla transformación de materia prima en producto terminado.',
+        cols: ['Lote', 'Piezas', 'Metal / estado'],
+        rows: [
+          ['L-09', '20 jarras', '11,5 kg · En proceso'],
+          ['L-08', '30 platos', '14,0 kg · Terminado']
+        ]
+      },
+      {
+        id: 'cuentas',
+        label: 'Cobrar / Pagar',
+        route: '/admin/cuentas',
+        desc: 'Separa pedidos pendientes de cobro de compras a proveedores aún no liquidadas.',
+        actions: 'POST /admin/cobrar y POST /admin/compra/pagar.',
+        impact: 'Evita confundir facturación mayorista con efectivo disponible.',
+        cols: ['Tipo', 'Referencia (muestra)', 'Monto ficticio'],
+        rows: [
+          ['Por cobrar', 'Pedido #104', 'Bs 2.160'],
+          ['Por pagar', 'Compra C-22', 'Bs 3.450']
+        ]
+      },
+      {
+        id: 'gastos',
+        label: 'Gastos',
+        route: '/admin/gastos',
+        desc: 'Clasifica salidas en Operativo, Inversión, Marketing, Envíos u Otros.',
+        actions: 'POST /admin/gasto con concepto, categoría y monto en Bs.',
+        impact: 'Distingue gasto corriente de inversión en herramientas o moldes.',
+        cols: ['Concepto (muestra)', 'Categoría', 'Monto'],
+        rows: [
+          ['Gas de fundición', 'Operativo', 'Bs 280'],
+          ['Molde de silicona', 'Inversión', 'Bs 620']
+        ]
+      },
+      {
+        id: 'envios',
+        label: 'Envíos',
+        route: '/admin/envios',
+        desc: 'Administra transportista, código de seguimiento y estado de entrega.',
+        actions: 'POST /admin/envio por cada despacho creado desde Ventas.',
+        impact: 'Da trazabilidad al cliente mayorista fuera de taller.',
+        cols: ['Envío', 'Destino (muestra)', 'Estado'],
+        rows: [
+          ['E-12', 'Santa Cruz', 'En tránsito'],
+          ['E-11', 'Cochabamba', 'Entregado']
+        ]
+      },
+      {
+        id: 'metales',
+        label: 'Metales',
+        route: '/admin/metales',
+        desc: 'Ajusta existencias en kg y costo de referencia por kg tras conteo físico.',
+        actions: 'POST /admin/metal con stock_kg y costo_kg.',
+        impact: 'Corrige diferencias por merma, escoria o refundición.',
+        cols: ['Metal (muestra)', 'Stock ref.', 'Costo/kg ref.'],
+        rows: [
+          ['Estaño refinado', '42,5 kg', 'Bs 230'],
+          ['Aleación soldadura', '6,0 kg', 'Bs 185']
+        ]
+      },
+      {
+        id: 'reportes',
+        label: 'Reportes',
+        route: '/admin/reportes',
+        desc: 'Exporta documentos PDF y respaldo completo de tablas en formato JSON.',
+        actions: 'GET /admin/reporte/{ventas,inventario,finanzas} y /admin/respaldo.',
+        impact: 'Respalda datos sin exponer hashes de contraseñas.',
+        cols: ['Salida', 'Formato', 'Uso académico / gestión'],
+        rows: [
+          ['Ventas / Inventario / Finanzas', 'PDF', 'Corte periódico'],
+          ['Respaldo de tablas', 'JSON', 'Archivo de seguridad']
+        ]
+      },
+      {
+        id: 'diseno',
+        label: 'Diseño sitio',
+        route: '/admin/diseno',
+        desc: 'Parametriza textos comerciales, color, horarios, zonas y mínimo mayorista.',
+        actions: 'POST /admin/diseno sobre la tabla de configuración.',
+        impact: 'Cambia reglas comerciales sin editar plantillas ni desplegar.',
+        cols: ['Parámetro', 'Ejemplo', 'Dónde aplica'],
+        rows: [
+          ['minimo_mayor', '6 piezas', 'Validación de compra'],
+          ['paises_envio', 'Bolivia y exterior', 'Información comercial']
+        ]
+      }
+    ];
+
+    const rulesDetail = {
+      costo: {
+        title: 'Regla del costo estimado (55 %)',
+        html: '<p>En el análisis inicial, el sistema estima el costo por pieza como 55 % del precio de venta para no bloquear el arranque.</p><ul class="modal-list"><li><strong>Limitación detectada:</strong> no separa todavía merma de fundición ni desgaste de molde por modelo.</li><li><strong>Siguiente paso:</strong> ajustar el costo por producto junto al propietario con pesos reales.</li></ul>'
+      },
+      mayor: {
+        title: 'Mínimo de venta por mayor',
+        html: '<p>El parámetro <code>minimo_mayor</code> se edita en <code>/admin/diseno</code> sin tocar código fuente.</p><ul class="modal-list"><li><strong>Por qué importa:</strong> evita inconsistencias entre el discurso comercial y la validación del carrito.</li><li><strong>Criterio de diseño:</strong> unificar el valor con el informe del proyecto antes de evaluar.</li></ul>'
+      },
+      envio: {
+        title: 'Creación automática de envíos',
+        html: '<p>El administrador no carga envíos desde cero: primero cambia el pedido a <strong>Enviado</strong> en <code>/admin/pedidos</code>.</p><ul class="modal-list"><li><strong>Efecto:</strong> se crea el registro asociado al pedido y al cliente.</li><li><strong>Seguimiento:</strong> en <code>/admin/envios</code> se completa transportista, código y estado.</li></ul>'
+      },
+      respaldo: {
+        title: 'Reportes PDF y respaldo JSON',
+        html: '<p>Desde <code>/admin/reportes</code> se generan tres PDF (ventas, inventario, finanzas) con <code>pdfkit</code> y un respaldo JSON.</p><ul class="modal-list"><li><strong>Privacidad:</strong> el JSON excluye contraseñas.</li><li><strong>Riesgo operativo:</strong> conviene guardar copias fuera del navegador con fecha.</li></ul>'
+      }
+    };
+
+    const galleryItems = [
+      {
+        title: 'Control de calidad en taller',
+        url: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=900&q=80',
+        text: 'Antes de pasar un lote a Terminado conviene verificar peso, acabado y piezas defectuosas que vuelven a fundición.'
+      },
+      {
+        title: 'Empaque y salida mayorista',
+        url: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80',
+        text: 'Los pedidos por mayor requieren protección entre piezas para evitar abolladuras en el estaño durante el transporte.'
+      }
+    ];
+
+    let currentStep = 0;
+    let cycleTimer = null;
+
+    function renderStep(index) {
+      currentStep = (index + focusSteps.length) % focusSteps.length;
+      const step = focusSteps[currentStep];
+      document.getElementById('cardIcon').className = step.icon;
+      document.getElementById('focusTitle').textContent = step.title;
+      document.getElementById('focusSubtitle').textContent = step.subtitle;
+      document.getElementById('focusBody').innerHTML = step.html;
+      document.getElementById('focusRoute').textContent = step.route;
+
+      document.querySelectorAll('.track-item').forEach((btn, idx) => {
+        btn.classList.toggle('playing', idx === currentStep);
+      });
+      document.querySelectorAll('#stepDots i').forEach((dot, idx) => {
+        dot.className = idx === currentStep ? 'fa-solid fa-circle active' : 'fa-solid fa-circle inactive';
+      });
+    }
+
+    document.querySelectorAll('.track-item').forEach((btn) => {
+      btn.addEventListener('click', () => renderStep(Number(btn.dataset.step)));
+    });
+
+    document.getElementById('prevStepBtn').addEventListener('click', () => renderStep(currentStep - 1));
+    document.getElementById('nextStepBtn').addEventListener('click', () => renderStep(currentStep + 1));
+
+    document.getElementById('autoCycleBtn').addEventListener('click', () => {
+      const icon = document.getElementById('cycleIcon');
+      if (cycleTimer) {
+        clearInterval(cycleTimer);
+        cycleTimer = null;
+        icon.className = 'fa-solid fa-play';
+      } else {
+        icon.className = 'fa-solid fa-pause';
+        cycleTimer = setInterval(() => renderStep(currentStep + 1), 3500);
+      }
+    });
+
+    const chipContainer = document.getElementById('moduleChips');
+
+    function renderModule(id) {
+      const mod = modulesData.find((m) => m.id === id) || modulesData[0];
+      document.getElementById('modName').textContent = mod.label;
+      document.getElementById('modRoute').textContent = mod.route;
+      document.getElementById('modDesc').textContent = mod.desc;
+      document.getElementById('modActions').textContent = mod.actions;
+      document.getElementById('modImpact').textContent = mod.impact;
+
+      const thead = document.getElementById('modTableHead');
+      const tbody = document.getElementById('modTableBody');
+      thead.innerHTML = '<tr>' + mod.cols.map((c) => '<th>' + c + '</th>').join('') + '</tr>';
+      tbody.innerHTML = mod.rows
+        .map((r) => '<tr>' + r.map((cell) => '<td>' + cell + '</td>').join('') + '</tr>')
+        .join('');
+
+      document.querySelectorAll('.mod-chip').forEach((chip) => {
+        chip.classList.toggle('active', chip.dataset.mod === mod.id);
+      });
+    }
+
+    modulesData.forEach((mod) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mod-chip';
+      btn.dataset.mod = mod.id;
+      btn.textContent = mod.label;
+      btn.addEventListener('click', () => renderModule(mod.id));
+      chipContainer.appendChild(btn);
+    });
+
+    renderModule('resumen');
+
+    const modal = document.getElementById('infoModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+
+    function openModal(title, html) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    document.getElementById('openArchitectureBtn').addEventListener('click', () => {
+      openModal(
+        'Cómo encaja el rol Administrador en MVC',
+        '<p>Esta vista vive en la guía de análisis y diseño para explicar el panel real sin exponer datos internos.</p><ul class="modal-list"><li><strong>Rutas:</strong> <code>/admin/:sec</code> protegida por sesión JWT y rol <code>administrador</code>.</li><li><strong>Controlador:</strong> <code>adminController.js</code> valida formularios y coordina modelos.</li><li><strong>Vista real:</strong> <code>views/admin.ejs</code> renderiza las 13 secciones sobre PostgreSQL.</li><li><strong>Frontera de rol:</strong> configuración de negocio aquí; inspección técnica en el rol <code>desarrollador</code>.</li></ul>'
+      );
+    });
+
+    function openSupplyModal() {
+      openModal(
+        'Flujo de costos, proveedores y materia prima',
+        '<img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Almacén de insumos"><p>El costo real de una microempresa de estaño nace antes de vender:</p><ul class="modal-list"><li><strong>1. Proveedor:</strong> se registra en <code>/admin/proveedores</code>.</li><li><strong>2. Compra:</strong> se anotan kg y monto en <code>/admin/compras</code>; si queda impaga pasa a Cuentas por pagar.</li><li><strong>3. Lote:</strong> <code>/admin/produccion</code> vincula kg consumidos con piezas obtenidas.</li><li><strong>4. Ajuste:</strong> <code>/admin/metales</code> corrige mermas tras conteo físico.</li></ul>'
+      );
+    }
+
+    function openLifecycleModal() {
+      openModal(
+        'Ciclo de un pedido mayorista',
+        '<img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80" alt="Despacho mayorista"><ul class="modal-list"><li><strong>1. Recepción:</strong> el pedido entra desde el checkout cumpliendo el mínimo mayorista.</li><li><strong>2. Cobro:</strong> mientras no se liquide figura en Cuentas por cobrar.</li><li><strong>3. Producción:</strong> si falta stock se abre un lote para completar el pedido.</li><li><strong>4. Despacho:</strong> al marcar <em>Enviado</em> se genera el registro en <code>/admin/envios</code>.</li></ul>'
+      );
+    }
+
+    document.getElementById('openSupplyModalBtn').addEventListener('click', openSupplyModal);
+    document.getElementById('openSupplyModalCard').addEventListener('click', openSupplyModal);
+    document.getElementById('openLifecycleModalBtn').addEventListener('click', openLifecycleModal);
+    document.getElementById('openLifecycleModalCard').addEventListener('click', openLifecycleModal);
+
+    document.querySelectorAll('.chat-row').forEach((row) => {
+      row.addEventListener('click', () => {
+        const item = rulesDetail[row.dataset.rule];
+        if (item) openModal(item.title, item.html);
+      });
+    });
+
+    function openPhotoModal(idx) {
+      const item = galleryItems[idx] || galleryItems[0];
+      openModal(item.title, '<img src="' + item.url + '" alt="' + item.title + '"><p>' + item.text + '</p>');
+    }
+
+    document.querySelectorAll('.mini-thumb').forEach((btn) => {
+      btn.addEventListener('click', () => openPhotoModal(Number(btn.dataset.photo)));
+    });
+
+    document.getElementById('openGalleryModalBtn').addEventListener('click', () => {
+      const html = galleryItems
+        .map((g) => '<img src="' + g.url + '" alt="' + g.title + '"><p style="margin-bottom:12px;"><strong>' + g.title + ':</strong> ' + g.text + '</p>')
+        .join('');
+      openModal('Referencias visuales del taller mayorista', html);
+    });
+  </script>
+<% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/popup') %><% } %><script>(function(){var guia=location.pathname.indexOf('/p/guia')===0,emb=location.search.indexOf('embed=1')>-1;var m={'ver catálogo':'/tienda','ver la tienda':'/tienda','explorar catálogo':'/tienda','ver catálogo completo':'/tienda','ver todos los productos →':'/tienda','ir al catálogo':'/tienda','ver todo':'/tienda','ver tienda':'/tienda','explorar':'/tienda','descubrir':'/tienda','ver ahora':'/tienda','ver pieza':'/tienda','ir a pagar':'/tienda','ingresar':'/login','crear cuenta':'/registro','suscribirme':'/registro','cómo se hizo este sistema':'/guia','leer más':'/guia','ver el recorrido':'/guia#pasos','ver más':'/guia'};
+document.querySelectorAll('a').forEach(function(a){var h=a.getAttribute('href'),t=(a.textContent||'').trim().toLowerCase();if((h===null||h===''||h==='#'||h==='#!')&&m[t]){a.setAttribute('href',m[t]);h=m[t];}if(emb&&h&&h.charAt(0)!=='#'&&h.indexOf('javascript')!==0)a.target='_top';});
+if(emb)document.querySelectorAll('button').forEach(function(b){var t=(b.textContent||'').trim().toLowerCase();if(!b.onclick&&!b.id&&['ver catálogo','ver la tienda','ir al catálogo','explorar catálogo','ver tienda'].indexOf(t)>-1)b.addEventListener('click',function(){top.location.href='/tienda';});});})();</script></body>
+</html>
+```[cite: 1, 2, 3]
