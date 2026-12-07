@@ -4,9 +4,7 @@
 .shell h1{margin:.2em 0 .1em;font-size:clamp(1.7rem,3vw,2.4rem)}.shell .intro{color:var(--mut);max-width:760px;margin:0 0 14px}
 .subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.subtabs button{background:var(--bg2);color:var(--tx);border:1px solid var(--lin);padding:9px 20px;border-radius:99px;font:600 .9rem inherit;cursor:pointer;transition:.3s}.subtabs button:hover{border-color:var(--c)}.subtabs button.on{background:var(--c);color:#06101c;border-color:var(--c)}
 .aqui{background:var(--bg2);border-left:4px solid var(--c);padding:10px 14px;border-radius:8px;margin:8px 0 12px;font-size:.92rem}.aqui b{color:var(--c)}
-/* Sin marco: el diseño se ve como parte de la página. La altura la fija el script según el contenido. */
-.marco{margin:0;padding:0;border:0;border-radius:0;background:none;overflow:visible}
-.marco iframe{display:block;width:100%;height:560px;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden}
+.marco{border:1px solid var(--lin);border-radius:14px;overflow:hidden;background:#000}.marco iframe{display:block;width:100%;height:calc(100vh - 250px);min-height:560px;border:0}
 .ctas{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 30px}
 </style>
 <section class="shell">
@@ -14,112 +12,18 @@
   <h1><%= tab.titulo %></h1><p class="intro"><%= tab.intro %></p>
   <% if (tab.subs.length > 1) { %><div class="subtabs"><% tab.subs.forEach(s => { %><button type="button" data-id="<%= s.id %>"><%= s.nombre %></button><% }) %></div><% } %>
   <div class="aqui" id="aqui"></div>
-  <div class="marco"><iframe id="vista" title="<%= tab.titulo %>" scrolling="no" frameborder="0" allowtransparency="true"></iframe></div>
+  <div class="marco"><iframe id="vista" title="<%= tab.titulo %>" loading="lazy"></iframe></div>
   <div class="ctas"><% tab.ctas.forEach(c => { %><a class="btn" href="<%= c.href %>"><%= c.t %></a><% }) %></div>
 </section>
 <script>
 (function () {
   var subs = <%- JSON.stringify(tab.subs) %>, f = document.getElementById('vista'), a = document.getElementById('aqui'), bs = document.querySelectorAll('.subtabs button');
-  var actual = null, st = null, pend = false, VH = /(-?\d*\.?\d+)(?:d|s|l)?vh\b/g;
-
-  /* ---------- utilidades de la página padre ---------- */
-  function hdr() { var t = document.querySelector('.top'); return t ? t.offsetHeight : 0; }
-  function baseH() { return Math.max(520, window.innerHeight - hdr()); }   // "pantalla" que usan los diseños en lugar de 100vh
-  function put(s, p, v) { if (s.getPropertyValue(p) !== v) s.setProperty(p, v, 'important'); }
-  function num(v, H) { if (!v || v === 'auto') return null; return /%$/.test(v) ? parseFloat(v) * H / 100 : parseFloat(v); }
-
-  /* ---------- sub-pestañas ---------- */
-  function ir(id, mover) {
+  function ir(id) {
     var s = subs.filter(function (x) { return x.id === id; })[0] || subs[0];
-    a.innerHTML = 'Estás viendo: <b>' + s.nombre + '</b>. ' + s.desc;
-    bs.forEach(function (b) { b.classList.toggle('on', b.dataset.id === s.id); });
-    history.replaceState(null, '', '#' + s.id);
-    if (actual !== s.id) { actual = s.id; f.src = '/p/' + s.vista + '?embed=1'; }
-    if (mover) { var y = a.getBoundingClientRect().top - hdr() - 12; if (y < 0) window.scrollBy(0, y); }
+    f.src = '/p/' + s.vista + '?embed=1'; a.innerHTML = 'Estás viendo: <b>' + s.nombre + '</b>. ' + s.desc;
+    bs.forEach(function (b) { b.classList.toggle('on', b.dataset.id === s.id); }); history.replaceState(null, '', '#' + s.id);
   }
-  bs.forEach(function (b) { b.onclick = function () { ir(b.dataset.id, true); }; });
-  window.addEventListener('hashchange', function () { ir(location.hash.slice(1), true); });
-
-  /* ---------- dentro del iframe ---------- */
-  function limpiar() {
-    if (!st) return;
-    try { st.ro.disconnect(); st.mo.disconnect(); } catch (e) {}
-    clearInterval(st.iv); st = null;
-  }
-  // 1) vh -> px fijos (altura de ventana del padre) para que el iframe no crezca en bucle
-  function fixVh() {
-    st.sty.forEach(function (x) { var n = x.__o.replace(VH, function (m, v) { return (parseFloat(v) * st.H / 100) + 'px'; }); if (x.textContent !== n) x.textContent = n; });
-    st.inl.forEach(function (x) { x.setAttribute('style', x.__o.replace(VH, function (m, v) { return (parseFloat(v) * st.H / 100) + 'px'; })); });
-  }
-  // 2) elementos position:fixed -> absolute, colocados dentro de la parte visible del iframe
-  function scan() {
-    var els = st.doc.body.querySelectorAll('*');
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i]; if (el.__fx) continue;
-      var cs = st.win.getComputedStyle(el); if (cs.position !== 'fixed') continue;
-      var d = el.style.getPropertyValue('display'), p = el.style.getPropertyPriority('display');
-      el.style.setProperty('display', 'none', 'important');          // oculto un instante para leer los valores declarados (no los calculados)
-      var T = num(cs.top, st.H), B = num(cs.bottom, st.H);
-      if (d) el.style.setProperty('display', d, p); else el.style.removeProperty('display');
-      el.__fx = { T: T, B: B }; st.fx.push(el);
-      el.style.setProperty('position', 'absolute', 'important');
-    }
-  }
-  function place() {
-    if (!st) return;
-    var r = f.getBoundingClientRect(), vt = Math.max(0, hdr() - r.top), vb = Math.min(r.height, window.innerHeight - r.top), vh = Math.max(0, vb - vt), bot = f.clientHeight - (vt + vh);
-    st.fx.forEach(function (e) {
-      var o = e.__fx, s = e.style;
-      if (o.T !== null) { put(s, 'top', (vt + o.T) + 'px'); put(s, 'bottom', o.B !== null ? (bot + o.B) + 'px' : 'auto'); }
-      else if (o.B !== null) { put(s, 'top', 'auto'); put(s, 'bottom', (bot + o.B) + 'px'); }
-    });
-    st.mo.takeRecords();
-  }
-  // 3) altura del contenido (html con height:auto, no depende del alto del iframe)
-  function medir() { return Math.ceil(st.doc.documentElement.getBoundingClientRect().height); }
-  function update() {
-    if (!st) return;
-    if (st.dirty) { st.dirty = false; scan(); }
-    var h = medir();
-    if (h > 0 && Math.abs(h - f.offsetHeight) > 1) f.style.height = h + 'px';
-    place();
-  }
-  function sched() { if (pend) return; pend = true; requestAnimationFrame(function () { pend = false; update(); }); }
-
-  function setup() {
-    limpiar();
-    var win, doc;
-    try { win = f.contentWindow; doc = f.contentDocument; } catch (e) { return; }
-    if (!doc || !doc.body || !doc.documentElement || doc.location.href === 'about:blank') return;
-    var fix = doc.createElement('style'); fix.id = 'embed-fix';
-    fix.textContent = 'html{height:auto!important;overflow:hidden!important}body{height:auto!important;overflow:visible!important}';
-    doc.head.appendChild(fix);
-    st = { win: win, doc: doc, H: baseH(), fx: [], dirty: true,
-      sty: Array.prototype.filter.call(doc.querySelectorAll('style'), function (x) { return x !== fix; }),
-      inl: Array.prototype.slice.call(doc.querySelectorAll('[style*="vh"]')) };
-    st.sty.forEach(function (x) { x.__o = x.textContent; });
-    st.inl.forEach(function (x) { x.__o = x.getAttribute('style'); });
-    fixVh();
-    try { Object.defineProperty(win, 'innerHeight', { get: function () { return st ? st.H : 700; }, configurable: true }); } catch (e) {}
-    st.ro = new win.ResizeObserver(sched); st.ro.observe(doc.documentElement); st.ro.observe(doc.body);
-    st.mo = new win.MutationObserver(function (ms) {
-      for (var i = 0; i < ms.length; i++) { var m = ms[i]; if (m.type === 'childList' || m.attributeName === 'class' || m.attributeName === 'hidden') st.dirty = true; }
-      sched();
-    });
-    st.mo.observe(doc.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
-    ['load', 'transitionend', 'animationend', 'toggle'].forEach(function (ev) { doc.addEventListener(ev, sched, true); });
-    doc.addEventListener('click', function () { setTimeout(sched, 60); setTimeout(sched, 450); }, true);
-    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(sched);
-    st.iv = setInterval(function () { if (!document.hidden) update(); }, 600);   // red de seguridad
-    update(); sched();
-  }
-  f.addEventListener('load', setup);
-
-  window.addEventListener('scroll', place, { passive: true });
-  var rt; window.addEventListener('resize', function () {
-    clearTimeout(rt); rt = setTimeout(function () { if (!st) return; var H = baseH(); if (H !== st.H) { st.H = H; fixVh(); } sched(); }, 120);
-  });
-
+  bs.forEach(function (b) { b.onclick = function () { ir(b.dataset.id); }; });
   ir(location.hash.slice(1));
 })();
 </script>
