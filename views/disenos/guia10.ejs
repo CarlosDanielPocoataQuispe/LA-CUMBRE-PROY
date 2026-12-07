@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cumbre – Sistema de Gestión Metales & Envíos | ADOO 2026</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              gold: '#d4af37',
+              goldHover: '#b59226',
+              pewter: '#8a929a',
+              copper: '#c87d55',
+              darkBg: '#0f1115',
+              darkCard: '#181b22',
+              darkBorder: '#282d37',
+              lightBg: '#f8f9fa',
+              lightCard: '#ffffff',
+              lightBorder: '#e2e8f0'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.1);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4af37;
+      border-radius: 4px;
+    }
+
+    /* Reading Progress Bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #c87d55, #d4af37);
+      z-index: 100;
+      width: 0%;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Print Styles matching Word Requirements */
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+        font-family: 'Times New Roman', Times, serif !important;
+        font-size: 12pt !important;
+        line-height: 1.5 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-page {
+        margin: 4cm 2.5cm 2.5cm 4cm !important;
+        page-break-after: always;
+      }
+      .card-box {
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+      }
+    }
+
+    /* Smooth Scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Metallic Gradient FX */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .copper-gradient-text {
+      background: linear-gradient(135deg, #f4c2c2 0%, #c87d55 50%, #8c3f19 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Custom Glassmorphism */
+    .glass-nav {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  .dg{background:#fbf8f1;border-radius:12px;padding:10px;overflow-x:auto;border:1px solid #d9cfba}.dg svg{display:block;min-width:680px;width:100%;height:auto}.dg text{fill:#2b2620;font-family:Inter,sans-serif}.dg .t{font-size:10.5px}.dg .u{font-size:9px;fill:#5a5148}.dg .h{font-weight:700}.dg .k{font-weight:700;fill:#8a5a14}.dg .b{fill:#fff;stroke:#2b2620;stroke-width:1.3}.dg .hd{fill:#f1dfae;stroke:#2b2620;stroke-width:1.3}.dg .p{fill:#f6e7bd;stroke:#8a5a14;stroke-width:1.8}.dg .s{fill:none;stroke:#2b2620;stroke-width:1.2}.dg .f{fill:none;stroke:#2b2620;stroke-width:1.2;marker-end:url(#ar)}.dg .fo{fill:none;stroke:#2b2620;stroke-width:1.1;stroke-dasharray:5 3;marker-end:url(#ao)}.dg .gen{fill:none;stroke:#2b2620;stroke-width:1.2;marker-end:url(#tri)}.dg .cmp{fill:none;stroke:#2b2620;stroke-width:1.2;marker-start:url(#dia)}.dg .dsh{stroke-dasharray:4 4}.dg .ac{fill:#f1dfae;stroke:#2b2620}.dg .fr{fill:none;stroke:#2b2620;stroke-width:1.1}.tb{padding:.4rem .8rem;border-radius:.6rem;font-size:12px;font-weight:600;border:1px solid #282d37;color:#94a3b8;background:#0f1115}.tb.on{background:#d4af37;color:#000;border-color:#d4af37}@media print{[data-p]{display:block!important}.tb{display:none}}
+.dg .ef{fill:#fbe4df;stroke:#b5452f;stroke-width:1.4}.dg .ef2{fill:#f4c7bd;stroke:#b5452f;stroke-width:1.8}.dg .cs{fill:#e3ecf2;stroke:#3d5a6c;stroke-width:1.4}.dg .rt{fill:#d3e0e8;stroke:#3d5a6c;stroke-width:1.4}.dg .core{fill:#f1d98a;stroke:#8a5a14;stroke-width:2.2}.dg .bd{fill:#2b2620}.dg .bdt{fill:#fff;font-size:9px;font-weight:700}
+  </style>
+</head>
+
+<body class="bg-brand-darkBg text-slate-200 font-sans antialiased selection:bg-brand-gold selection:text-black transition-colors duration-300 dark:bg-brand-darkBg dark:text-slate-200">
+
+  <!-- Progress Bar -->
+  <div id="progress-bar"></div>
+
+  <!-- Header Sticky Nav -->
+  <header class="sticky top-0 z-50 glass-nav bg-brand-darkBg/90 dark:bg-brand-darkBg/90 border-b border-brand-darkBorder dark:border-brand-darkBorder transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Logo / Title -->
+      <a href="#top" class="flex items-center space-x-3 group">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-brand-gold to-brand-copper flex items-center justify-center text-black font-extrabold font-serif text-xl shadow-lg transform group-hover:rotate-6 transition-transform">
+          LC
+        </div>
+        <div>
+          <span class="font-serif font-bold text-lg text-white block leading-none">LA CUMBRE</span>
+          <span class="text-[10px] tracking-widest text-brand-gold uppercase font-semibold">Genuine Pewter · ADOO</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-slate-300">
+        <a href="#indice" class="hover:text-brand-gold transition-colors">Índice</a>
+        <a href="#introduccion" class="hover:text-brand-gold transition-colors">Generalidades</a>
+        <a href="#antecedentes" class="hover:text-brand-gold transition-colors">Antecedentes</a>
+        <a href="#arbol" class="hover:text-brand-gold transition-colors">Árbol Problema</a>
+        <a href="#objetivos" class="hover:text-brand-gold transition-colors">Objetivos</a>
+        <a href="#planificacion" class="hover:text-brand-gold transition-colors">Gantt</a>
+        <a href="#catalogo" class="hover:text-brand-gold transition-colors">Productos</a>
+        <a href="#estructurado" class="hover:text-brand-gold transition-colors flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span> II. Estructurado
+        </a>
+        <a href="#oo" class="hover:text-brand-gold transition-colors flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span> III. OO (UML)
+        </a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center space-x-3 no-print">
+        <!-- Dark/Light Mode Toggle -->
+        <button id="theme-toggle" class="p-2 rounded-lg bg-brand-darkCard border border-brand-darkBorder text-slate-300 hover:text-brand-gold hover:border-brand-gold transition-all" title="Cambiar Tema"><span class="text-xs font-semibold px-1">Tema</span></button>
+
+        <!-- Print PDF Button -->
+        <button onclick="window.print()" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-brand-gold text-black font-semibold text-xs hover:bg-brand-goldHover transition-all shadow-md">
+          <span>Imprimir / PDF</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg bg-brand-darkCard text-slate-300"><span class="text-xs font-semibold px-1">Menú</span></button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-b border-brand-darkBorder bg-brand-darkCard px-4 py-4 space-y-3">
+      <a href="#indice" class="block text-sm text-slate-300 hover:text-brand-gold">1. Tabla de Contenidos</a>
+      <a href="#introduccion" class="block text-sm text-slate-300 hover:text-brand-gold">2. Introducción</a>
+      <a href="#antecedentes" class="block text-sm text-slate-300 hover:text-brand-gold">3. Antecedentes y Contexto</a>
+      <a href="#arbol" class="block text-sm text-slate-300 hover:text-brand-gold">4. Árbol de Problemas</a>
+      <a href="#objetivos" class="block text-sm text-slate-300 hover:text-brand-gold">5. Propósito y Objetivos</a>
+      <a href="#planificacion" class="block text-sm text-slate-300 hover:text-brand-gold">6. Planificación (Gantt)</a>
+      <a href="#catalogo" class="block text-sm text-slate-300 hover:text-brand-gold">7. Catálogo Artesanal</a>
+      <a href="#estructurado" class="block text-sm text-yellow-400 font-semibold">II. Análisis Estructurado (Fase 2)</a>
+      <a href="#oo" class="block text-sm text-blue-400 font-semibold">III. Análisis Orientado a Objetos (Fase 3)</a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+    <!-- HERO / PORTADA -->
+    <section id="top" class="relative rounded-3xl overflow-hidden border border-brand-darkBorder bg-gradient-to-b from-brand-darkCard via-brand-darkBg to-brand-darkCard p-8 lg:p-12 shadow-2xl">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-brand-gold/10 via-transparent to-transparent pointer-events-none"></div>
+      
+      <!-- Background Image Overlay with Opacity -->
+      <div class="absolute inset-0 opacity-10 bg-cover bg-center pointer-events-none" style="background-image: url('https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=1200&auto=format&fit=crop');"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <div class="lg:col-span-8 space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-gold/20 text-brand-gold border border-brand-gold/30">
+              Análisis y Diseño de Sistemas
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+              Blog de Avance Iterativo
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-900/50 text-emerald-400 border border-emerald-700">
+              Entrega 1: 29 de Octubre, 2026
+            </span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-serif tracking-tight text-white leading-tight">
+            Sistema de Gestión de Producción, Inventario, Ventas y Envíos
+          </h1>
+
+          <p class="text-lg text-slate-300 max-w-2xl font-light">
+            Proyecto de Ingeniería de Software enfocado en la transformación digital y sistematización operativa de la microempresa metalúrgica artesanal <strong class="text-brand-gold">"La Cumbre – Genuine Pewter"</strong>.
+          </p>
+
+          <!-- Audit Team Badges -->
+          <div class="pt-4 border-t border-brand-darkBorder/60 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div class="bg-brand-darkBg/80 p-3 rounded-xl border border-brand-darkBorder">
+              <span class="text-brand-gold font-bold block uppercase mb-1">Empresa Auditada</span>
+              <span class="text-slate-200 font-semibold text-sm">La Cumbre – Genuine Pewter</span>
+              <span class="block text-slate-400">Artesanías en Peltre, Estaño, Plata, Plomo, Cobre y Antimonio.</span>
+            </div>
+
+            <div class="bg-brand-darkBg/80 p-3 rounded-xl border border-brand-darkBorder">
+              <span class="text-brand-gold font-bold block uppercase mb-1">Equipo de Auditores</span>
+              <ul class="text-slate-300 space-y-0.5">
+                <li>Carlos Daniel Pocoata Quispe (Líder)</li>
+                <li>Guillermo Miguel Quisbert Flores</li>
+                <li>Amy Rizel Quispe Flores</li>
+                <li>Joel Antony Yujra Poma</li>
+                <li>Ivar Mijail Mamani Morales</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Card Graphic -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="w-full max-w-sm bg-brand-darkCard p-6 rounded-2xl border border-brand-gold/30 shadow-xl relative group">
+            <div class="absolute -top-3 -right-3 bg-brand-gold text-black font-bold text-xs px-3 py-1 rounded-full shadow">
+              Fase 1 Completada
+            </div>
+            
+            <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?q=80&w=600&auto=format&fit=crop" alt="Metalúrgica Artesanal" class="w-full h-48 object-cover rounded-xl mb-4 border border-slate-700">
+            
+            <h3 class="font-serif font-bold text-white text-lg">La Cumbre – Peltre Fino</h3>
+            <p class="text-xs text-slate-400 mt-1">Especialistas en vajillas decorativas, cálices, aladinos, pergaminos y trofeos personalizados para exportación.</p>
+            
+            <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400">
+              <span>Modalidad: Solo Por Mayor</span>
+              <span class="text-emerald-400 font-bold">Nacional / Export</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN I: GENERALIDADES Y MARCO TEÓRICO -->
+    <div class="space-y-12">
+      <div class="border-b border-brand-gold/30 pb-4 flex items-center justify-between">
+        <div>
+          <span class="text-brand-copper font-mono text-xs font-bold tracking-widest uppercase">Módulo Didáctico</span>
+          <h2 class="text-3xl font-serif font-bold text-white">I. Generalidades y Marco Teórico</h2>
+        </div>
+        <span class="text-xs px-3 py-1 rounded bg-brand-darkCard border border-brand-darkBorder text-slate-400">Estructura según Norma Word</span>
+      </div>
+
+      <!-- 1. TABLA DE CONTENIDOS INTERACTIVA -->
+      <section id="indice" class="bg-brand-darkCard p-6 rounded-2xl border border-brand-darkBorder">
+        <div class="flex items-center gap-3 mb-4">
+          <div>
+            <h3 class="text-xl font-bold text-white font-serif">1. Tabla de Contenidos Interactivas</h3>
+            <p class="text-xs text-slate-400">Haga clic en cualquier apartado para desplazarse directamente</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="space-y-2">
+            <span class="font-semibold text-brand-gold text-xs uppercase tracking-wider block border-b border-slate-800 pb-1">I. Generalidades</span>
+            <ul class="space-y-1.5 text-slate-300">
+              <li><a href="#introduccion" class="hover:text-brand-gold flex items-center gap-1">2. Introducción</a></li>
+              <li><a href="#antecedentes" class="hover:text-brand-gold flex items-center gap-1">3. Antecedentes</a></li>
+              <li><a href="#planteamiento" class="hover:text-brand-gold flex items-center gap-1">4. Planteamiento del Problema</a></li>
+              <li><a href="#arbol" class="hover:text-brand-gold flex items-center gap-1">5. Árbol de Problemas</a></li>
+              <li><a href="#formulacion" class="hover:text-brand-gold flex items-center gap-1">6. Formulación del Problema</a></li>
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <span class="font-semibold text-brand-copper text-xs uppercase tracking-wider block border-b border-slate-800 pb-1">I. Marco Metodológico</span>
+            <ul class="space-y-1.5 text-slate-300">
+              <li><a href="#objetivos" class="hover:text-brand-gold flex items-center gap-1">7. Propósito y Objetivos</a></li>
+              <li><a href="#metodologia" class="hover:text-brand-gold flex items-center gap-1">8. Método, Medios e Instrumentos</a></li>
+              <li><a href="#planificacion" class="hover:text-brand-gold flex items-center gap-1">9. Planificación y Gantt</a></li>
+              <li><a href="#catalogo" class="hover:text-brand-gold flex items-center gap-1">Muestra de Productos</a></li>
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <span class="font-semibold text-blue-400 text-xs uppercase tracking-wider block border-b border-slate-800 pb-1">Fases Incrementales</span>
+            <ul class="space-y-1.5 text-slate-300">
+              <li><a href="#estructurado" class="hover:text-yellow-400 flex items-center gap-1">II. Análisis Estructurado</a></li>
+              <li><a href="#oo" class="hover:text-blue-400 flex items-center gap-1">III. Análisis Orientado a Objetos</a></li>
+              <li><a href="#recomendaciones" class="hover:text-brand-gold flex items-center gap-1">Recomendaciones del Sistema</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INTRODUCCIÓN -->
+      <section id="introduccion" class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-brand-darkCard/50 p-6 sm:p-8 rounded-2xl border border-brand-darkBorder">
+        <div class="md:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 text-brand-gold text-xs font-semibold uppercase tracking-widest">
+            Contexto General
+          </div>
+          <h3 class="text-2xl font-serif font-bold text-white">2. Introducción</h3>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            Las microempresas orfebres y metalúrgicas representan una tradición manufacturera invaluable. Sin embargo, su crecimiento suele verse restringido por la falta de automatización e integración en la gestión de sus procesos clave.
+          </p>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            El presente proyecto aborda el estudio integral para la informatización de la empresa <strong class="text-white">"La Cumbre – Genuine Pewter"</strong>, combinando el rigor del <strong>Análisis y Diseño Estructurado</strong> y el <strong>Paradigma Orientado a Objetos (UML)</strong>. A través de este sitio web interactivo de publicación incremental, se documentarán los hallazgos, diagramas y especificaciones técnicas requeridas para desplegar una plataforma robusta de control de inventarios de metales nobles, pedidos al por mayor, líneas de fundición y envíos nacionales e internacionales.
+          </p>
+        </div>
+        <div class="md:col-span-5">
+          <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=800&auto=format&fit=crop" alt="Fundición y Moldeo Artesanal" class="rounded-xl border border-brand-darkBorder shadow-lg object-cover h-64 w-full">
+          <p class="text-[11px] text-slate-400 text-center mt-2 italic">Proceso tradicional de fundición de aleaciones (Estaño, Plomo, Cobre y Antimonio).</p>
+        </div>
+      </section>
+
+      <!-- 3. ANTECEDENTES -->
+      <section id="antecedentes" class="space-y-6">
+        <div class="flex items-center gap-3">
+          <h3 class="text-2xl font-serif font-bold text-white">3. Antecedentes y Contexto de la Empresa</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-brand-darkCard p-6 rounded-2xl border border-brand-darkBorder space-y-3">
+            <h4 class="font-bold text-white text-base">La Empresa y su Arte</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong>La Cumbre – Genuine Pewter</strong> es una microempresa especializada en la orfebrería de piezas decorativas y ceremoniales utilizando aleaciones de estaño, plata, plomo, cobre y antimonio. Produce artículos de alto valor como candelabros, portavelas, pergaminos, aladinos, cálices y trofeos.
+            </p>
+          </div>
+
+          <div class="bg-brand-darkCard p-6 rounded-2xl border border-brand-darkBorder space-y-3">
+            <h4 class="font-bold text-white text-base">Modelo de Negocio Mayorista</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              La microempresa opera exclusivamente bajo la modalidad de <strong>pedidos al por mayor</strong>, abasteciendo a clientes institucionales y mayoristas en múltiples departamentos del país, además de realizar exportaciones hacia mercados internacionales.
+            </p>
+          </div>
+
+          <div class="bg-brand-darkCard p-6 rounded-2xl border border-brand-darkBorder space-y-3 border-red-900/40 bg-red-950/10">
+            <h4 class="font-bold text-white text-base">El Evento Detonante (Incidente)</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Recientemente, el propietario sufrió la <strong>pérdida de su teléfono celular principal</strong>. Al gestionarse los pedidos mediante chats de mensajería y la página de Facebook ("La Cumbre - Genuine Pewter"), la empresa enfrentó la pérdida crítica de contactos de clientes, acuerdos de entrega y estado de pagos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PLANTEAMIENTO DEL PROBLEMA -->
+      <section id="planteamiento" class="bg-brand-darkCard p-6 sm:p-8 rounded-2xl border border-brand-darkBorder space-y-4">
+        <div class="flex items-center gap-3">
+          <h3 class="text-2xl font-serif font-bold text-white">4. Planteamiento del Problema</h3>
+        </div>
+
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Actualmente, <strong>La Cumbre</strong> carece de un repositorio centralizado e informatizado. El registro de materias primas (lingotes de estaño, plomo, cobre), la cola de fabricación artesanal, las órdenes de compra mayoristas y las guías de transporte nacional/internacional se llevan a cabo de forma informal o fragmentada.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-brand-darkBg border border-slate-800 text-xs space-y-1">
+            <span class="text-brand-gold font-bold block">1. Vulnerabilidad Digital</span>
+            <p class="text-slate-400">Dependencia absoluta de dispositivos móviles personales para gestionar la cartera de clientes.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-brand-darkBg border border-slate-800 text-xs space-y-1">
+            <span class="text-brand-gold font-bold block">2. Fuga de Inventario</span>
+            <p class="text-slate-400">Dificultad para calcular mermas en fundición de metales y falta de stock en tiempo real.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-brand-darkBg border border-slate-800 text-xs space-y-1">
+            <span class="text-brand-gold font-bold block">3. Cuellos de Botella</span>
+            <p class="text-slate-400">Desencadenamiento manual de órdenes de producción sin priorización de fechas de despacho.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-brand-darkBg border border-slate-800 text-xs space-y-1">
+            <span class="text-brand-gold font-bold block">4. Envíos Sin Trazabilidad</span>
+            <p class="text-slate-400">Incertidumbre en el seguimiento de paquetes interdepartamentales e internacionales.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ÁRBOL DE PROBLEMAS -->
+      <section id="arbol" class="space-y-6"><div><h3 class="text-2xl font-serif font-bold text-white">5. Árbol de Problemas</h3><p class="text-xs text-slate-400">Representación causal de la situación problemática en La Cumbre</p></div><div class="bg-brand-darkCard p-4 sm:p-6 rounded-2xl border border-brand-darkBorder space-y-4"><div class="dg"><svg viewBox="0 0 760 600" role="img" aria-label="Árbol de problemas de La Cumbre"><rect x="210" y="20" width="340" height="54" rx="9" class="ef2"/><text x="380.0" y="38" class="t h" text-anchor="middle">Pérdida de competitividad y estancamiento</text><text x="380.0" y="54" class="t h" text-anchor="middle">de la microempresa</text><text x="380" y="17" class="u h" text-anchor="middle">EFECTO FINAL</text><rect x="10" y="125" width="220" height="76" rx="9" class="ef"/><circle cx="28" cy="125" r="12" class="bd"/><text x="28" y="128.5" class="bdt" text-anchor="middle">E1</text><text x="120.0" y="146" class="t h" text-anchor="middle">Pérdida económica y</text><text x="120.0" y="159" class="t h" text-anchor="middle">fuga de clientes</text><text x="120.0" y="176" class="u" text-anchor="middle">Cancelación de pedidos mayoristas por</text><text x="120.0" y="188" class="u" text-anchor="middle">retrasos o extravío de conversaciones.</text><rect x="270" y="125" width="220" height="76" rx="9" class="ef"/><circle cx="288" cy="125" r="12" class="bd"/><text x="288" y="128.5" class="bdt" text-anchor="middle">E2</text><text x="380.0" y="146" class="t h" text-anchor="middle">Ineficiencia en la cadena</text><text x="380.0" y="159" class="t h" text-anchor="middle">de suministro</text><text x="380.0" y="176" class="u" text-anchor="middle">Desabastecimiento de metales importados</text><text x="380.0" y="188" class="u" text-anchor="middle">o sobrestock innecesario de insumos.</text><rect x="530" y="125" width="220" height="76" rx="9" class="ef"/><circle cx="548" cy="125" r="12" class="bd"/><text x="548" y="128.5" class="bdt" text-anchor="middle">E3</text><text x="640.0" y="146" class="t h" text-anchor="middle">Deterioro de la imagen</text><text x="640.0" y="159" class="t h" text-anchor="middle">de marca</text><text x="640.0" y="176" class="u" text-anchor="middle">Falta de profesionalismo percibida</text><text x="640.0" y="188" class="u" text-anchor="middle">por clientes sin número de rastreo.</text><rect x="130" y="262" width="500" height="84" rx="12" class="core"/><text x="380" y="282" class="u h" text-anchor="middle">PROBLEMA CENTRAL</text><text x="380" y="302" class="t h" text-anchor="middle">Deficiente e informal gestión operativa del proceso de producción,</text><text x="380" y="317" class="t h" text-anchor="middle">control de inventarios de metales, ventas por mayor y envíos</text><text x="380" y="332" class="t h" text-anchor="middle">en la microempresa La Cumbre.</text><rect x="6" y="410" width="172" height="78" rx="9" class="cs"/><circle cx="24" cy="410" r="12" class="bd"/><text x="24" y="413.5" class="bdt" text-anchor="middle">C1</text><text x="92.0" y="431" class="t h" text-anchor="middle">Sin sistema centralizado</text><text x="92.0" y="448" class="u" text-anchor="middle">Ausencia de software; se depende</text><text x="92.0" y="460" class="u" text-anchor="middle">de registros en celulares de</text><text x="92.0" y="472" class="u" text-anchor="middle">uso personal.</text><rect x="198" y="410" width="172" height="78" rx="9" class="cs"/><circle cx="216" cy="410" r="12" class="bd"/><text x="216" y="413.5" class="bdt" text-anchor="middle">C2</text><text x="284.0" y="431" class="t h" text-anchor="middle">Sin kardex de metales</text><text x="284.0" y="448" class="u" text-anchor="middle">Inexistencia de un módulo</text><text x="284.0" y="460" class="u" text-anchor="middle">automatizado para estaño,</text><text x="284.0" y="472" class="u" text-anchor="middle">plomo y plata.</text><rect x="390" y="410" width="172" height="78" rx="9" class="cs"/><circle cx="408" cy="410" r="12" class="bd"/><text x="408" y="413.5" class="bdt" text-anchor="middle">C3</text><text x="476.0" y="431" class="t h" text-anchor="middle">Procesos sin estandarizar</text><text x="476.0" y="448" class="u" text-anchor="middle">Falta de estandarización en</text><text x="476.0" y="460" class="u" text-anchor="middle">fundición, moldeo, pulido y</text><text x="476.0" y="472" class="u" text-anchor="middle">ensamblado por lote.</text><rect x="582" y="410" width="172" height="78" rx="9" class="cs"/><circle cx="600" cy="410" r="12" class="bd"/><text x="600" y="413.5" class="bdt" text-anchor="middle">C4</text><text x="668.0" y="431" class="t h" text-anchor="middle">Envíos desconectados</text><text x="668.0" y="448" class="u" text-anchor="middle">Desconexión entre despacho y</text><text x="668.0" y="460" class="u" text-anchor="middle">currier departamental e</text><text x="668.0" y="472" class="u" text-anchor="middle">internacional.</text><rect x="6" y="530" width="172" height="56" rx="9" class="rt"/><circle cx="24" cy="530" r="12" class="bd"/><text x="24" y="533.5" class="bdt" text-anchor="middle">R1</text><text x="92.0" y="555" class="u" text-anchor="middle">Falta de recursos y capacitación</text><text x="92.0" y="567" class="u" text-anchor="middle">tecnológica en la microempresa</text><rect x="198" y="530" width="172" height="56" rx="9" class="rt"/><circle cx="216" cy="530" r="12" class="bd"/><text x="216" y="533.5" class="bdt" text-anchor="middle">R2</text><text x="284.0" y="555" class="u" text-anchor="middle">Existencias registradas de</text><text x="284.0" y="567" class="u" text-anchor="middle">memoria o en apuntes sueltos</text><rect x="390" y="530" width="172" height="56" rx="9" class="rt"/><circle cx="408" cy="530" r="12" class="bd"/><text x="408" y="533.5" class="bdt" text-anchor="middle">R3</text><text x="476.0" y="555" class="u" text-anchor="middle">Procedimientos artesanales</text><text x="476.0" y="567" class="u" text-anchor="middle">sin documentar ni medir</text><rect x="582" y="530" width="172" height="56" rx="9" class="rt"/><circle cx="600" cy="530" r="12" class="bd"/><text x="600" y="533.5" class="bdt" text-anchor="middle">R4</text><text x="668.0" y="555" class="u" text-anchor="middle">Pedidos y envíos coordinados</text><text x="668.0" y="567" class="u" text-anchor="middle">solo por mensajería y llamadas</text><path d="M120,125 V100 H640" class="s"/><path d="M380,125 V76" class="f"/><path d="M380,262 V230" class="s"/><path d="M120,230 H640" class="s"/><path d="M120,230 V203" class="f"/><path d="M380,230 V203" class="f"/><path d="M640,230 V203" class="f"/><path d="M92,410 V378 H668" class="s"/><path d="M284,410 V378" class="s"/><path d="M476,410 V378" class="s"/><path d="M380,378 V348" class="f"/><path d="M92,530 V490" class="f"/><path d="M284,530 V490" class="f"/><path d="M476,530 V490" class="f"/><path d="M668,530 V490" class="f"/></svg></div><div class="flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-300"><span class="inline-flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-sm" style="background:#f4c7bd;border:1px solid #b5452f"></span>Efectos (de abajo hacia arriba)</span><span class="inline-flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-sm" style="background:#f1d98a;border:1px solid #8a5a14"></span>Problema central</span><span class="inline-flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-sm" style="background:#e3ecf2;border:1px solid #3d5a6c"></span>Causas directas C1 a C4</span><span class="inline-flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-sm" style="background:#d3e0e8;border:1px solid #3d5a6c"></span>Causas raíz R1 a R4</span></div><p class="text-xs text-slate-400 leading-relaxed"><strong class="text-brand-gold">Lectura del árbol.</strong> Las flechas indican causalidad: cada raíz origina una causa directa, las causas directas generan el problema central y este produce los efectos. Las causas raíz R1 a R4 son inferencias del diagnóstico y se validarán con la entrevista al propietario.</p></div></section>
+
+      <!-- 6. FORMULACIÓN DEL PROBLEMA -->
+      <section id="formulacion" class="bg-gradient-to-r from-brand-darkCard to-brand-darkBg p-6 sm:p-8 rounded-2xl border border-brand-gold/30">
+        <div class="flex items-center gap-3 mb-3">
+          <h3 class="text-2xl font-serif font-bold text-white">6. Formulación del Problema</h3>
+        </div>
+        <blockquote class="text-lg sm:text-xl font-serif italic text-brand-gold border-l-4 border-brand-gold pl-4 py-1">
+          "¿De qué manera el análisis, diseño e implementación de un sistema de información de gestión integral (Producción, Inventario, Ventas por Mayor y Envíos) permitirá optimizar la trazabilidad operativa, mitigar los riesgos de pérdida de información y mejorar los tiempos de entrega en la microempresa La Cumbre?"
+        </blockquote>
+      </section>
+
+      <!-- 7. PROPÓSITO DEL ESTUDIO (OBJETIVOS) -->
+      <section id="objetivos" class="space-y-6">
+        <div class="flex items-center gap-3">
+          <h3 class="text-2xl font-serif font-bold text-white">7. Propósito del Estudio (Objetivos)</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Objetivo General -->
+          <div class="md:col-span-5 bg-brand-darkCard p-6 rounded-2xl border border-emerald-900/40 bg-emerald-950/5 space-y-4">
+            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              Objetivo General
+            </span>
+            <h4 class="text-xl font-serif font-bold text-white">Desarrollar la Propuesta Técnica y de Diseño del Sistema</h4>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Diseñar un Sistema de Información Web integral para la gestión automatizada de pedidos mayoristas, control de stock de insumos y metales, planificación de lotes de producción artesanal y seguimiento de envíos para la empresa <strong>La Cumbre – Genuine Pewter</strong>, aplicando de manera rigurosa los paradigmas de Análisis Estructurado y Orientado a Objetos (UML).
+            </p>
+          </div>
+
+          <!-- Objetivos Específicos -->
+          <div class="md:col-span-7 bg-brand-darkCard p-6 rounded-2xl border border-brand-darkBorder space-y-4">
+            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-gold/20 text-brand-gold border border-brand-gold/30">
+              Objetivos Específicos
+            </span>
+            
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-slate-800 text-brand-gold flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
+                <span><strong>Levantamiento de Requisitos:</strong> Modelar la situación actual mediante entrevistas y observación directa de los procesos de fundición, venta e incisos de envío.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-slate-800 text-brand-gold flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
+                <span><strong>Análisis Estructurado:</strong> Construir los Diagramas de Flujo de Datos (DFD) de contexto y nivel superior, junto al Modelo Entidad-Relación (MER) y Diccionario de Datos.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-slate-800 text-brand-gold flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
+                <span><strong>Diseño Orientado a Objetos:</strong> Especificar los Diagramas de Casos de Uso, Clases, Secuencia y Actividades bajo la notación estándar UML.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-slate-800 text-brand-gold flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">4</span>
+                <span><strong>Prototipado e Interfaz:</strong> Diseñar maquetas interactivas para el seguimiento de paquetes y control de pedidos mayoristas.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. MÉTODOS, MEDIOS E INSTRUMENTOS -->
+      <section id="metodologia" class="space-y-6">
+        <div class="flex items-center gap-3">
+          <h3 class="text-2xl font-serif font-bold text-white">8. Método, Medios e Instrumentos de Investigación</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm">
+          
+          <div class="bg-brand-darkCard p-6 rounded-2xl border border-brand-darkBorder space-y-3">
+            <h4 class="font-bold text-brand-gold text-base flex items-center gap-2">
+              Metodología de Desarrollo
+            </h4>
+            <p class="text-slate-300">
+              Se adopta un enfoque <strong>Iterativo e Incremental</strong>. Se combina el Análisis Estructurado (Yourdon / DeMarco) para comprender el flujo de transformación de materiales y el Proceso Unificado con <strong>UML</strong> para la arquitectura de objetos.
+            </p>
+          </div>
+
+          <div class="bg-brand-darkCard p-6 rounded-2xl border border-brand-darkBorder space-y-3">
+            <h4 class="font-bold text-brand-copper text-base flex items-center gap-2">
+              Técnicas de Recolección
+            </h4>
+            <ul class="text-slate-300 space-y-1 list-disc list-inside">
+              <li>Entrevistas a profundidad con el propietario.</li>
+              <li>Observación directa en el taller de orfebrería.</li>
+              <li>Análisis documental de notas de pedido históricas.</li>
+              <li>Encuesta de satisfacción a clientes recurrentes.</li>
+            </ul>
+          </div>
+
+          <div class="bg-brand-darkCard p-6 rounded-2xl border border-brand-darkBorder space-y-3">
+            <h4 class="font-bold text-emerald-400 text-base flex items-center gap-2">
+              Alcances y Justificación
+            </h4>
+            <p class="text-slate-300">
+              <strong>Alcance:</strong> Módulos de Pedidos Mayoristas, Stock de Metales, Lotes de Fundición, Guías de Envío. <br>
+              <strong>Límite:</strong> No abarca la contabilidad fiscal de la empresa ni pagos con pasarelas bancarias complejas.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 9. PLANIFICACIÓN DE ACTIVIDADES & GANTT -->
+      <section id="planificacion" class="bg-brand-darkCard p-6 sm:p-8 rounded-2xl border border-brand-darkBorder space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div>
+              <h3 class="text-2xl font-serif font-bold text-white">9. Planificación de Actividades (Diagrama de Gantt)</h3>
+              <p class="text-xs text-slate-400">Calendario de entregas del proyecto (Semestre II - 2026)</p>
+            </div>
+          </div>
+
+          <span class="px-3 py-1.5 rounded-lg bg-brand-darkBg text-brand-gold font-mono text-xs border border-brand-darkBorder">
+            Fecha de Actualización: 29 de Octubre, 2026
+          </span>
+        </div>
+
+        <!-- Visual Gantt Chart Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse min-w-[650px]">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400">
+                <th class="py-3 px-4 w-1/3">Fase / Actividad</th>
+                <th class="py-3 px-2">Octubre</th>
+                <th class="py-3 px-2">Noviembre</th>
+                <th class="py-3 px-2">Diciembre</th>
+                <th class="py-3 px-4 text-right">Estado / Hito</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/60">
+              
+              <!-- Fase 1 -->
+              <tr class="bg-brand-gold/5">
+                <td class="py-3 px-4 font-semibold text-slate-200">
+                  Fase I: Generalidades y Marco Teórico (Creación Blog Web)
+                </td>
+                <td class="py-3 px-2">
+                  <div class="h-3 rounded-full bg-brand-gold w-full" title="26 - 29 Octubre"></div>
+                </td>
+                <td class="py-3 px-2"></td>
+                <td class="py-3 px-2"></td>
+                <td class="py-3 px-4 text-right font-bold text-emerald-400">Completado (29 Oct)</td>
+              </tr>
+
+              <!-- Fase 2 -->
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-300">
+                  Fase II: Análisis y Diseño Estructurado (DFD, ERD, Diccionario)
+                </td>
+                <td class="py-3 px-2"></td>
+                <td class="py-3 px-2">
+                  <div class="h-3 rounded-full bg-yellow-500 w-3/4" title="01 - 15 Noviembre"></div>
+                </td>
+                <td class="py-3 px-2"></td>
+                <td class="py-3 px-4 text-right text-yellow-400 font-medium">En Proceso</td>
+              </tr>
+
+              <!-- Fase 3 -->
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-300">
+                  Fase III: Análisis y Diseño Orientado a Objetos (Casos Uso, Clases)
+                </td>
+                <td class="py-3 px-2"></td>
+                <td class="py-3 px-2">
+                  <div class="h-3 rounded-full bg-blue-500 w-1/2 ml-auto" title="16 - 30 Noviembre"></div>
+                </td>
+                <td class="py-3 px-2"></td>
+                <td class="py-3 px-4 text-right text-slate-500">Pendiente</td>
+              </tr>
+
+              <!-- Fase 4 -->
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-300">
+                  Fase IV: Prototipado, Integración e Impresión Documento Final
+                </td>
+                <td class="py-3 px-2"></td>
+                <td class="py-3 px-2"></td>
+                <td class="py-3 px-2">
+                  <div class="h-3 rounded-full bg-purple-500 w-1/2" title="01 - 05 Diciembre"></div>
+                </td>
+                <td class="py-3 px-4 text-right text-slate-500">Pendiente</td>
+              </tr>
+
+              <!-- Entrega Final -->
+              <tr class="bg-emerald-950/20">
+                <td class="py-3 px-4 font-bold text-emerald-400">
+                  Defensa Final y Publicación URL Oficial
+                </td>
+                <td class="py-3 px-2"></td>
+                <td class="py-3 px-2"></td>
+                <td class="py-3 px-2">
+                  <div class="h-3 rounded-full bg-emerald-400 w-1/4 ml-6" title="08 Diciembre"></div>
+                </td>
+                <td class="py-3 px-4 text-right font-bold text-brand-gold">08-12-2026</td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CATÁLOGO / MUESTRA INTERACTIVA DE PRODUCTOS -->
+      <section id="catalogo" class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-brand-gold text-xs font-bold uppercase tracking-widest">Catálogo Metalúrgico</span>
+            <h3 class="text-2xl font-serif font-bold text-white">Productos Artesanales "La Cumbre"</h3>
+          </div>
+          <span class="text-xs text-slate-400">Solo Ventas Mayoristas</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Product Card 1 -->
+          <div class="bg-brand-darkCard rounded-2xl border border-brand-darkBorder overflow-hidden group hover:border-brand-gold transition-all duration-300">
+            <div class="h-44 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=500&auto=format&fit=crop" alt="Candelabros y Portavelas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+              <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-brand-gold text-[10px] font-bold px-2.5 py-1 rounded-full">Peltre & Estaño</span>
+            </div>
+            <div class="p-4 space-y-2">
+              <h4 class="font-serif font-bold text-white text-base">Candelabros y Portavelas</h4>
+              <p class="text-xs text-slate-400">Piezas con acabados pulidos y grabados finos. Diseños clásicos y barrocos.</p>
+              <div class="pt-2 flex justify-between items-center text-xs text-brand-gold font-semibold border-t border-slate-800">
+                <span>Lote Mínimo: 50 Unid.</span>
+                </div>
+            </div>
+          </div>
+
+          <!-- Product Card 2 -->
+          <div class="bg-brand-darkCard rounded-2xl border border-brand-darkBorder overflow-hidden group hover:border-brand-gold transition-all duration-300">
+            <div class="h-44 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=500&auto=format&fit=crop" alt="Pergaminos y Trofeos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+              <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-brand-gold text-[10px] font-bold px-2.5 py-1 rounded-full">Bronce & Cobre</span>
+            </div>
+            <div class="p-4 space-y-2">
+              <h4 class="font-serif font-bold text-white text-base">Pergaminos de Reconocimiento</h4>
+              <p class="text-xs text-slate-400">Placas con relieve y tipografías en grabado sobre bases de madera noble.</p>
+              <div class="pt-2 flex justify-between items-center text-xs text-brand-gold font-semibold border-t border-slate-800">
+                <span>Lote Mínimo: 20 Unid.</span>
+                </div>
+            </div>
+          </div>
+
+          <!-- Product Card 3 -->
+          <div class="bg-brand-darkCard rounded-2xl border border-brand-darkBorder overflow-hidden group hover:border-brand-gold transition-all duration-300">
+            <div class="h-44 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=500&auto=format&fit=crop" alt="Cálices y Vineros" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+              <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-brand-gold text-[10px] font-bold px-2.5 py-1 rounded-full">Plata & Antimonio</span>
+            </div>
+            <div class="p-4 space-y-2">
+              <h4 class="font-serif font-bold text-white text-base">Cálices y Vineros Artísticos</h4>
+              <p class="text-xs text-slate-400">Copas ceremoniales de alta durabilidad con recubrimiento inoxidable pewter.</p>
+              <div class="pt-2 flex justify-between items-center text-xs text-brand-gold font-semibold border-t border-slate-800">
+                <span>Lote Mínimo: 30 Unid.</span>
+                </div>
+            </div>
+          </div>
+
+          <!-- Product Card 4 -->
+          <div class="bg-brand-darkCard rounded-2xl border border-brand-darkBorder overflow-hidden group hover:border-brand-gold transition-all duration-300">
+            <div class="h-44 overflow-hidden relative">
+              <img src="https://images.unsplash.com/photo-1569172122301-bc5008bc09c5?q=80&w=500&auto=format&fit=crop" alt="Aladinos y Lámparas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+              <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-brand-gold text-[10px] font-bold px-2.5 py-1 rounded-full">Colección Especial</span>
+            </div>
+            <div class="p-4 space-y-2">
+              <h4 class="font-serif font-bold text-white text-base">Aladinos y Lámparas Místicas</h4>
+              <p class="text-xs text-slate-400">Artesanías representativas de alto nivel de detalle en cincelado a mano.</p>
+              <div class="pt-2 flex justify-between items-center text-xs text-brand-gold font-semibold border-t border-slate-800">
+                <span>Lote Mínimo: 40 Unid.</span>
+                </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2620"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#2b2620" stroke-width="1.5"/></marker><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#fff" stroke="#2b2620" stroke-width="1.2"/></marker><marker id="dia" viewBox="0 0 14 8" refX="0" refY="4" markerWidth="14" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,4 L7,0 L14,4 L7,8 z" fill="#2b2620"/></marker></defs></svg>
+<section id="estructurado" class="space-y-6 pt-8 border-t border-brand-darkBorder"><div class="flex items-center justify-between flex-wrap gap-2"><div><span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">Fase II · Avance publicado</span><h2 class="text-3xl font-serif font-bold text-white mt-2">II. Análisis y Diseño Estructurado</h2></div><span class="text-xs text-yellow-400 font-mono">Actualizado 29 oct 2026</span></div><div class="bg-brand-darkCard p-4 sm:p-8 rounded-2xl border border-yellow-500/30 space-y-6"><p class="text-slate-300 text-sm leading-relaxed">Modelado bajo el paradigma estructurado (Yourdon/DeMarco): se parte del sistema como una sola burbuja y se descompone por niveles, definiendo flujos, almacenes, datos y procesos.</p><div data-tabs class="space-y-4"><div class="flex flex-wrap gap-2"><button type="button" data-t="ctx" class="tb">Diagrama de contexto</button><button type="button" data-t="dfd" class="tb">DFD nivel 1</button><button type="button" data-t="dic" class="tb">Diccionario de datos</button><button type="button" data-t="mer" class="tb">Modelo E-R</button><button type="button" data-t="esp" class="tb">Especificación de proceso</button></div><div data-p="ctx"><div class="space-y-3"><div class="dg"><svg viewBox="0 0 760 380" role="img" aria-label="Diagrama de contexto de La Cumbre"><rect x="20" y="30" width="150" height="50" class="b"/><text x="95.0" y="53.0" class="t h" text-anchor="middle">CLIENTE</text><text x="95.0" y="65.0" class="t h" text-anchor="middle">MAYORISTA</text><rect x="590" y="30" width="150" height="50" class="b"/><text x="665.0" y="53.0" class="t h" text-anchor="middle">PROPIETARIO /</text><text x="665.0" y="65.0" class="t h" text-anchor="middle">ADMINISTRADOR</text><rect x="20" y="300" width="150" height="50" class="b"/><text x="95.0" y="323.0" class="t h" text-anchor="middle">PROVEEDOR</text><text x="95.0" y="335.0" class="t h" text-anchor="middle">DE METALES</text><rect x="590" y="300" width="150" height="50" class="b"/><text x="665.0" y="323.0" class="t h" text-anchor="middle">EMPRESA DE</text><text x="665.0" y="335.0" class="t h" text-anchor="middle">TRANSPORTE</text><circle cx="380" cy="190" r="72" class="p"/><text x="380" y="176" class="t h" text-anchor="middle">0</text><text x="380" y="190" class="t h" text-anchor="middle">SISTEMA DE GESTIÓN</text><text x="380" y="204" class="t h" text-anchor="middle">LA CUMBRE</text><path d="M110,80 L324,146" class="f"/><path d="M352,121 L170,62" class="f"/><path d="M650,80 L436,146" class="f"/><path d="M408,121 L590,62" class="f"/><path d="M110,300 L324,234" class="f"/><path d="M352,259 L170,318" class="f"/><path d="M436,234 L650,300" class="f"/><path d="M590,318 L408,259" class="f"/><text x="20" y="98" class="u" text-anchor="start">Solicitud de pedido,</text><text x="20" y="110" class="u" text-anchor="start">pago de anticipo</text><text x="182" y="40" class="u" text-anchor="start">Confirmación, cotización,</text><text x="182" y="52" class="u" text-anchor="start">estado del pedido</text><text x="740" y="98" class="u" text-anchor="end">Pedidos validados,</text><text x="740" y="110" class="u" text-anchor="end">órdenes de producción</text><text x="580" y="40" class="u" text-anchor="end">Reportes, alertas</text><text x="580" y="52" class="u" text-anchor="end">de stock mínimo</text><text x="20" y="272" class="u" text-anchor="start">Lingotes de metal,</text><text x="20" y="284" class="u" text-anchor="start">factura de compra</text><text x="182" y="338" class="u" text-anchor="start">Orden de compra</text><text x="182" y="350" class="u" text-anchor="start">de metales</text><text x="740" y="272" class="u" text-anchor="end">Guía de envío,</text><text x="740" y="284" class="u" text-anchor="end">datos del destino</text><text x="580" y="338" class="u" text-anchor="end">Código de seguimiento,</text><text x="580" y="350" class="u" text-anchor="end">confirmación de entrega</text></svg></div><p class="text-xs text-slate-400 leading-relaxed"><strong class="text-brand-gold">Figura 1.</strong> <strong>Diagrama de contexto (DFD nivel 0).</strong> El sistema se ve como un único proceso que se comunica con cuatro entidades externas: cliente mayorista, propietario, proveedor de metales y empresa de transporte.</p></div></div><div data-p="dfd"><div class="space-y-3"><div class="dg"><svg viewBox="0 0 760 400" role="img" aria-label="DFD nivel 1"><rect x="10" y="58" width="100" height="44" class="b"/><text x="60.0" y="78.0" class="t h" text-anchor="middle">CLIENTE</text><text x="60.0" y="90.0" class="t h" text-anchor="middle">MAYORISTA</text><rect x="655" y="58" width="100" height="44" class="b"/><text x="705.0" y="84.0" class="t h" text-anchor="middle">PROPIETARIO</text><rect x="10" y="208" width="100" height="44" class="b"/><text x="60.0" y="228.0" class="t h" text-anchor="middle">EMPRESA DE</text><text x="60.0" y="240.0" class="t h" text-anchor="middle">TRANSPORTE</text><rect x="655" y="350" width="100" height="44" class="b"/><text x="705.0" y="370.0" class="t h" text-anchor="middle">PROVEEDOR</text><text x="705.0" y="382.0" class="t h" text-anchor="middle">DE METALES</text><circle cx="215" cy="80" r="44" class="p"/><text x="215" y="72" class="t h" text-anchor="middle">1.0</text><text x="215" y="84" class="t h" text-anchor="middle">Gestionar</text><text x="215" y="96" class="t h" text-anchor="middle">pedidos</text><circle cx="560" cy="80" r="44" class="p"/><text x="560" y="72" class="t h" text-anchor="middle">2.0</text><text x="560" y="84" class="t h" text-anchor="middle">Planificar</text><text x="560" y="96" class="t h" text-anchor="middle">producción</text><circle cx="560" cy="290" r="44" class="p"/><text x="560" y="282" class="t h" text-anchor="middle">3.0</text><text x="560" y="294" class="t h" text-anchor="middle">Controlar</text><text x="560" y="306" class="t h" text-anchor="middle">inventario</text><circle cx="215" cy="230" r="44" class="p"/><text x="215" y="222" class="t h" text-anchor="middle">4.0</text><text x="215" y="234" class="t h" text-anchor="middle">Gestionar</text><text x="215" y="246" class="t h" text-anchor="middle">envíos</text><path d="M440,67 H330 V93 H440" class="s"/><text x="385.0" y="84.0" class="t" text-anchor="middle">D1 Pedidos</text><path d="M440,130 H330 V156 H440" class="s"/><text x="385.0" y="147.0" class="t" text-anchor="middle">D4 Lotes</text><path d="M440,190 H330 V216 H440" class="s"/><text x="385.0" y="207.0" class="t" text-anchor="middle">D3 Envíos</text><path d="M440,277 H330 V303 H440" class="s"/><text x="385.0" y="294.0" class="t" text-anchor="middle">D2 Metales</text><path d="M110,72 L172,74" class="f"/><text x="141" y="66" class="u" text-anchor="middle">Solicitud</text><path d="M172,90 L110,92" class="f"/><text x="141" y="106" class="u" text-anchor="middle">Estado</text><path d="M259,80 L330,80" class="f"/><text x="295" y="73" class="u" text-anchor="middle">Registra</text><path d="M440,80 L516,80" class="f"/><text x="478" y="73" class="u" text-anchor="middle">Orden de lote</text><path d="M655,80 L604,80" class="f"/><text x="630" y="73" class="u" text-anchor="middle">Aprueba</text><path d="M352,93 L240,190" class="f"/><text x="280" y="150" class="u" text-anchor="end">Pedido listo</text><path d="M524,106 L440,146" class="f"/><text x="520" y="150" class="u" text-anchor="end">Registra lote</text><path d="M257,218 L330,206" class="f"/><text x="294" y="228" class="u" text-anchor="middle">Registra envío</text><path d="M172,222 L110,222" class="f"/><text x="141" y="215" class="u" text-anchor="middle">Guía</text><path d="M110,240 L173,240" class="f"/><text x="141" y="253" class="u" text-anchor="middle">Tracking</text><path d="M560,124 L560,246" class="f"/><text x="568" y="190" class="u" text-anchor="start">Requerimiento de metal</text><path d="M516,290 L440,290" class="f"/><text x="478" y="283" class="u" text-anchor="middle">Descuenta</text><path d="M655,372 L596,322" class="f"/><text x="590" y="362" class="u" text-anchor="end">Ingreso de metal</text><path d="M604,282 L720,282 L720,102" class="f"/><text x="715" y="276" class="u" text-anchor="end">Alerta de stock mínimo</text></svg></div><p class="text-xs text-slate-400 leading-relaxed"><strong class="text-brand-gold">Figura 2.</strong> <strong>Diagrama de flujo de datos, nivel 1.</strong> Descomposición del proceso 0 en cuatro procesos que interactúan con los almacenes D1 Pedidos (incluye datos de clientes), D2 Metales, D3 Envíos y D4 Lotes.</p></div></div><div data-p="dic"><div><div class="overflow-x-auto"><table class="w-full text-xs text-left border border-slate-700"><thead class="bg-slate-800 text-brand-gold"><tr><th class="p-2">Flujo / Dato</th><th class="p-2">Composición (notación Yourdon)</th><th class="p-2">Descripción</th></tr></thead><tbody class="text-slate-300"><tr class="border-t border-slate-800"><td class="p-2 font-bold text-white">Pedido</td><td class="p-2 font-mono">idPedido + fecha + idCliente + destino + estado + {Detalle_Pedido}</td><td class="p-2">Registro de una compra mayorista</td></tr><tr class="border-t border-slate-800"><td class="p-2 font-bold text-white">Detalle_Pedido</td><td class="p-2 font-mono">idProducto + cantidad + precioUnit</td><td class="p-2">Línea de producto dentro del pedido</td></tr><tr class="border-t border-slate-800"><td class="p-2 font-bold text-white">Destino</td><td class="p-2 font-mono">departamento + (país) + dirección</td><td class="p-2">El país es opcional: solo en exportación</td></tr><tr class="border-t border-slate-800"><td class="p-2 font-bold text-white">Estado</td><td class="p-2 font-mono">[Registrado | Confirmado | En producción | Listo | Enviado | Entregado | Cancelado]</td><td class="p-2">Ciclo de vida del pedido</td></tr><tr class="border-t border-slate-800"><td class="p-2 font-bold text-white">Lote_Produccion</td><td class="p-2 font-mono">idLote + idProducto + cantidad + fechaInicio + (fechaFin) + {Consumo_Metal}</td><td class="p-2">Fabricación de un conjunto de piezas</td></tr><tr class="border-t border-slate-800"><td class="p-2 font-bold text-white">Guia_Envio</td><td class="p-2 font-mono">idEnvio + idPedido + transportista + codSeguimiento + fechaDespacho</td><td class="p-2">Salida del pedido hacia el cliente</td></tr></tbody></table></div><p class="text-xs text-slate-400 mt-3">Notación: <code>=</code> es equivalente a · <code>+</code> y · <code>[ | ]</code> selección · <code>{ }</code> iteración · <code>( )</code> opcional.</p></div></div><div data-p="mer"><div class="space-y-3"><div class="dg"><svg viewBox="0 0 760 440" role="img" aria-label="Modelo entidad relación"><rect x="20" y="15" width="170" height="103" class="b"/><rect x="20" y="15" width="170" height="22" class="hd"/><text x="105.0" y="30" class="t h" text-anchor="middle">CLIENTE</text><text x="28" y="52" class="t k" text-anchor="start">PK</text><text x="52" y="52" class="t" text-anchor="start">idCliente</text><text x="28" y="67" class="t k" text-anchor="start"></text><text x="52" y="67" class="t" text-anchor="start">nombre</text><text x="28" y="82" class="t k" text-anchor="start"></text><text x="52" y="82" class="t" text-anchor="start">telefono</text><text x="28" y="97" class="t k" text-anchor="start"></text><text x="52" y="97" class="t" text-anchor="start">pais</text><text x="28" y="112" class="t k" text-anchor="start"></text><text x="52" y="112" class="t" text-anchor="start">ciudad</text><rect x="300" y="15" width="170" height="103" class="b"/><rect x="300" y="15" width="170" height="22" class="hd"/><text x="385.0" y="30" class="t h" text-anchor="middle">PEDIDO</text><text x="308" y="52" class="t k" text-anchor="start">PK</text><text x="332" y="52" class="t" text-anchor="start">idPedido</text><text x="308" y="67" class="t k" text-anchor="start">FK</text><text x="332" y="67" class="t" text-anchor="start">idCliente</text><text x="308" y="82" class="t k" text-anchor="start"></text><text x="332" y="82" class="t" text-anchor="start">fecha</text><text x="308" y="97" class="t k" text-anchor="start"></text><text x="332" y="97" class="t" text-anchor="start">estado</text><text x="308" y="112" class="t k" text-anchor="start"></text><text x="332" y="112" class="t" text-anchor="start">total</text><rect x="560" y="15" width="170" height="103" class="b"/><rect x="560" y="15" width="170" height="22" class="hd"/><text x="645.0" y="30" class="t h" text-anchor="middle">DETALLE_PEDIDO</text><text x="568" y="52" class="t k" text-anchor="start">PK</text><text x="592" y="52" class="t" text-anchor="start">idDetalle</text><text x="568" y="67" class="t k" text-anchor="start">FK</text><text x="592" y="67" class="t" text-anchor="start">idPedido</text><text x="568" y="82" class="t k" text-anchor="start">FK</text><text x="592" y="82" class="t" text-anchor="start">idProducto</text><text x="568" y="97" class="t k" text-anchor="start"></text><text x="592" y="97" class="t" text-anchor="start">cantidad</text><text x="568" y="112" class="t k" text-anchor="start"></text><text x="592" y="112" class="t" text-anchor="start">precioUnit</text><rect x="300" y="170" width="170" height="103" class="b"/><rect x="300" y="170" width="170" height="22" class="hd"/><text x="385.0" y="185" class="t h" text-anchor="middle">ENVIO</text><text x="308" y="207" class="t k" text-anchor="start">PK</text><text x="332" y="207" class="t" text-anchor="start">idEnvio</text><text x="308" y="222" class="t k" text-anchor="start">FK</text><text x="332" y="222" class="t" text-anchor="start">idPedido</text><text x="308" y="237" class="t k" text-anchor="start"></text><text x="332" y="237" class="t" text-anchor="start">transportista</text><text x="308" y="252" class="t k" text-anchor="start"></text><text x="332" y="252" class="t" text-anchor="start">codSeguimiento</text><text x="308" y="267" class="t k" text-anchor="start"></text><text x="332" y="267" class="t" text-anchor="start">fechaDespacho</text><rect x="560" y="170" width="170" height="103" class="b"/><rect x="560" y="170" width="170" height="22" class="hd"/><text x="645.0" y="185" class="t h" text-anchor="middle">PRODUCTO</text><text x="568" y="207" class="t k" text-anchor="start">PK</text><text x="592" y="207" class="t" text-anchor="start">idProducto</text><text x="568" y="222" class="t k" text-anchor="start"></text><text x="592" y="222" class="t" text-anchor="start">nombre</text><text x="568" y="237" class="t k" text-anchor="start"></text><text x="592" y="237" class="t" text-anchor="start">categoria</text><text x="568" y="252" class="t k" text-anchor="start"></text><text x="592" y="252" class="t" text-anchor="start">precio</text><text x="568" y="267" class="t k" text-anchor="start"></text><text x="592" y="267" class="t" text-anchor="start">stock</text><rect x="20" y="320" width="170" height="88" class="b"/><rect x="20" y="320" width="170" height="22" class="hd"/><text x="105.0" y="335" class="t h" text-anchor="middle">METAL</text><text x="28" y="357" class="t k" text-anchor="start">PK</text><text x="52" y="357" class="t" text-anchor="start">idMetal</text><text x="28" y="372" class="t k" text-anchor="start"></text><text x="52" y="372" class="t" text-anchor="start">nombre</text><text x="28" y="387" class="t k" text-anchor="start"></text><text x="52" y="387" class="t" text-anchor="start">stockKg</text><text x="28" y="402" class="t k" text-anchor="start"></text><text x="52" y="402" class="t" text-anchor="start">costoKg</text><rect x="300" y="320" width="170" height="88" class="b"/><rect x="300" y="320" width="170" height="22" class="hd"/><text x="385.0" y="335" class="t h" text-anchor="middle">CONSUMO_METAL</text><text x="308" y="357" class="t k" text-anchor="start">PK</text><text x="332" y="357" class="t" text-anchor="start">idConsumo</text><text x="308" y="372" class="t k" text-anchor="start">FK</text><text x="332" y="372" class="t" text-anchor="start">idMetal</text><text x="308" y="387" class="t k" text-anchor="start">FK</text><text x="332" y="387" class="t" text-anchor="start">idLote</text><text x="308" y="402" class="t k" text-anchor="start"></text><text x="332" y="402" class="t" text-anchor="start">kgUsados</text><rect x="560" y="320" width="170" height="103" class="b"/><rect x="560" y="320" width="170" height="22" class="hd"/><text x="645.0" y="335" class="t h" text-anchor="middle">LOTE_PRODUCCION</text><text x="568" y="357" class="t k" text-anchor="start">PK</text><text x="592" y="357" class="t" text-anchor="start">idLote</text><text x="568" y="372" class="t k" text-anchor="start">FK</text><text x="592" y="372" class="t" text-anchor="start">idProducto</text><text x="568" y="387" class="t k" text-anchor="start"></text><text x="592" y="387" class="t" text-anchor="start">cantidad</text><text x="568" y="402" class="t k" text-anchor="start"></text><text x="592" y="402" class="t" text-anchor="start">fechaInicio</text><text x="568" y="417" class="t k" text-anchor="start"></text><text x="592" y="417" class="t" text-anchor="start">fechaFin</text><path d="M190,60 H300" class="s"/><path d="M470,60 H560" class="s"/><path d="M385,118 V170" class="s"/><path d="M645,118 V170" class="s"/><path d="M645,273 V320" class="s"/><path d="M190,365 H300" class="s"/><path d="M470,365 H560" class="s"/><text x="196" y="54" class="t h" text-anchor="start">1</text><text x="294" y="54" class="t h" text-anchor="end">N</text><text x="245" y="76" class="u" text-anchor="middle">realiza</text><text x="476" y="54" class="t h" text-anchor="start">1</text><text x="554" y="54" class="t h" text-anchor="end">N</text><text x="515" y="76" class="u" text-anchor="middle">contiene</text><text x="391" y="134" class="t h" text-anchor="start">1</text><text x="391" y="166" class="t h" text-anchor="start">N</text><text x="399" y="150" class="u" text-anchor="start">se despacha</text><text x="651" y="134" class="t h" text-anchor="start">N</text><text x="651" y="166" class="t h" text-anchor="start">1</text><text x="659" y="150" class="u" text-anchor="start">corresponde a</text><text x="651" y="289" class="t h" text-anchor="start">1</text><text x="651" y="316" class="t h" text-anchor="start">N</text><text x="659" y="303" class="u" text-anchor="start">se fabrica en</text><text x="196" y="359" class="t h" text-anchor="start">1</text><text x="294" y="359" class="t h" text-anchor="end">N</text><text x="245" y="381" class="u" text-anchor="middle">se consume</text><text x="476" y="359" class="t h" text-anchor="start">N</text><text x="554" y="359" class="t h" text-anchor="end">1</text><text x="515" y="381" class="u" text-anchor="middle">en</text></svg></div><p class="text-xs text-slate-400 leading-relaxed"><strong class="text-brand-gold">Figura 3.</strong> <strong>Modelo entidad-relación.</strong> Ocho entidades con sus llaves primarias (PK) y foráneas (FK). La relación muchos a muchos entre Metal y Lote se resuelve con la entidad asociativa CONSUMO_METAL.</p></div></div><div data-p="esp"><pre class="bg-brand-darkBg border border-slate-800 rounded-xl p-4 text-xs text-slate-300 overflow-x-auto leading-relaxed">PROCESO 1.0  REGISTRAR PEDIDO
+  LEER solicitud del cliente mayorista
+  SI el cliente NO existe en D1 ENTONCES
+      GRABAR nuevo cliente en D1
+  FIN SI
+  PARA CADA producto solicitado HACER
+      AGREGAR Detalle_Pedido(producto, cantidad, precioUnit)
+  FIN PARA
+  total := SUMA(cantidad × precioUnit)
+  SI destino es del exterior ENTONCES
+      MARCAR pedido como EXPORTACIÓN
+  FIN SI
+  estado := "Registrado"
+  GRABAR pedido en D1
+  ENVIAR confirmación y cotización al cliente
+FIN PROCESO</pre></div></div><div class="flex flex-wrap gap-2 text-[11px] text-slate-400"><span class="font-bold text-slate-300">Próximas entregas:</span><span class="px-2 py-1 rounded-full border border-slate-700">DFD nivel 2 del proceso 1.0</span><span class="px-2 py-1 rounded-full border border-slate-700">Diagrama de estructura (módulos)</span><span class="px-2 py-1 rounded-full border border-slate-700">Modelo relacional normalizado</span></div></div></section>
+<section id="oo" class="space-y-6 pt-8 border-t border-brand-darkBorder"><div class="flex items-center justify-between flex-wrap gap-2"><div><span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-blue-500/20 text-blue-400 border border-blue-500/30">Fase III · Avance publicado</span><h2 class="text-3xl font-serif font-bold text-white mt-2">III. Análisis y Diseño Orientado a Objetos (UML)</h2></div><span class="text-xs text-blue-400 font-mono">Actualizado 29 oct 2026</span></div><div class="bg-brand-darkCard p-4 sm:p-8 rounded-2xl border border-blue-500/30 space-y-6"><p class="text-slate-300 text-sm leading-relaxed">Modelado con <strong>UML 2.x</strong>: casos de uso para los requisitos, clases para la estructura y diagramas de secuencia y estados para el comportamiento.</p><div data-tabs class="space-y-4"><div class="flex flex-wrap gap-2"><button type="button" data-t="cu" class="tb">Casos de uso</button><button type="button" data-t="cls" class="tb">Clases</button><button type="button" data-t="sec" class="tb">Secuencia</button><button type="button" data-t="est" class="tb">Estados</button></div><div data-p="cu"><div class="space-y-3"><div class="dg"><svg viewBox="0 0 760 370" role="img" aria-label="Diagrama de casos de uso"><rect x="150" y="20" width="460" height="335" class="fr"/><text x="380" y="14" class="t h" text-anchor="middle">SISTEMA DE GESTIÓN LA CUMBRE</text><ellipse cx="285" cy="55" rx="84" ry="24" class="b"/><text x="285" y="59" class="t" text-anchor="middle">Registrar pedido</text><ellipse cx="285" cy="120" rx="84" ry="24" class="b"/><text x="285" y="124" class="t" text-anchor="middle">Gestionar productos</text><ellipse cx="285" cy="185" rx="84" ry="24" class="b"/><text x="285" y="183" class="t" text-anchor="middle">Controlar inventario</text><text x="285" y="195" class="t" text-anchor="middle">de metales</text><ellipse cx="285" cy="250" rx="84" ry="24" class="b"/><text x="285" y="248" class="t" text-anchor="middle">Generar guía</text><text x="285" y="260" class="t" text-anchor="middle">de envío</text><ellipse cx="285" cy="315" rx="84" ry="24" class="b"/><text x="285" y="319" class="t" text-anchor="middle">Generar reportes</text><ellipse cx="475" cy="55" rx="84" ry="24" class="b"/><text x="475" y="53" class="t" text-anchor="middle">Consultar estado</text><text x="475" y="65" class="t" text-anchor="middle">de pedido</text><ellipse cx="475" cy="120" rx="84" ry="24" class="b"/><text x="475" y="124" class="t" text-anchor="middle">Planificar producción</text><ellipse cx="475" cy="185" rx="84" ry="24" class="b"/><text x="475" y="183" class="t" text-anchor="middle">Verificar stock</text><text x="475" y="195" class="t" text-anchor="middle">de metal</text><ellipse cx="475" cy="250" rx="84" ry="24" class="b"/><text x="475" y="248" class="t" text-anchor="middle">Registrar seguimiento</text><text x="475" y="260" class="t" text-anchor="middle">de entrega</text><ellipse cx="475" cy="315" rx="84" ry="24" class="b"/><text x="475" y="313" class="t" text-anchor="middle">Registrar documentos</text><text x="475" y="325" class="t" text-anchor="middle">de exportación</text><circle cx="70" cy="150" r="8" class="b"/><path d="M70,158 V184 M56,168 H84 M70,184 L58,204 M70,184 L82,204" class="s"/><text x="70" y="218" class="t h" text-anchor="middle">Propietario</text><circle cx="700" cy="30" r="8" class="b"/><path d="M700,38 V64 M686,48 H714 M700,64 L688,84 M700,64 L712,84" class="s"/><text x="700" y="98" class="t h" text-anchor="middle">Cliente mayorista</text><circle cx="700" cy="125" r="8" class="b"/><path d="M700,133 V159 M686,143 H714 M700,159 L688,179 M700,159 L712,179" class="s"/><text x="700" y="193" class="t h" text-anchor="middle">Operario de taller</text><circle cx="700" cy="225" r="8" class="b"/><path d="M700,233 V259 M686,243 H714 M700,259 L688,279 M700,259 L712,279" class="s"/><text x="700" y="293" class="t h" text-anchor="middle">Transportista</text><path d="M84,185 L201,55" class="s"/><path d="M84,185 L201,120" class="s"/><path d="M84,185 L201,185" class="s"/><path d="M84,185 L201,250" class="s"/><path d="M84,185 L201,315" class="s"/><path d="M686,55 L559,55" class="s"/><path d="M686,150 L559,120" class="s"/><path d="M686,250 L559,250" class="s"/><path d="M475,144 V161" class="fo"/><text x="481" y="156" class="u" text-anchor="start">«include»</text><path d="M420,297 L345,271" class="fo"/><text x="395" y="273" class="u" text-anchor="middle">«extend»</text></svg></div><p class="text-xs text-slate-400 leading-relaxed"><strong class="text-brand-gold">Figura 4.</strong> <strong>Diagrama de casos de uso.</strong> Cuatro actores interactúan con el sistema. «include» indica una función obligatoria incluida; «extend» indica una extensión opcional que solo ocurre en exportaciones.</p></div><div class="overflow-x-auto mt-4"><table class="w-full text-xs text-left border border-slate-700"><thead class="bg-slate-800 text-brand-gold"><tr><th class="p-2" colspan="2">Especificación del caso de uso CU-01: Registrar pedido</th></tr></thead><tbody class="text-slate-300"><tr class="border-t border-slate-800"><td class="p-2 font-bold text-white w-40">Actor principal</td><td class="p-2">Propietario</td></tr><tr class="border-t border-slate-800"><td class="p-2 font-bold text-white w-40">Precondición</td><td class="p-2">El propietario recibió una solicitud de un cliente mayorista.</td></tr><tr class="border-t border-slate-800"><td class="p-2 font-bold text-white w-40">Flujo principal</td><td class="p-2">1. Ingresa o selecciona al cliente. 2. Agrega productos y cantidades. 3. El sistema calcula el total. 4. Registra el pedido con estado «Registrado». 5. Emite la confirmación.</td></tr><tr class="border-t border-slate-800"><td class="p-2 font-bold text-white w-40">Flujo alterno</td><td class="p-2">3a. El destino es del exterior: el sistema marca el pedido como exportación.</td></tr><tr class="border-t border-slate-800"><td class="p-2 font-bold text-white w-40">Postcondición</td><td class="p-2">El pedido queda guardado y disponible para planificar la producción.</td></tr></tbody></table></div></div><div data-p="cls"><div class="space-y-3"><div class="dg"><svg viewBox="0 0 780 545" role="img" aria-label="Diagrama de clases"><rect x="20" y="15" width="170" height="124" class="b"/><rect x="20" y="15" width="170" height="24" class="hd"/><text x="105.0" y="31" class="t h" text-anchor="middle">Cliente</text><path d="M20,103 H190" class="s"/><text x="26" y="52" class="t" text-anchor="start">- idCliente: int</text><text x="26" y="66" class="t" text-anchor="start">- nombre: String</text><text x="26" y="80" class="t" text-anchor="start">- telefono: String</text><text x="26" y="94" class="t" text-anchor="start">- pais: String</text><text x="26" y="116" class="t" text-anchor="start">+ registrar()</text><text x="26" y="130" class="t" text-anchor="start">+ actualizarDatos()</text><rect x="300" y="15" width="190" height="138" class="b"/><rect x="300" y="15" width="190" height="24" class="hd"/><text x="395.0" y="31" class="t h" text-anchor="middle">Pedido</text><path d="M300,103 H490" class="s"/><text x="306" y="52" class="t" text-anchor="start">- idPedido: int</text><text x="306" y="66" class="t" text-anchor="start">- fecha: Date</text><text x="306" y="80" class="t" text-anchor="start">- estado: EstadoPedido</text><text x="306" y="94" class="t" text-anchor="start">- total: Decimal</text><text x="306" y="116" class="t" text-anchor="start">+ agregarDetalle()</text><text x="306" y="130" class="t" text-anchor="start">+ calcularTotal()</text><text x="306" y="144" class="t" text-anchor="start">+ cambiarEstado()</text><rect x="590" y="15" width="170" height="82" class="b"/><rect x="590" y="15" width="170" height="24" class="hd"/><text x="675.0" y="31" class="t h" text-anchor="middle">DetallePedido</text><path d="M590,75 H760" class="s"/><text x="596" y="52" class="t" text-anchor="start">- cantidad: int</text><text x="596" y="66" class="t" text-anchor="start">- precioUnit: Decimal</text><text x="596" y="88" class="t" text-anchor="start">+ subtotal(): Decimal</text><rect x="300" y="215" width="190" height="124" class="b"/><rect x="300" y="215" width="190" height="24" class="hd"/><text x="395.0" y="231" class="t h" text-anchor="middle"><tspan font-style="italic">Envio</tspan> {abstracta}</text><path d="M300,303 H490" class="s"/><text x="306" y="252" class="t" text-anchor="start">- idEnvio: int</text><text x="306" y="266" class="t" text-anchor="start">- fechaDespacho: Date</text><text x="306" y="280" class="t" text-anchor="start">- codSeguimiento: String</text><text x="306" y="294" class="t" text-anchor="start">- estado: String</text><text x="306" y="316" class="t" text-anchor="start">+ asignarTransportista()</text><text x="306" y="330" class="t" text-anchor="start">+ actualizarSeguimiento()</text><rect x="590" y="215" width="170" height="110" class="b"/><rect x="590" y="215" width="170" height="24" class="hd"/><text x="675.0" y="231" class="t h" text-anchor="middle">Producto</text><path d="M590,303 H760" class="s"/><text x="596" y="252" class="t" text-anchor="start">- idProducto: int</text><text x="596" y="266" class="t" text-anchor="start">- nombre: String</text><text x="596" y="280" class="t" text-anchor="start">- categoria: String</text><text x="596" y="294" class="t" text-anchor="start">- precio: Decimal</text><text x="596" y="316" class="t" text-anchor="start">+ consultarStock(): int</text><rect x="230" y="410" width="150" height="68" class="b"/><rect x="230" y="410" width="150" height="24" class="hd"/><text x="305.0" y="426" class="t h" text-anchor="middle">EnvioNacional</text><path d="M230,456 H380" class="s"/><text x="236" y="447" class="t" text-anchor="start">- departamento: String</text><text x="236" y="469" class="t" text-anchor="start">+ calcularCosto()</text><rect x="410" y="410" width="170" height="68" class="b"/><rect x="410" y="410" width="170" height="24" class="hd"/><text x="495.0" y="426" class="t h" text-anchor="middle">EnvioInternacional</text><path d="M410,456 H580" class="s"/><text x="416" y="447" class="t" text-anchor="start">- paisDestino: String</text><text x="416" y="469" class="t" text-anchor="start">+ generarDocumentos()</text><rect x="590" y="395" width="170" height="124" class="b"/><rect x="590" y="395" width="170" height="24" class="hd"/><text x="675.0" y="411" class="t h" text-anchor="middle">LoteProduccion</text><path d="M590,483 H760" class="s"/><text x="596" y="432" class="t" text-anchor="start">- idLote: int</text><text x="596" y="446" class="t" text-anchor="start">- cantidad: int</text><text x="596" y="460" class="t" text-anchor="start">- fechaInicio: Date</text><text x="596" y="474" class="t" text-anchor="start">- estado: String</text><text x="596" y="496" class="t" text-anchor="start">+ iniciar()</text><text x="596" y="510" class="t" text-anchor="start">+ finalizar()</text><rect x="20" y="420" width="160" height="110" class="b"/><rect x="20" y="420" width="160" height="24" class="hd"/><text x="100.0" y="436" class="t h" text-anchor="middle">Metal</text><path d="M20,494 H180" class="s"/><text x="26" y="457" class="t" text-anchor="start">- nombre: String</text><text x="26" y="471" class="t" text-anchor="start">- stockKg: Decimal</text><text x="26" y="485" class="t" text-anchor="start">- costoKg: Decimal</text><text x="26" y="507" class="t" text-anchor="start">+ descontar(kg)</text><text x="26" y="521" class="t" text-anchor="start">+ verificarMinimo()</text><path d="M190,70 H300" class="s"/><text x="196" y="64" class="t h" text-anchor="start">1</text><text x="294" y="64" class="t h" text-anchor="end">0..*</text><text x="245" y="86" class="u" text-anchor="middle">realiza</text><path d="M490,60 H590" class="cmp"/><text x="520" y="54" class="t h" text-anchor="start">1</text><text x="584" y="54" class="t h" text-anchor="end">1..*</text><text x="545" y="76" class="u" text-anchor="middle">compuesto por</text><path d="M675,97 V215" class="s"/><text x="681" y="112" class="t h" text-anchor="start">*</text><text x="681" y="208" class="t h" text-anchor="start">1</text><text x="689" y="160" class="u" text-anchor="start">corresponde a</text><path d="M395,153 V215" class="s"/><text x="401" y="168" class="t h" text-anchor="start">1</text><text x="401" y="208" class="t h" text-anchor="start">0..*</text><text x="409" y="188" class="u" text-anchor="start">se despacha por</text><path d="M305,410 V372 H395 V339" class="gen"/><path d="M495,410 V372 H395" class="s"/><path d="M675,325 V395" class="s"/><text x="681" y="340" class="t h" text-anchor="start">1</text><text x="681" y="388" class="t h" text-anchor="start">0..*</text><text x="689" y="362" class="u" text-anchor="start">se fabrica en</text><path d="M590,495 H180" class="s"/><text x="584" y="489" class="t h" text-anchor="end">*</text><text x="186" y="489" class="t h" text-anchor="start">*</text><text x="385" y="489" class="u" text-anchor="middle">consume</text></svg></div><p class="text-xs text-slate-400 leading-relaxed"><strong class="text-brand-gold">Figura 5.</strong> <strong>Diagrama de clases.</strong> Pedido se compone de DetallePedido (composición); Envio es abstracta y se especializa en EnvioNacional y EnvioInternacional (generalización); Lote y Metal se asocian con multiplicidad muchos a muchos.</p></div></div><div data-p="sec"><div class="space-y-3"><div class="dg"><svg viewBox="0 0 760 420" role="img" aria-label="Diagrama de secuencia"><rect x="15" y="8" width="110" height="28" class="hd"/><text x="70" y="26" class="t h" text-anchor="middle">:Propietario</text><path d="M70,36 V410" class="s dsh"/><rect x="175" y="8" width="110" height="28" class="hd"/><text x="230" y="26" class="t h" text-anchor="middle">:SistemaPedidos</text><path d="M230,36 V410" class="s dsh"/><rect x="335" y="8" width="110" height="28" class="hd"/><text x="390" y="26" class="t h" text-anchor="middle">:Inventario</text><path d="M390,36 V410" class="s dsh"/><rect x="495" y="8" width="110" height="28" class="hd"/><text x="550" y="26" class="t h" text-anchor="middle">:Produccion</text><path d="M550,36 V410" class="s dsh"/><rect x="645" y="8" width="110" height="28" class="hd"/><text x="700" y="26" class="t h" text-anchor="middle">:Envio</text><path d="M700,36 V410" class="s dsh"/><rect x="226" y="72" width="8" height="320" class="ac"/><rect x="386" y="108" width="8" height="40" class="ac"/><rect x="386" y="223" width="8" height="14" class="ac"/><rect x="546" y="190" width="8" height="80" class="ac"/><rect x="696" y="303" width="8" height="36" class="ac"/><rect x="200" y="168" width="430" height="112" class="fr"/><rect x="200" y="168" width="34" height="16" class="hd"/><text x="217" y="180" class="u h" text-anchor="middle">opt</text><text x="240" y="180" class="u" text-anchor="start">[stock suficiente]</text><path d="M70,80 L226,80" class="f"/><text x="148.0" y="75" class="u" text-anchor="middle">1: registrarPedido()</text><path d="M230,115 L386,115" class="f"/><text x="308.0" y="110" class="u" text-anchor="middle">2: verificarStock(metal, kg)</text><path d="M390,148 L234,148" class="fo"/><text x="312.0" y="143" class="u" text-anchor="middle">3: stockDisponible</text><path d="M230,200 L546,200" class="f"/><text x="388.0" y="195" class="u" text-anchor="middle">4: crearLote(producto, cantidad)</text><path d="M550,232 L394,232" class="f"/><text x="472.0" y="227" class="u" text-anchor="middle">5: descontarMetal(kg)</text><path d="M550,266 L234,266" class="fo"/><text x="392.0" y="261" class="u" text-anchor="middle">6: loteTerminado</text><path d="M230,312 L696,312" class="f"/><text x="463.0" y="307" class="u" text-anchor="middle">7: generarGuia(pedido, destino)</text><path d="M700,346 L234,346" class="fo"/><text x="467.0" y="341" class="u" text-anchor="middle">8: codigoSeguimiento</text><path d="M230,388 L74,388" class="fo"/><text x="152.0" y="383" class="u" text-anchor="middle">9: confirmación + guía de envío</text></svg></div><p class="text-xs text-slate-400 leading-relaxed"><strong class="text-brand-gold">Figura 6.</strong> <strong>Diagrama de secuencia: registrar pedido y generar envío.</strong> Mensajes numerados entre objetos en orden temporal. El fragmento «opt» muestra que la producción solo se inicia si hay stock suficiente.</p></div></div><div data-p="est"><div class="space-y-3"><div class="dg"><svg viewBox="0 0 760 250" role="img" aria-label="Diagrama de estados del pedido"><circle cx="28" cy="130" r="6" fill="#2b2620"/><path d="M34,130 H50" class="f"/><text x="40" y="118" class="u" text-anchor="middle"></text><rect x="50" y="105" width="96" height="50" rx="10" class="b"/><text x="98" y="134" class="t h" text-anchor="middle">Registrado</text><rect x="164" y="105" width="96" height="50" rx="10" class="b"/><text x="212" y="134" class="t h" text-anchor="middle">Confirmado</text><rect x="278" y="105" width="96" height="50" rx="10" class="b"/><text x="326" y="128" class="t h" text-anchor="middle">En</text><text x="326" y="140" class="t h" text-anchor="middle">producción</text><rect x="392" y="105" width="96" height="50" rx="10" class="b"/><text x="440" y="128" class="t h" text-anchor="middle">Listo para</text><text x="440" y="140" class="t h" text-anchor="middle">envío</text><rect x="506" y="105" width="96" height="50" rx="10" class="b"/><text x="554" y="134" class="t h" text-anchor="middle">Enviado</text><rect x="620" y="105" width="96" height="50" rx="10" class="b"/><text x="668" y="134" class="t h" text-anchor="middle">Entregado</text><path d="M146,130 H164" class="f"/><text x="155" y="99" class="u" text-anchor="middle">confirmar(anticipo)</text><path d="M260,130 H278" class="f"/><text x="269" y="99" class="u" text-anchor="middle">iniciarProducción()</text><path d="M374,130 H392" class="f"/><text x="383" y="99" class="u" text-anchor="middle">terminarLote()</text><path d="M488,130 H506" class="f"/><text x="497" y="99" class="u" text-anchor="middle">despachar()</text><path d="M602,130 H620" class="f"/><text x="611" y="99" class="u" text-anchor="middle">confirmarEntrega()</text><circle cx="742" cy="130" r="8" class="b"/><circle cx="742" cy="130" r="4" fill="#2b2620"/><path d="M716,130 H733" class="f"/><rect x="278" y="200" width="96" height="36" rx="10" class="b"/><text x="326" y="222" class="t h" text-anchor="middle">Cancelado</text><path d="M98,155 L300,200" class="f"/><path d="M212,155 L296,200" class="f"/><path d="M326,155 V200" class="f"/><text x="150" y="196" class="u" text-anchor="middle">cancelar()</text><path d="M374,218 H742 V141" class="f"/></svg></div><p class="text-xs text-slate-400 leading-relaxed"><strong class="text-brand-gold">Figura 7.</strong> <strong>Diagrama de estados de Pedido.</strong> Ciclo de vida del objeto Pedido. Desde Registrado, Confirmado o En producción puede pasar a Cancelado.</p></div></div></div><div class="flex flex-wrap gap-2 text-[11px] text-slate-400"><span class="font-bold text-slate-300">Próximas entregas:</span><span class="px-2 py-1 rounded-full border border-slate-700">Diagrama de actividades</span><span class="px-2 py-1 rounded-full border border-slate-700">Diagrama de componentes</span><span class="px-2 py-1 rounded-full border border-slate-700">Diagrama de despliegue</span><span class="px-2 py-1 rounded-full border border-slate-700">Prototipos de interfaz</span></div></div></section>
+
+    <!-- RECOMENDACIONES TÉCNICAS Y REQUISITOS ADICIONALES -->
+    <section id="recomendaciones" class="bg-gradient-to-b from-brand-darkCard to-brand-darkBg p-6 sm:p-8 rounded-2xl border border-brand-darkBorder space-y-4">
+      <div class="flex items-center gap-3">
+        <h3 class="text-2xl font-serif font-bold text-white">Recomendaciones para la Continuidad del Proyecto</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-300">
+        <div class="p-4 rounded-xl bg-brand-darkBg border border-slate-800 space-y-1">
+          <strong class="text-brand-gold block">1. Copias de Seguridad Cloud Automatizadas</strong>
+          <p>Implementar respaldo automático en la nube de la base de datos de clientes y pedidos para evitar incidentes por extravío de celulares o equipos informáticos.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-brand-darkBg border border-slate-800 space-y-1">
+          <strong class="text-brand-gold block">2. Integración con API de Rastreo</strong>
+          <p>Consumir APIs de empresas de transportes departamentales e internacionales para enviar automáticamente el número de tracking al cliente vía WhatsApp/Email.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-brand-darkBorder bg-brand-darkCard py-8 text-center text-xs text-slate-400 space-y-3">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center space-x-2">
+        <div class="w-6 h-6 rounded bg-brand-gold flex items-center justify-center text-black font-extrabold text-xs">
+          LC
+        </div>
+        <span class="font-serif font-bold text-white">La Cumbre – Genuine Pewter</span>
+      </div>
+
+      <p>© 2026 Materia: Análisis y Diseño de Sistemas · Publicación Iterativa e Incremental</p>
+
+      <div class="flex items-center space-x-4 text-slate-400">
+        <a href="#top" class="hover:text-brand-gold transition-colors">Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lucide Icon Initialization & Dynamic Scripts -->
+  <script>
+
+    // Reading Progress Bar Script
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('progress-bar').style.width = scrolled + '%';
+    });
+
+    // Theme Toggle (Dark / Light Mode)
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    themeToggleBtn.addEventListener('click', () => {
+      const htmlEl = document.documentElement;
+      if (htmlEl.classList.contains('dark')) {
+        htmlEl.classList.remove('dark');
+        htmlEl.setAttribute('data-theme', 'light');
+      } else {
+        htmlEl.classList.add('dark');
+        htmlEl.setAttribute('data-theme', 'dark');
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+<script>document.querySelectorAll("[data-tabs]").forEach(g=>{const bs=g.querySelectorAll("[data-t]"),ps=g.querySelectorAll("[data-p]");const show=k=>{bs.forEach(b=>b.classList.toggle("on",b.dataset.t==k));ps.forEach(p=>p.classList.toggle("hidden",p.dataset.p!=k))};bs.forEach(b=>b.onclick=()=>show(b.dataset.t));show(bs[0].dataset.t)});</script>
+</body>
+</html>
