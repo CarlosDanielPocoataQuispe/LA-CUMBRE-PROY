@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orientado a objetos - Guía La Cumbre</title>
+  <title>Análisis y Diseño Orientado a Objetos — Guía La Cumbre</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-canvas: #f8f2e6;
       --surface-card: #fffaf0;
+      --surface-elevated: #ffffff;
       --ink-primary: #061220;
       --ink-accent: #0c1c32;
       --ink-muted: #213a58;
-      --gold-warm: #51bfcf;
-      --border-subtle: rgba(6,18,32, 0.12);
+      --cyan-accent: #51bfcf;
+      --cyan-deep: #248a9a;
+      --border-subtle: rgba(6, 18, 32, 0.12);
+      --shadow-soft: 0 20px 45px -15px rgba(6, 18, 32, 0.14);
+      --shadow-card: 0 30px 60px -15px rgba(6, 18, 32, 0.22);
     }
 
     * {
@@ -24,176 +28,335 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg-canvas);
       background-image: 
-        radial-gradient(circle at 15% 15%, rgba(81,191,207, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(12,28,50, 0.08) 0%, transparent 45%);
+        radial-gradient(circle at 12% 10%, rgba(81, 191, 207, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(12, 28, 50, 0.09) 0%, transparent 45%),
+        linear-gradient(180deg, rgba(255, 250, 240, 0.4) 0%, transparent 100%);
       color: var(--ink-primary);
       font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2.5rem 1.25rem;
+      padding: 3rem 1.5rem 5rem;
       overflow-x: hidden;
+      line-height: 1.6;
     }
 
-    /* Contenedor Principal Editorial */
+    /* Partículas decorativas sutiles de fondo */
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(6, 18, 32, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 18, 32, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5rem;
+    }
+
+    /* =========================================
+       SECCIÓN 1: HERO EDITORIAL & PÓSTER UML
+       ========================================= */
     .showcase-wrapper {
-      width: 100%;
-      max-width: 1200px;
       display: grid;
-      grid-template-columns: 1fr 480px;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 3.5rem;
       align-items: center;
     }
 
-    /* Columna Izquierda: Contexto, Selector de Vistas e Información */
     .editorial-info {
       display: flex;
       flex-direction: column;
-      gap: 1.75rem;
+      gap: 1.5rem;
       animation: fadeSlideRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .badge-tag {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      font-size: 0.75rem;
+      gap: 0.65rem;
+      font-size: 0.76rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--ink-accent);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .badge-tag::before {
       content: "";
-      width: 28px;
-      height: 1px;
-      background-color: var(--gold-warm);
+      width: 32px;
+      height: 2px;
+      background-color: var(--cyan-accent);
     }
 
     .editorial-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.5rem, 4vw, 3.8rem);
-      line-height: 1.05;
-      font-weight: 600;
+      font-size: clamp(2.6rem, 4.3vw, 4.1rem);
+      line-height: 1.03;
+      font-weight: 700;
       color: var(--ink-primary);
     }
 
     .editorial-title span {
+      display: block;
       font-style: italic;
-      color: var(--gold-warm);
+      color: var(--cyan-deep);
     }
 
     .editorial-desc {
-      font-size: 1rem;
-      line-height: 1.7;
+      font-size: 1.02rem;
+      line-height: 1.75;
       color: var(--ink-muted);
-      max-width: 48ch;
+      max-width: 56ch;
     }
 
-    /* Galería de Miniaturas Interactivas (Múltiples Imágenes Reales) */
+    /* Panel dinámico de descripción del diagrama seleccionado */
+    .active-diagram-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--cyan-accent);
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+      box-shadow: 0 10px 25px rgba(6, 18, 32, 0.05);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .active-diagram-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(6, 18, 32, 0.08);
+    }
+
+    .active-diagram-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .active-diagram-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: 0.04em;
+    }
+
+    .active-diagram-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(81, 191, 207, 0.16);
+      color: var(--ink-accent);
+      font-weight: 600;
+    }
+
+    .active-diagram-text {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Galería de Miniaturas con Contenedores Más Grandes que la Imagen (Marco Passepartout) */
     .gallery-selector {
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
-      margin-top: 0.5rem;
     }
 
     .gallery-label {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.16em;
       color: var(--ink-muted);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .thumbnails-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.85rem;
+      gap: 1rem;
     }
 
+    /* Contenedor deliberadamente más amplio con padding y marco interno */
     .thumb-btn {
       position: relative;
-      border: 2px solid transparent;
-      border-radius: 12px;
-      overflow: hidden;
-      aspect-ratio: 3 / 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.65rem 0.65rem 2.1rem;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      aspect-ratio: 3 / 4.1;
       cursor: pointer;
-      background: #b9e7ee;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+      background: var(--surface-card);
+      box-shadow: 0 8px 18px rgba(6, 18, 32, 0.06);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .thumb-img-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #e6f4f6;
+      border: 1px solid rgba(6, 18, 32, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .thumb-btn img {
-      width: 100%;
-      height: 100%;
+      width: 92%;
+      height: 92%;
       object-fit: cover;
-      filter: sepia(0.2) contrast(1.05);
-      transition: transform 0.5s ease, filter 0.3s ease;
+      border-radius: 7px;
+      filter: contrast(1.04) saturate(0.92);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
     }
 
     .thumb-btn:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(6,18,32, 0.14);
+      transform: translateY(-6px) scale(1.02);
+      border-color: var(--cyan-accent);
+      box-shadow: 0 16px 30px rgba(6, 18, 32, 0.14);
     }
 
     .thumb-btn:hover img {
-      transform: scale(1.08);
-      filter: sepia(0);
+      transform: scale(1.07);
+      filter: contrast(1.08) saturate(1.05);
     }
 
     .thumb-btn.active {
-      border-color: var(--gold-warm);
-      box-shadow: 0 10px 22px rgba(81,191,207, 0.25);
+      border-color: var(--cyan-accent);
+      background: #ffffff;
+      box-shadow: 0 14px 28px rgba(81, 191, 207, 0.28), 0 0 0 2px rgba(81, 191, 207, 0.35);
     }
 
     .thumb-caption {
       position: absolute;
-      inset: auto 0 0 0;
-      padding: 0.45rem 0.5rem;
-      background: linear-gradient(to top, rgba(5,14,27, 0.85), transparent);
-      color: #fffaf0;
-      font-size: 0.65rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-align: left;
+      inset: auto 0.65rem 0.5rem 0.65rem;
+      color: var(--ink-primary);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Tarjeta Poster Principal (Réplica Exacta + Mejoras) */
+    /* Botones de Acción Hero */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      margin-top: 0.25rem;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-primary {
+      background: var(--ink-primary);
+      color: #fffaf0;
+      border: 1.5px solid var(--ink-primary);
+      box-shadow: 0 8px 20px rgba(6, 18, 32, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--cyan-deep);
+      border-color: var(--cyan-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(36, 138, 154, 0.3);
+    }
+
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-subtle);
+      box-shadow: 0 4px 12px rgba(6, 18, 32, 0.05);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink-primary);
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       TARJETA PÓSTER CON MARCO EXTERIOR AMPLIO
+       ========================================= */
     .poster-stage {
       position: relative;
-      perspective: 1200px;
+      perspective: 1400px;
       display: flex;
       justify-content: center;
     }
 
+    /* El contenedor externo es más grande y enmarca con holgura la zona de imagen */
     .poster-card {
       position: relative;
       width: 100%;
-      max-width: 460px;
-      aspect-ratio: 3 / 4.25;
+      max-width: 495px;
+      aspect-ratio: 3 / 4.35;
+      padding: 1.65rem; /* Margen generoso para que el contenedor supere la imagen */
       background-color: var(--surface-card);
-      border-radius: 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(6, 18, 32, 0.1);
       box-shadow: 
-        0 30px 60px -15px rgba(6,18,32, 0.22),
-        0 0 0 1px rgba(6,18,32, 0.06);
-      overflow: hidden;
+        var(--shadow-card),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.8);
       transition: transform 0.25s ease-out, box-shadow 0.4s ease;
       transform-style: preserve-3d;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Contenedor de Tiras Horizontales Escalonadas (Efecto Brush/Torn Exacto de la Imagen) */
+    /* Marco interior que contiene las tiras de la imagen */
+    .poster-inner-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #eef6f7;
+      border: 1px solid rgba(6, 18, 32, 0.12);
+      box-shadow: inset 0 2px 10px rgba(6, 18, 32, 0.08);
+    }
+
     .shredded-photo-container {
       position: absolute;
-      inset: 0;
+      inset: 10px; /* Separación extra entre borde interno e imagen */
       z-index: 1;
       display: flex;
       flex-direction: column;
+      border-radius: 10px;
+      overflow: hidden;
       pointer-events: none;
     }
 
@@ -205,8 +368,8 @@
       opacity: 0;
       transform: translateX(var(--start-x, -40px));
       animation: sliceReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i) * 28ms);
-      transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      animation-delay: calc(var(--i) * 24ms);
+      transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .photo-slice-inner {
@@ -216,20 +379,19 @@
       height: calc(100% * var(--total-slices));
       top: calc(-100% * var(--i));
       background-size: cover;
-      background-position: center 42%;
+      background-position: center;
       transition: background-image 0.6s ease, transform 0.8s ease;
     }
 
-    /* Tinte cálido dorado tipo atardecer en Dubai/metrópoli como en la imagen */
     .photo-slice-inner::after {
       content: "";
       position: absolute;
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(92,196,211, 0.32) 0%,
-        rgba(58,174,191, 0.22) 55%,
-        rgba(7,20,35, 0.38) 100%
+        rgba(81, 191, 207, 0.24) 0%,
+        rgba(36, 138, 154, 0.16) 55%,
+        rgba(6, 18, 32, 0.36) 100%
       );
       mix-blend-mode: multiply;
     }
@@ -238,11 +400,11 @@
       transform: scale(1.035);
     }
 
-    /* Letra Vertical "H A P P Y" a la derecha con contorno doble elegante */
+    /* Letra Vertical "O B J E T O" o "M O D E L" en el póster */
     .vertical-happy {
       position: absolute;
       top: 7%;
-      right: 5.5%;
+      right: 5%;
       bottom: 8%;
       z-index: 3;
       display: flex;
@@ -254,34 +416,39 @@
 
     .happy-letter {
       font-family: 'Cinzel', serif;
-      font-size: clamp(2.35rem, 3.6vw, 3.1rem);
-      font-weight: 400;
+      font-size: clamp(2.1rem, 3.2vw, 2.8rem);
+      font-weight: 600;
       line-height: 1;
       color: transparent;
-      -webkit-text-stroke: 1.35px var(--ink-accent);
-      text-shadow: 2px 2px 0px rgba(12,28,50, 0.14);
+      -webkit-text-stroke: 1.4px var(--ink-accent);
+      text-shadow: 2px 2px 0px rgba(81, 191, 207, 0.25);
       opacity: 0;
       transform: translateY(-18px);
       animation: letterDrop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      animation-delay: calc(0.45s + var(--l-idx) * 0.1s);
+      animation-delay: calc(0.45s + var(--l-idx) * 0.09s);
       transition: transform 0.35s ease, -webkit-text-stroke-color 0.35s ease;
     }
 
     .poster-card:hover .happy-letter {
       -webkit-text-stroke-color: var(--ink-primary);
-      transform: translateY(0) scale(1.05);
+      transform: translateY(0) scale(1.06);
     }
 
-    /* Bloque Tipográfico Inferior Izquierdo: "A WORLD ARCHITECTURE DAY" */
+    /* Bloque Tipográfico Inferior Izquierdo */
     .bottom-left-title {
       position: absolute;
-      left: 4.5%;
-      bottom: 6.5%;
+      left: 5%;
+      bottom: 6%;
       z-index: 4;
       display: grid;
       grid-template-columns: auto 1fr;
       align-items: center;
-      column-gap: 0.18rem;
+      column-gap: 0.25rem;
+      background: rgba(255, 250, 240, 0.86);
+      backdrop-filter: blur(6px);
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(6, 18, 32, 0.1);
       pointer-events: none;
       opacity: 0;
       animation: titleRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
@@ -289,50 +456,46 @@
 
     .giant-a {
       font-family: 'Cinzel', serif;
-      font-size: clamp(4.1rem, 6vw, 5.1rem);
-      font-weight: 400;
+      font-size: clamp(3.4rem, 5vw, 4.3rem);
+      font-weight: 600;
       line-height: 0.82;
       color: transparent;
-      -webkit-text-stroke: 1.5px var(--ink-primary);
+      -webkit-text-stroke: 1.6px var(--ink-primary);
       grid-row: 1 / 3;
-      transform: translateY(2px);
     }
 
     .world-text {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.35rem, 2vw, 1.65rem);
+      font-size: clamp(1.2rem, 1.8vw, 1.5rem);
       font-weight: 700;
       letter-spacing: 0.06em;
       color: var(--ink-primary);
       line-height: 1;
       align-self: end;
-      padding-left: 0.15rem;
     }
 
     .architecture-text {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.05rem, 1.65vw, 1.35rem);
-      font-weight: 400;
+      font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+      font-weight: 600;
       letter-spacing: 0.08em;
-      color: var(--ink-accent);
+      color: var(--cyan-deep);
       line-height: 1.05;
       align-self: start;
     }
 
     .day-text {
       grid-column: 2;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.35rem, 2vw, 1.65rem);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--ink-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
       line-height: 1;
       text-align: right;
-      padding-right: 1.4rem;
-      margin-top: 0.15rem;
+      margin-top: 0.2rem;
     }
 
-    /* Detalle sutil de brillo interactivo al mover el cursor */
     .glare-overlay {
       position: absolute;
       inset: 0;
@@ -340,7 +503,7 @@
       pointer-events: none;
       background: radial-gradient(
         circle at var(--mx, 50%) var(--my, 50%),
-        rgba(255,250,240, 0.22) 0%,
+        rgba(255, 250, 240, 0.28) 0%,
         transparent 60%
       );
       opacity: 0;
@@ -351,32 +514,337 @@
       opacity: 1;
     }
 
-    /* Botón flotante sutil de re-animación */
-    .replay-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      align-self: flex-start;
-      padding: 0.7rem 1.25rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface-card);
+    /* =========================================
+       SECCIÓN 2: FUNDAMENTOS TEÓRICOS POO (4 PILARES)
+       ========================================= */
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      max-width: 680px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 3.3vw, 2.9rem);
+      font-weight: 700;
       color: var(--ink-primary);
-      font-family: inherit;
-      font-size: 0.82rem;
+      line-height: 1.1;
+    }
+
+    .section-subtitle {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.35rem;
+      margin-top: 2rem;
+    }
+
+    .pillar-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.6rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+    }
+
+    .pillar-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cyan-accent), var(--ink-primary));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--cyan-accent);
+      box-shadow: var(--shadow-soft);
+      background: #ffffff;
+    }
+
+    .pillar-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .pillar-num {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--cyan-deep);
+      letter-spacing: 0.14em;
+    }
+
+    .pillar-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0.25rem 0 0.5rem;
+    }
+
+    .pillar-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .card-modal-trigger {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-primary);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       transition: all 0.25s ease;
-      box-shadow: 0 4px 12px rgba(6,18,32, 0.05);
     }
 
-    .replay-btn:hover {
+    .card-modal-trigger:hover {
       background: var(--ink-primary);
       color: #fffaf0;
-      transform: translateY(-2px);
+      border-color: var(--ink-primary);
     }
 
-    /* Animaciones Keyframes */
+    /* =========================================
+       SECCIÓN 3: ANÁLISIS VS DISEÑO + PRINCIPIOS SOLID
+       ========================================= */
+    .architecture-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .phase-box {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 12px 30px rgba(6, 18, 32, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      transition: transform 0.35s ease;
+    }
+
+    .phase-box:hover {
+      transform: translateY(-4px);
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.9rem;
+    }
+
+    .phase-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .phase-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      background: var(--ink-primary);
+      color: #fffaf0;
+      padding: 0.28rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .phase-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .phase-list li {
+      position: relative;
+      padding-left: 1.4rem;
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+    }
+
+    .phase-list li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      color: var(--cyan-deep);
+      font-size: 0.75rem;
+      top: 0.15rem;
+    }
+
+    /* =========================================
+       VENTANAS MODALES INTERACTIVAS (GLASSMORPHISM)
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(6, 18, 32, 0.65);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-window {
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface-card);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 22px;
+      padding: 2.2rem;
+      box-shadow: 0 35px 70px -15px rgba(6, 18, 32, 0.45);
+      transform: translateY(28px) scale(0.95);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-window {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .modal-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--cyan-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+
+    .modal-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.1;
+      margin-top: 0.25rem;
+    }
+
+    .modal-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--ink-primary);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--ink-primary);
+      color: #fffaf0;
+      transform: rotate(90deg);
+    }
+
+    .modal-body-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .modal-img-wrapper {
+      padding: 1rem;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-img-wrapper img {
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .code-snippet {
+      background: #061220;
+      color: #e6f4f6;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      padding: 1.15rem 1.3rem;
+      border-radius: 12px;
+      overflow-x: auto;
+      border-left: 4px solid var(--cyan-accent);
+    }
+
+    .code-kw { color: #51bfcf; font-weight: 600; }
+    .code-cls { color: #f6d365; }
+    .code-str { color: #9be15d; }
+    .code-cmt { color: #7a94b0; font-style: italic; }
+
+    /* Animaciones de entrada al hacer scroll */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     @keyframes sliceReveal {
       to {
         opacity: 1;
@@ -414,90 +882,460 @@
     }
 
     /* Responsive */
-    @media (max-width: 960px) {
+    @media (max-width: 1040px) {
       .showcase-wrapper {
         grid-template-columns: 1fr;
-        gap: 2.5rem;
-        max-width: 520px;
+        max-width: 640px;
+        margin: 0 auto;
       }
 
-      .editorial-info {
-        order: 2;
-        text-align: center;
-        align-items: center;
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .thumbnails-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
 
-      .badge-tag::before {
-        display: none;
+      .pillars-grid,
+      .architecture-split {
+        grid-template-columns: 1fr;
       }
 
-      .replay-btn {
-        align-self: center;
+      .poster-card {
+        padding: 1.1rem;
       }
     }
   </style>
 <% if (typeof embed !== "undefined" && embed) { %><style>body{padding-top:0!important}</style><% } %></head>
 <body><% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/barra') %><% } %>
 
-  <main class="showcase-wrapper">
-    <!-- Columna Editorial & Galería de Múltiples Imágenes Reales -->
-    <section class="editorial-info">
-      <div class="badge-tag">Edición UML • Orientado a objetos</div>
-      <h1 class="editorial-title">Modelos que definen el<span>sistema de objetos</span>
-      </h1>
-      <p class="editorial-desc">Explora los diagramas UML del sistema La Cumbre.</p>
+  <div class="ambient-grid"></div>
 
-      <div class="gallery-selector">
-        <span class="gallery-label">Selecciona un diagrama</span>
-        <div class="thumbnails-grid" id="thumbGrid">
-          <button class="thumb-btn active" data-img="/diagramas/casos_uso.svg" aria-label="01. Casos de uso"><img src="/diagramas/casos_uso.svg" alt="01. Casos de uso"><span class="thumb-caption">01. Casos de uso</span></button>
+  <main class="page-container">
+    <!-- ============================================================
+         1. SECCIÓN PRINCIPAL: TEORÍA + SELECTOR DE DIAGRAMAS + PÓSTER
+         ============================================================ -->
+    <section class="showcase-wrapper">
+      <div class="editorial-info">
+        <div class="badge-tag">Ingeniería de Software • Paradigma OO</div>
+        <h1 class="editorial-title">
+          Análisis y Diseño
+          <span>Orientado a Objetos</span>
+        </h1>
+        <p class="editorial-desc">
+          El <strong>Análisis y Diseño Orientado a Objetos (ADOO)</strong> modela sistemas complejos como una comunidad de objetos colaborativos que encapsulan estado (atributos) y comportamiento (métodos). A través del lenguaje estándar <strong>UML</strong>, transformamos requisitos del mundo real en arquitecturas modulares, cohesivas y escalables.
+        </p>
 
-          <button class="thumb-btn" data-img="/diagramas/clases.svg" aria-label="02. Clases"><img src="/diagramas/clases.svg" alt="02. Clases"><span class="thumb-caption">02. Clases</span></button>
+        <!-- Tarjeta dinámica que cambia según el diagrama seleccionado -->
+        <div class="active-diagram-card" id="activeDiagramInfo">
+          <div class="active-diagram-header">
+            <span class="active-diagram-title" id="diagTitle">01. Diagrama de Casos de Uso</span>
+            <span class="active-diagram-tag" id="diagCategory">Vista Funcional</span>
+          </div>
+          <p class="active-diagram-text" id="diagSummary">
+            Captura los requisitos funcionales del sistema desde la perspectiva del usuario externo (actores), delimitando las fronteras del software y sus objetivos principales.
+          </p>
+        </div>
 
-          <button class="thumb-btn" data-img="/diagramas/secuencia_compra.svg" aria-label="03. Secuencia"><img src="/diagramas/secuencia_compra.svg" alt="03. Secuencia"><span class="thumb-caption">03. Secuencia</span></button>
+        <!-- Galería de 4 imágenes reales desde URL con contenedores amplios -->
+        <div class="gallery-selector">
+          <span class="gallery-label">Selecciona una vista arquitectónica (clic para proyectar en el lienzo)</span>
+          <div class="thumbnails-grid" id="thumbGrid">
+            <button class="thumb-btn active"
+              data-img="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80"
+              data-title="01. Diagrama de Casos de Uso"
+              data-cat="Vista Funcional • UML"
+              data-summary="Captura los requisitos funcionales del sistema desde la perspectiva de los actores externos, delimitando las fronteras del software y sus relaciones include/extend."
+              data-modal="casos_uso">
+              <div class="thumb-img-frame">
+                <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=500&q=80" alt="Casos de Uso UML">
+              </div>
+              <span class="thumb-caption">01. Casos de Uso</span>
+            </button>
 
-          <button class="thumb-btn" data-img="/diagramas/estados_pedido.svg" aria-label="04. Estados"><img src="/diagramas/estados_pedido.svg" alt="04. Estados"><span class="thumb-caption">04. Estados</span></button>
+            <button class="thumb-btn"
+              data-img="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80"
+              data-title="02. Diagrama de Clases"
+              data-cat="Vista Estructural • Estática"
+              data-summary="Define la estructura estática del dominio: clases, atributos tipados, visibilidad (+, -, #), operaciones y relaciones de asociación, agregación, composición y herencia."
+              data-modal="clases">
+              <div class="thumb-img-frame">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=500&q=80" alt="Diagrama de Clases">
+              </div>
+              <span class="thumb-caption">02. Clases</span>
+            </button>
+
+            <button class="thumb-btn"
+              data-img="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"
+              data-title="03. Diagrama de Secuencia"
+              data-cat="Vista Dinámica • Interacción"
+              data-summary="Representa el intercambio cronológico de mensajes síncronos y asíncronos entre líneas de vida (objetos) para ejecutar un escenario específico de negocio."
+              data-modal="secuencia">
+              <div class="thumb-img-frame">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80" alt="Diagrama de Secuencia">
+              </div>
+              <span class="thumb-caption">03. Secuencia</span>
+            </button>
+
+            <button class="thumb-btn"
+              data-img="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80"
+              data-title="04. Diagrama de Estados"
+              data-cat="Ciclo de Vida • Comportamiento"
+              data-summary="Modela el ciclo de vida completo de un objeto reactivo mediante estados, eventos disparadores, condiciones de guarda y transiciones de estado."
+              data-modal="estados">
+              <div class="thumb-img-frame">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=80" alt="Diagrama de Estados">
+              </div>
+              <span class="thumb-caption">04. Estados</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Botones Interactivos que abren ventanas modales y animaciones -->
+        <div class="hero-actions">
+          <button class="btn-primary" id="inspectCurrentBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <path d="M9 3v18M3 9h18"/>
+            </svg>
+            Inspeccionar Especificación UML
+          </button>
+
+          <button class="btn-secondary" id="openSolidModalBtn" type="button">
+            Principios SOLID & GRASP
+          </button>
+
+          <button class="btn-secondary" id="replayAnimBtn" type="button" title="Reproducir animación de trazos">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            Reanimar
+          </button>
         </div>
       </div>
 
-      <button class="replay-btn" id="replayAnimBtn" type="button">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-          <path d="M3 3v5h5"/>
-        </svg>Reproducir animación de trazos</button>
+      <!-- Columna Derecha: Póster con Contenedor Amplio y Marco Passepartout -->
+      <div class="poster-stage">
+        <article class="poster-card" id="posterCard">
+          <div class="poster-inner-frame">
+            <div class="shredded-photo-container" id="slicesContainer"></div>
+
+            <div class="vertical-happy" aria-label="M O D E L">
+              <span class="happy-letter" style="--l-idx: 0">M</span>
+              <span class="happy-letter" style="--l-idx: 1">O</span>
+              <span class="happy-letter" style="--l-idx: 2">D</span>
+              <span class="happy-letter" style="--l-idx: 3">E</span>
+              <span class="happy-letter" style="--l-idx: 4">L</span>
+            </div>
+
+            <div class="bottom-left-title">
+              <span class="giant-a">O</span>
+              <span class="world-text">LA CUMBRE</span>
+              <span class="architecture-text">ARQUITECTURA OO</span>
+              <span class="day-text">UML 2.5 • POO</span>
+            </div>
+
+            <div class="glare-overlay"></div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- Columna Derecha: Póster Fiel a la Imagen -->
-    <section class="poster-stage">
-      <article class="poster-card" id="posterCard">
-        <!-- Tiras recortadas dinámicamente -->
-        <div class="shredded-photo-container" id="slicesContainer"></div>
+    <!-- ============================================================
+         2. LOS 4 PILARES DE LA PROGRAMACIÓN ORIENTADA A OBJETOS
+         ============================================================ -->
+    <section class="reveal-on-scroll">
+      <div class="section-header">
+        <div class="badge-tag">Fundamentos Conceptuales</div>
+        <h2 class="section-title">Los Cuatro Pilares de la Orientación a Objetos</h2>
+        <p class="section-subtitle">
+          Todo diseño orientado a objetos sólido se sustenta en cuatro mecanismos fundamentales que controlan la complejidad y fomentan la reutilización del software.
+        </p>
+      </div>
 
-        <!-- Texto Vertical "H A P P Y" -->
-        <div class="vertical-happy" aria-label="HAPPY">
-          <span class="happy-letter" style="--l-idx: 0">H</span>
-          <span class="happy-letter" style="--l-idx: 1">A</span>
-          <span class="happy-letter" style="--l-idx: 2">P</span>
-          <span class="happy-letter" style="--l-idx: 3">P</span>
-          <span class="happy-letter" style="--l-idx: 4">Y</span>
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <div>
+            <span class="pillar-num">PILAR 01</span>
+            <h3 class="pillar-title">Abstracción</h3>
+            <p class="pillar-desc">
+              Consiste en aislar las características esenciales de una entidad del mundo real ignorando los detalles irrelevantes para el dominio del problema.
+            </p>
+          </div>
+          <button class="card-modal-trigger" data-modal-key="abstraccion">
+            Ver ejemplo y teoría →
+          </button>
+        </article>
+
+        <article class="pillar-card">
+          <div>
+            <span class="pillar-num">PILAR 02</span>
+            <h3 class="pillar-title">Encapsulamiento</h3>
+            <p class="pillar-desc">
+              Agrupa datos y métodos en una misma unidad (clase), ocultando el estado interno mediante modificadores de acceso y exponiendo solo una interfaz segura.
+            </p>
+          </div>
+          <button class="card-modal-trigger" data-modal-key="encapsulamiento">
+            Ver ejemplo y teoría →
+          </button>
+        </article>
+
+        <article class="pillar-card">
+          <div>
+            <span class="pillar-num">PILAR 03</span>
+            <h3 class="pillar-title">Herencia</h3>
+            <p class="pillar-desc">
+              Permite definir nuevas clases especializadas (subclases) que reutilizan y extienden atributos y comportamientos de una clase base (superclase).
+            </p>
+          </div>
+          <button class="card-modal-trigger" data-modal-key="herencia">
+            Ver ejemplo y teoría →
+          </button>
+        </article>
+
+        <article class="pillar-card">
+          <div>
+            <span class="pillar-num">PILAR 04</span>
+            <h3 class="pillar-title">Polimorfismo</h3>
+            <p class="pillar-desc">
+              Capacidad de objetos de distintas clases para responder al mismo mensaje o interfaz con comportamientos específicos según su tipo en ejecución.
+            </p>
+          </div>
+          <button class="card-modal-trigger" data-modal-key="polimorfismo">
+            Ver ejemplo y teoría →
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. DIFERENCIA ENTRE ANÁLISIS OO (OOA) Y DISEÑO OO (OOD)
+         ============================================================ -->
+    <section class="reveal-on-scroll">
+      <div class="section-header">
+        <div class="badge-tag">Ciclo de Modelado</div>
+        <h2 class="section-title">Del Problema a la Solución: OOA vs. OOD</h2>
+        <p class="section-subtitle">
+          Separar el "qué debe hacer el sistema" del "cómo se construirá técnicamente" evita acoplamientos prematuros.
+        </p>
+      </div>
+
+      <div class="architecture-split" style="margin-top: 2rem;">
+        <div class="phase-box">
+          <div class="phase-header">
+            <h3>Análisis Orientado a Objetos</h3>
+            <span class="phase-badge">OOA • ¿Qué?</span>
+          </div>
+          <p style="font-size: 0.93rem; color: var(--ink-muted);">
+            Se enfoca en comprender el dominio del negocio y los requisitos funcionales sin preocuparse aún por bases de datos, frameworks o lenguajes específicos.
+          </p>
+          <ul class="phase-list">
+            <li><strong>Modelo de Casos de Uso:</strong> Identifica actores, escenarios principales y flujos alternativos.</li>
+            <li><strong>Modelo del Dominio:</strong> Descubre conceptos clave (ej. <em>Pedido, Cliente, Producto</em>) y sus asociaciones conceptuales.</li>
+            <li><strong>Contratos de Operación:</strong> Define precondiciones y postcondiciones de las operaciones del sistema.</li>
+          </ul>
+          <button class="card-modal-trigger" data-modal-key="ooa_detalle" style="margin-top: auto;">
+            Abrir guía metodológica OOA →
+          </button>
         </div>
 
-        <!-- Tipografía Inferior Izquierda "A WORLD ARCHITECTURE DAY" -->
-        <div class="bottom-left-title">
-          <span class="giant-a">A</span>
-          <span class="world-text">LA</span>
-          <span class="architecture-text">CUMBRE</span>
-          <span class="day-text">UML</span>
+        <div class="phase-box">
+          <div class="phase-header">
+            <h3>Diseño Orientado a Objetos</h3>
+            <span class="phase-badge">OOD • ¿Cómo?</span>
+          </div>
+          <p style="font-size: 0.93rem; color: var(--ink-muted);">
+            Traduce el modelo conceptual en una arquitectura de software ejecutable, asignando responsabilidades claras y aplicando patrones de diseño.
+          </p>
+          <ul class="phase-list">
+            <li><strong>Asignación de Responsabilidades (GRASP):</strong> Define qué clase crea, conoce o coordina cada operación.</li>
+            <li><strong>Diagramas de Interacción y Clases de Diseño:</strong> Detalla visibilidad, tipos de retorno, interfaces y patrones GoF.</li>
+            <li><strong>Bajo Acoplamiento y Alta Cohesión:</strong> Minimiza dependencias entre módulos para facilitar pruebas y mantenimiento.</li>
+          </ul>
+          <button class="card-modal-trigger" data-modal-key="ood_detalle" style="margin-top: auto;">
+            Abrir guía de arquitectura OOD →
+          </button>
         </div>
-
-        <!-- Brillo interactivo 3D -->
-        <div class="glare-overlay"></div>
-      </article>
+      </div>
     </section>
   </main>
 
+  <!-- ============================================================
+       VENTANA MODAL INTERACTIVA
+       ============================================================ -->
+  <div class="modal-backdrop" id="theoryModal" aria-hidden="true" role="dialog">
+    <div class="modal-window">
+      <div class="modal-top-bar">
+        <div>
+          <div class="modal-kicker" id="modalKicker">ESPECIFICACIÓN TÉCNICA</div>
+          <h3 class="modal-heading" id="modalHeading">Título del Tema</h3>
+        </div>
+        <button class="modal-close-btn" id="closeModalBtn" aria-label="Cerrar ventana">&times;</button>
+      </div>
+      <div class="modal-body-content" id="modalBody"></div>
+    </div>
+  </div>
+
   <script>
-    // Perfil exacto de recorte horizontal [izquierda%, derecha%] replicando la silueta de la imagen
+    // ============================================================
+    // 1. BASE DE CONOCIMIENTO REAL DE ANÁLISIS Y DISEÑO OO
+    // ============================================================
+    const knowledgeBase = {
+      casos_uso: {
+        kicker: "UML 2.5 • MODELADO DE REQUISITOS",
+        title: "Diagrama de Casos de Uso",
+        img: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80",
+        body: `
+          <p>Un <strong>Diagrama de Casos de Uso</strong> describe la funcionalidad observable externa de un sistema mediante <strong>Actores</strong> (roles que interactúan con el software) y <strong>Casos de Uso</strong> (secuencias de acciones que producen un resultado de valor para un actor).</p>
+          <p><strong>Relaciones clave en UML:</strong></p>
+          <ul style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem;">
+            <li><strong>&laquo;include&raquo;:</strong> Reutilización obligatoria de un sub-caso de uso común (ej. <em>Procesar Pago</em> incluye <em>Validar Sesión</em>).</li>
+            <li><strong>&laquo;extend&raquo;:</strong> Comportamiento opcional o condicional ejecutado bajo un punto de extensión específico (ej. <em>Aplicar Cupón Descuento</em> extiende <em>Confirmar Pedido</em>).</li>
+            <li><strong>Generalización:</strong> Un actor especializado hereda los casos de uso de un actor base (ej. <em>Cliente VIP</em> hereda de <em>Cliente</em>).</li>
+          </ul>
+        `
+      },
+      clases: {
+        kicker: "UML 2.5 • ESTRUCTURA ESTÁTICA",
+        title: "Diagrama de Clases y Relaciones",
+        img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80",
+        body: `
+          <p>El <strong>Diagrama de Clases</strong> es el plano central del diseño orientado a objetos. Cada clase se divide en tres compartimentos: <em>Nombre</em>, <em>Atributos</em> (visibilidad, nombre, tipo) y <em>Operaciones</em>.</p>
+          <div class="code-snippet">
+<span class="code-cmt">// Notación de visibilidad UML: + Público | - Privado | # Protegido</span>
+<span class="code-kw">public class</span> <span class="code-cls">Pedido</span> {
+  - idPedido: <span class="code-cls">UUID</span>
+  - estado: <span class="code-cls">EstadoPedido</span>
+  - lineas: <span class="code-cls">List&lt;LineaPedido&gt;</span>  <span class="code-cmt">// Composición (◆)</span>
+
+  + calcularTotal(): <span class="code-cls">Decimal</span>
+  + confirmar(): <span class="code-kw">void</span>
+}
+          </div>
+          <p><strong>Diferencia crítica:</strong> En la <em>Agregación (◇)</em> las partes pueden existir sin el todo; en la <em>Composición (◆)</em> el ciclo de vida de las partes depende estrictamente del objeto contenedor.</p>
+        `
+      },
+      secuencia: {
+        kicker: "UML 2.5 • INTERACCIÓN TEMPORAL",
+        title: "Diagrama de Secuencia",
+        img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
+        body: `
+          <p>Modela la colaboración dinámica entre objetos ordenando los mensajes de arriba hacia abajo a lo largo de <strong>líneas de vida verticales</strong>.</p>
+          <ul style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem;">
+            <li><strong>Mensaje Síncrono (flecha sólida):</strong> El emisor bloquea su ejecución hasta recibir respuesta del receptor.</li>
+            <li><strong>Mensaje Asíncrono (flecha abierta):</strong> El emisor continúa sin esperar respuesta inmediata (ideal para eventos o colas).</li>
+            <li><strong>Fragmentos Combinados:</strong> Bloques <code>alt</code> (condicional if/else), <code>loop</code> (iteración) y <code>opt</code> (opcional).</li>
+          </ul>
+        `
+      },
+      estados: {
+        kicker: "UML 2.5 • MÁQUINA DE ESTADOS",
+        title: "Diagrama de Máquina de Estados",
+        img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",
+        body: `
+          <p>Describe los distintos estados por los que atraviesa una instancia de clase durante su vida útil en respuesta a eventos externos o internos.</p>
+          <p><strong>Sintaxis de transición:</strong> <code>evento [condición_de_guarda] / acción_efectuada</code>. Por ejemplo, en un pedido de La Cumbre: <code>pagarPedido [montoValido == true] / emitirComprobante()</code> transiciona el estado de <em>Pendiente</em> a <em>Pagado</em>.</p>
+        `
+      },
+      abstraccion: {
+        kicker: "PILAR 01 • MODELADO CONCEPTUAL",
+        title: "Abstracción en Diseño OO",
+        body: `
+          <p>La <strong>abstracción</strong> permite gestionar sistemas complejos enfocándose únicamente en la vista externa relevante de un objeto (su contrato) y ocultando la complejidad accidental.</p>
+          <div class="code-snippet">
+<span class="code-kw">public interface</span> <span class="code-cls">MetodoPago</span> {
+  <span class="code-cmt">// El cliente solo conoce qué hace, no cómo se conecta al banco</span>
+  <span class="code-cls">Recibo</span> procesarPago(<span class="code-cls">Decimal</span> monto);
+}
+          </div>
+          <p>En UML se materializa mediante <strong>clases abstractas</strong> (nombre en cursiva) e <strong>interfaces</strong> (<code>&laquo;interface&raquo;</code>).</p>
+        `
+      },
+      encapsulamiento: {
+        kicker: "PILAR 02 • OCULTAMIENTO DE INFORMACIÓN",
+        title: "Encapsulamiento e Invariantes",
+        body: `
+          <p>El <strong>encapsulamiento</strong> protege la integridad de los datos internos de un objeto impidiendo modificaciones arbitrarias desde el exterior. Solo los propios métodos de la clase pueden mutar su estado respetando sus reglas de negocio (invariantes).</p>
+          <div class="code-snippet">
+<span class="code-kw">public class</span> <span class="code-cls">CuentaBancaria</span> {
+  <span class="code-kw">private double</span> saldo;
+
+  <span class="code-kw">public void</span> retirar(<span class="code-kw">double</span> monto) {
+    <span class="code-kw">if</span> (monto <= 0 || monto > saldo)
+      <span class="code-kw">throw new</span> <span class="code-cls">IllegalArgumentException</span>(<span class="code-str">"Fondos insuficientes"</span>);
+    saldo -= monto;
+  }
+}
+          </div>
+        `
+      },
+      herencia: {
+        kicker: "PILAR 03 • ESPECIALIZACIÓN TAXONÓMICA",
+        title: "Herencia vs. Composición",
+        body: `
+          <p>La <strong>herencia</strong> establece una relación <em>"es-un" (is-a)</em> entre una superclase y sus subclases. Sin embargo, el abuso de herencias profundas genera jerarquías rígidas y frágiles.</p>
+          <p><strong>Regla de oro del Diseño OO:</strong> <em>"Favorece la composición de objetos sobre la herencia de clases"</em> (Gang of Four). Usa herencia solo cuando se cumpla estrictamente el <strong>Principio de Sustitución de Liskov (LSP)</strong>.</p>
+        `
+      },
+      polimorfismo: {
+        kicker: "PILAR 04 • DESPACHO DINÁMICO",
+        title: "Polimorfismo de Subtipo",
+        body: `
+          <p>El <strong>polimorfismo</strong> elimina cadenas extensas de condicionales <code>if/else</code> o <code>switch</code>, permitiendo que nuevas variantes de comportamiento se agreguen creando nuevas clases sin modificar el código cliente existente.</p>
+          <div class="code-snippet">
+<span class="code-cmt">// Polimorfismo en acción: cada envío calcula su tarifa</span>
+<span class="code-kw">for</span> (<span class="code-cls">EstrategiaEnvio</span> envio : envios) {
+  total += envio.calcularCosto(pedido);
+}
+          </div>
+        `
+      },
+      solid: {
+        kicker: "ARQUITECTURA LIMPIA • ROBERT C. MARTIN",
+        title: "Los 5 Principios SOLID",
+        body: `
+          <ul style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.65rem;">
+            <li><strong>S — Single Responsibility (SRP):</strong> Una clase debe tener una única razón para cambiar (una sola responsabilidad cohesionada).</li>
+            <li><strong>O — Open/Closed (OCP):</strong> Las entidades de software deben estar abiertas para su extensión, pero cerradas para su modificación.</li>
+            <li><strong>L — Liskov Substitution (LSP):</strong> Los objetos de una subclase deben poder sustituir a los de su superclase sin alterar la corrección del programa.</li>
+            <li><strong>I — Interface Segregation (ISP):</strong> Es preferible tener muchas interfaces específicas que una única interfaz monolítica general.</li>
+            <li><strong>D — Dependency Inversion (DIP):</strong> Los módulos de alto nivel no deben depender de módulos de bajo nivel; ambos deben depender de abstracciones.</li>
+          </ul>
+        `
+      },
+      ooa_detalle: {
+        kicker: "FASE 1 • ANÁLISIS ORIENTADO A OBJETOS",
+        title: "Metodología de Análisis (OOA)",
+        body: `
+          <p>Durante el <strong>Análisis</strong> nos concentramos en entender el dominio del problema junto a los expertos del negocio:</p>
+          <ol style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem;">
+            <li><strong>Captura de Requisitos:</strong> Redacción de historias de usuario y casos de uso esenciales.</li>
+            <li><strong>Extracción de Sustantivos y Verbos:</strong> Identificación de clases candidatas del dominio y sus responsabilidades naturales.</li>
+            <li><strong>Glosario Ubicuo:</strong> Definición inequívoca de términos del negocio compartida entre analistas, desarrolladores y clientes.</li>
+          </ol>
+        `
+      },
+      ood_detalle: {
+        kicker: "FASE 2 • DISEÑO ORIENTADO A OBJETOS",
+        title: "Patrones GRASP en el Diseño (OOD)",
+        body: `
+          <p>Los patrones <strong>GRASP</strong> (General Responsibility Assignment Software Patterns) guían la asignación de métodos a clases:</p>
+          <ul style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem;">
+            <li><strong>Experto en la Información:</strong> Asigna una responsabilidad a la clase que posee los datos necesarios para cumplirla.</li>
+            <li><strong>Creador:</strong> Asigna a la clase B la responsabilidad de instanciar A si B contiene, agrega o registra estrechamente a A.</li>
+            <li><strong>Controlador:</strong> Asigna la recepción de eventos del sistema a una clase que representa el sistema global o un escenario de caso de uso.</li>
+          </ul>
+        `
+      }
+    };
+
+    // ============================================================
+    // 2. PÓSTER INTERACTIVO CON TIRAS RECORTADAS Y PARALLAX 3D
+    // ============================================================
     const sliceBounds = [
       [0, 44], [0, 38], [0, 52], [0, 47], [0, 57], [0, 53],
       [0, 68], [0, 63], [0, 74], [0, 45], [0, 78], [0, 81],
@@ -513,7 +1351,12 @@
     const thumbButtons = document.querySelectorAll('.thumb-btn');
     const replayAnimBtn = document.getElementById('replayAnimBtn');
 
+    const diagTitleEl = document.getElementById('diagTitle');
+    const diagCategoryEl = document.getElementById('diagCategory');
+    const diagSummaryEl = document.getElementById('diagSummary');
+
     let currentImageUrl = thumbButtons[0].dataset.img;
+    let currentModalKey = thumbButtons[0].dataset.modal;
 
     function buildSlices(imageUrl) {
       slicesContainer.innerHTML = '';
@@ -526,8 +1369,7 @@
         slice.style.setProperty('--total-slices', total);
         slice.style.setProperty('--start-x', index % 2 === 0 ? '-45px' : '45px');
 
-        // Recorte poligonal con ligera inclinación orgánica como trazos de pincel/papel rasgado
-        const skew = (index % 3 - 1) * 0.8;
+        const skew = (index % 3 - 1) * 0.85;
         const topL = Math.max(0, leftPct);
         const botL = Math.max(0, leftPct + skew);
         const topR = Math.min(100, rightPct);
@@ -544,17 +1386,22 @@
       });
     }
 
-    // Cambio de imágenes desde la galería
     thumbButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         thumbButtons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+
         currentImageUrl = btn.dataset.img;
+        currentModalKey = btn.dataset.modal;
+
+        diagTitleEl.textContent = btn.dataset.title;
+        diagCategoryEl.textContent = btn.dataset.cat;
+        diagSummaryEl.textContent = btn.dataset.summary;
+
         buildSlices(currentImageUrl);
       });
     });
 
-    // Botón para volver a disparar la animación de entrada
     replayAnimBtn.addEventListener('click', () => {
       buildSlices(currentImageUrl);
       const letters = document.querySelectorAll('.happy-letter');
@@ -565,7 +1412,6 @@
       });
     });
 
-    // Efecto Tilt 3D suave e iluminación dinámica al mover el ratón sobre el póster
     posterCard.addEventListener('mousemove', (e) => {
       const rect = posterCard.getBoundingClientRect();
       const x = e.clientX - rect.left;
@@ -585,7 +1431,74 @@
       posterCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
     });
 
-    // Inicializar
+    // ============================================================
+    // 3. GESTIÓN DE VENTANAS MODALES INTERACTIVAS
+    // ============================================================
+    const modalBackdrop = document.getElementById('theoryModal');
+    const modalKicker = document.getElementById('modalKicker');
+    const modalHeading = document.getElementById('modalHeading');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openModal(key) {
+      const item = knowledgeBase[key];
+      if (!item) return;
+
+      modalKicker.textContent = item.kicker;
+      modalHeading.textContent = item.title;
+
+      let html = '';
+      if (item.img) {
+        html += `<div class="modal-img-wrapper"><img src="${item.img}" alt="${item.title}"></div>`;
+      }
+      html += item.body;
+
+      modalBody.innerHTML = html;
+      modalBackdrop.classList.add('open');
+      modalBackdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('inspectCurrentBtn').addEventListener('click', () => {
+      openModal(currentModalKey);
+    });
+
+    document.getElementById('openSolidModalBtn').addEventListener('click', () => {
+      openModal('solid');
+    });
+
+    document.querySelectorAll('[data-modal-key]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openModal(btn.dataset.modalKey);
+      });
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal();
+    });
+
+    // ============================================================
+    // 4. ANIMACIONES DE REVELADO AL HACER SCROLL (INTERSECTION OBSERVER)
+    // ============================================================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+    // Inicializar lienzo
     buildSlices(currentImageUrl);
   </script>
 <% if (typeof embed === 'undefined' || !embed) { %><%- include('../partials/popup') %><% } %><script>(function(){var guia=location.pathname.indexOf('/p/guia')===0,emb=location.search.indexOf('embed=1')>-1;var m={'ver catálogo':'/tienda','ver la tienda':'/tienda','explorar catálogo':'/tienda','ver catálogo completo':'/tienda','ver todos los productos →':'/tienda','ir al catálogo':'/tienda','ver todo':'/tienda','ver tienda':'/tienda','explorar':'/tienda','descubrir':'/tienda','ver ahora':'/tienda','ver pieza':'/tienda','ir a pagar':'/tienda','ingresar':'/login','crear cuenta':'/registro','suscribirme':'/registro','cómo se hizo este sistema':'/guia','leer más':'/guia','ver el recorrido':'/guia#pasos','ver más':'/guia'};
