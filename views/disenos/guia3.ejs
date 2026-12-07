@@ -275,14 +275,19 @@
     }
 
     .route-visual {
-      width: 56%;
+      width: 60%;
       position: relative;
     }
 
     .brush-image-wrapper {
       position: relative;
       width: 100%;
-      height: 360px;
+      height: 410px;
+      padding: 26px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
       -webkit-mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 600 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M35,45 C90,15 180,25 270,12 C360,0 460,20 535,48 C585,68 595,140 582,210 C570,280 588,335 530,368 C465,402 365,382 280,390 C195,398 95,385 42,352 C-5,322 12,245 8,180 C4,115 -10,70 35,45 Z' fill='black'/%3E%3C/svg%3E");
       mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 600 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M35,45 C90,15 180,25 270,12 C360,0 460,20 535,48 C585,68 595,140 582,210 C570,280 588,335 530,368 C465,402 365,382 280,390 C195,398 95,385 42,352 C-5,322 12,245 8,180 C4,115 -10,70 35,45 Z' fill='black'/%3E%3C/svg%3E");
@@ -298,56 +303,18 @@
     }
 
     .brush-image-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      width: 92%;
+      height: 92%;
+      object-fit: contain;
       transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     .route-item:hover .brush-image-wrapper img {
-      transform: scale(1.08);
-    }
-
-    .route-gallery-thumbs {
-      display: flex;
-      gap: 10px;
-      margin-top: -22px;
-      padding-left: 35px;
-      position: relative;
-      z-index: 4;
-    }
-
-    .route-item.reverse .route-gallery-thumbs {
-      justify-content: flex-end;
-      padding-left: 0;
-      padding-right: 35px;
-    }
-
-    .thumb-card {
-      width: 64px;
-      height: 46px;
-      border-radius: 4px;
-      overflow: hidden;
-      border: 2px solid #fffaf0;
-      box-shadow: 0 4px 12px rgba(3,10,20, 0.14);
-      cursor: pointer;
-      transition: transform 0.3s ease, border-color 0.3s ease;
-    }
-
-    .thumb-card:hover,
-    .thumb-card.active {
-      transform: translateY(-4px) scale(1.06);
-      border-color: var(--accent-red);
-    }
-
-    .thumb-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      transform: scale(1.05);
     }
 
     .route-content {
-      width: 39%;
+      width: 36%;
       position: relative;
       padding: 20px 10px;
     }
@@ -501,6 +468,11 @@
         width: 100%;
       }
 
+      .brush-image-wrapper {
+        height: 320px;
+        padding: 18px;
+      }
+
       .route-content {
         margin-top: 30px;
         padding: 0 10px;
@@ -612,7 +584,59 @@
         <circle class="route-dot" cx="740" cy="1245" />
       </svg>
 
-      <article class="route-item" data-region="altai" data-type="hiking" data-season="autumn"><div class="route-visual"><div class="brush-image-wrapper"><img id="main-img-1" src="/diagramas/dfd_nivel1.svg" alt="Diagrama de flujo de datos" style="background:#fff;object-fit:contain"></div><div class="route-gallery-thumbs"><div class="thumb-card active" onclick="changeRouteImage('main-img-1', '/diagramas/dfd_nivel1.svg', this)"><img src="/diagramas/dfd_nivel1.svg" alt="Diagrama"></div><div class="thumb-card" onclick="changeRouteImage('main-img-1', '/diagramas/dfd_contexto.svg', this)"><img src="/diagramas/dfd_contexto.svg" alt="Diagrama"></div><div class="thumb-card" onclick="changeRouteImage('main-img-1', '/diagramas/mer.svg', this)"><img src="/diagramas/mer.svg" alt="Diagrama"></div></div></div><div class="route-content"><span class="script-watermark">DFD</span><h3 class="route-title">Diagrama de flujo de datos</h3><ul class="route-specs"><li>Muestra los procesos, almacenes y flujos de la tienda: nivel 0 (contexto), nivel 1 y nivel 2.</li><li>Se usa en el análisis estructurado, con el diccionario de datos.</li><li>Responde: ¿qué datos se mueven, entre quiénes y por dónde?</li></ul><a href="javascript:void(0)" class="route-link" onclick="openModal('Diagrama de flujo de datos','/diagramas/dfd_nivel1.svg','El DFD descompone el sistema en procesos (círculos), almacenes de datos (líneas) y flujos (flechas). En La Cumbre, el contexto (nivel 0) muestra un solo proceso, «Sistema web La Cumbre», con 4 entidades externas: cliente, administrador, desarrollador y empresa de transporte.\n\nEl nivel 1 lo divide en 5 procesos (1.0 Gestionar acceso, 2.0 Consultar catálogo, 3.0 Gestionar compras, 4.0 Administrar tienda, 5.0 Administrar sistema) que usan 6 almacenes (D1 Usuarios y roles, D2 Productos, D3 Carrito, D4 Pedidos y detalle, D5 Envíos, D6 Configuración y metales). El nivel 2 detalla los subprocesos de cada uno, por ejemplo 3.2 Validar stock y mínimo de piezas y 3.3 Registrar pedido.')">Ver diagrama<span>&rarr;</span></a></div></article><article class="route-item" data-region="crimea" data-type="climbing" data-season="autumn"><div class="route-visual"><div class="brush-image-wrapper"><img id="main-img-2" src="/diagramas/mer.svg" alt="Diagrama entidad-relación" style="background:#fff;object-fit:contain"></div><div class="route-gallery-thumbs"><div class="thumb-card active" onclick="changeRouteImage('main-img-2', '/diagramas/mer.svg', this)"><img src="/diagramas/mer.svg" alt="Diagrama"></div><div class="thumb-card" onclick="changeRouteImage('main-img-2', '/diagramas/dfd_nivel1.svg', this)"><img src="/diagramas/dfd_nivel1.svg" alt="Diagrama"></div><div class="thumb-card" onclick="changeRouteImage('main-img-2', '/diagramas/clases.svg', this)"><img src="/diagramas/clases.svg" alt="Diagrama"></div></div></div><div class="route-content"><span class="script-watermark">DER</span><h3 class="route-title">Diagrama entidad-relación</h3><ul class="route-specs"><li>Muestra las 11 tablas de la base de datos (PostgreSQL / Supabase) y cómo se relacionan.</li><li>Se usa al diseñar los datos.</li><li>Responde: ¿qué información se guarda y cómo se conecta?</li></ul><a href="javascript:void(0)" class="route-link" onclick="openModal('Diagrama entidad-relación','/diagramas/mer.svg','Cada rectángulo es una tabla con su llave primaria (PK) y sus llaves foráneas (FK). Las líneas muestran si la relación es uno a uno o uno a muchos.\n\nEn La Cumbre: un cliente es un usuario con el rol «usuario», por eso no hay tabla de clientes. Un usuario tiene muchos pedidos; cada pedido tiene muchas líneas en detalle_pedido y puede tener envíos. La tabla carrito usa una llave compuesta (id_usuario + id_producto). consumo_metal resuelve la relación de muchos a muchos entre metales y lotes_produccion.\n\nReglas de integridad: precio y stock no negativos, cantidad mayor que cero, correo único, siete estados de pedido, y borrado en cascada de las líneas de un pedido.')">Ver diagrama<span>&rarr;</span></a></div></article><article class="route-item" data-region="elbrus" data-type="climbing" data-season="autumn"><div class="route-visual"><div class="brush-image-wrapper"><img id="main-img-3" src="/diagramas/clases.svg" alt="Diagrama de clases" style="background:#fff;object-fit:contain"></div><div class="route-gallery-thumbs"><div class="thumb-card active" onclick="changeRouteImage('main-img-3', '/diagramas/clases.svg', this)"><img src="/diagramas/clases.svg" alt="Diagrama"></div><div class="thumb-card" onclick="changeRouteImage('main-img-3', '/diagramas/casos_uso.svg', this)"><img src="/diagramas/casos_uso.svg" alt="Diagrama"></div><div class="thumb-card" onclick="changeRouteImage('main-img-3', '/diagramas/secuencia_compra.svg', this)"><img src="/diagramas/secuencia_compra.svg" alt="Diagrama"></div></div></div><div class="route-content"><span class="script-watermark">UML</span><h3 class="route-title">Diagrama de clases</h3><ul class="route-specs"><li>Muestra las clases, sus atributos, métodos y relaciones.</li><li>Se usa en el enfoque orientado a objetos.</li><li>Responde: ¿qué objetos tiene el sistema y cómo colaboran?</li></ul><a href="javascript:void(0)" class="route-link" onclick="openModal('Diagrama de clases','/diagramas/clases.svg','Cada clase tiene nombre, atributos y métodos. Las flechas indican herencia, composición o asociación entre clases.\n\nEn La Cumbre: Cliente, Administrador y Desarrollador heredan de Persona. El Cliente tiene un Carrito que contiene ítems de Producto y realiza Pedidos; cada Pedido se compone de DetallePedido y se despacha en Envíos. El Administrador gestiona los Pedidos, que dependen de EstadoPedido.')">Ver diagrama<span>&rarr;</span></a></div></article>
+      <article class="route-item" data-region="altai" data-type="hiking" data-season="autumn">
+        <div class="route-visual">
+          <div class="brush-image-wrapper">
+            <img id="main-img-1" src="/diagramas/dfd_nivel1.svg" alt="Diagrama de flujo de datos">
+          </div>
+        </div>
+        <div class="route-content">
+          <span class="script-watermark">DFD</span>
+          <h3 class="route-title">Diagrama de flujo de datos</h3>
+          <ul class="route-specs">
+            <li>Muestra los procesos, almacenes y flujos de la tienda: nivel 0 (contexto), nivel 1 y nivel 2.</li>
+            <li>Se usa en el análisis estructurado, con el diccionario de datos.</li>
+            <li>Responde: ¿qué datos se mueven, entre quiénes y por dónde?</li>
+          </ul>
+          <a href="javascript:void(0)" class="route-link" onclick="openModal('Diagrama de flujo de datos','/diagramas/dfd_nivel1.svg','El DFD descompone el sistema en procesos (círculos), almacenes de datos (líneas) y flujos (flechas). En La Cumbre, el contexto (nivel 0) muestra un solo proceso, «Sistema web La Cumbre», con 4 entidades externas: cliente, administrador, desarrollador y empresa de transporte.\n\nEl nivel 1 lo divide en 5 procesos (1.0 Gestionar acceso, 2.0 Consultar catálogo, 3.0 Gestionar compras, 4.0 Administrar tienda, 5.0 Administrar sistema) que usan 6 almacenes (D1 Usuarios y roles, D2 Productos, D3 Carrito, D4 Pedidos y detalle, D5 Envíos, D6 Configuración y metales). El nivel 2 detalla los subprocesos de cada uno, por ejemplo 3.2 Validar stock y mínimo de piezas y 3.3 Registrar pedido.')">Ver diagrama<span>&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="route-item" data-region="crimea" data-type="climbing" data-season="autumn">
+        <div class="route-visual">
+          <div class="brush-image-wrapper">
+            <img id="main-img-2" src="/diagramas/mer.svg" alt="Diagrama entidad-relación">
+          </div>
+        </div>
+        <div class="route-content">
+          <span class="script-watermark">DER</span>
+          <h3 class="route-title">Diagrama entidad-relación</h3>
+          <ul class="route-specs">
+            <li>Muestra las 11 tablas de la base de datos (PostgreSQL / Supabase) y cómo se relacionan.</li>
+            <li>Se usa al diseñar los datos.</li>
+            <li>Responde: ¿qué información se guarda y cómo se conecta?</li>
+          </ul>
+          <a href="javascript:void(0)" class="route-link" onclick="openModal('Diagrama entidad-relación','/diagramas/mer.svg','Cada rectángulo es una tabla con su llave primaria (PK) y sus llaves foráneas (FK). Las líneas muestran si la relación es uno a uno o uno a muchos.\n\nEn La Cumbre: un cliente es un usuario con el rol «usuario», por eso no hay tabla de clientes. Un usuario tiene muchos pedidos; cada pedido tiene muchas líneas en detalle_pedido y puede tener envíos. La tabla carrito usa una llave compuesta (id_usuario + id_producto). consumo_metal resuelve la relación de muchos a muchos entre metales y lotes_produccion.\n\nReglas de integridad: precio y stock no negativos, cantidad mayor que cero, correo único, siete estados de pedido, y borrado en cascada de las líneas de un pedido.')">Ver diagrama<span>&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="route-item" data-region="elbrus" data-type="climbing" data-season="autumn">
+        <div class="route-visual">
+          <div class="brush-image-wrapper">
+            <img id="main-img-3" src="/diagramas/clases.svg" alt="Diagrama de clases">
+          </div>
+        </div>
+        <div class="route-content">
+          <span class="script-watermark">UML</span>
+          <h3 class="route-title">Diagrama de clases</h3>
+          <ul class="route-specs">
+            <li>Muestra las clases, sus atributos, métodos y relaciones.</li>
+            <li>Se usa en el enfoque orientado a objetos.</li>
+            <li>Responde: ¿qué objetos tiene el sistema y cómo colaboran?</li>
+          </ul>
+          <a href="javascript:void(0)" class="route-link" onclick="openModal('Diagrama de clases','/diagramas/clases.svg','Cada clase tiene nombre, atributos y métodos. Las flechas indican herencia, composición o asociación entre clases.\n\nEn La Cumbre: Cliente, Administrador y Desarrollador heredan de Persona. El Cliente tiene un Carrito que contiene ítems de Producto y realiza Pedidos; cada Pedido se compone de DetallePedido y se despacha en Envíos. El Administrador gestiona los Pedidos, que dependen de EstadoPedido.')">Ver diagrama<span>&rarr;</span></a>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -655,20 +679,7 @@
 
     timelineObserver.observe(document.getElementById('timelineContainer'));
 
-    function changeRouteImage(targetId, newSrc, thumbElement) {
-      const mainImg = document.getElementById(targetId);
-      mainImg.style.opacity = '0.35';
-      setTimeout(() => {
-        mainImg.src = newSrc;
-        mainImg.style.opacity = '1';
-      }, 180);
-
-      const siblings = thumbElement.parentElement.querySelectorAll('.thumb-card');
-      siblings.forEach(el => el.classList.remove('active'));
-      thumbElement.classList.add('active');
-    }
-
-    document.getElementById('btnFilter').addEventListener('click', () => {
+    document.getElementById('btnFilter')?.addEventListener('click', () => {
       const region = document.getElementById('filterRegion').value;
       const type = document.getElementById('filterType').value;
       const season = document.getElementById('filterSeason').value;
