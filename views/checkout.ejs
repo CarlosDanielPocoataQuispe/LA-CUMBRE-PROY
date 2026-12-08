@@ -1,87 +1,33 @@
 <%- include('partials/header', { titulo: t('confirmar') }) %>
 <style>
   :root {
-    --lc-surface: #ffffff;
-    --lc-surface-soft: #f5f7fa;
-    --lc-ink: #171a20;
-    --lc-muted: #6e7785;
-    --lc-line: #e6ebf1;
-    --lc-blue: #46789c;
+    --lc-surface: #181d26;
+    --lc-surface-soft: #202734;
+    --lc-ink: #eef2f7;
+    --lc-muted: #9aa5b4;
+    --lc-line: #2c3545;
     --lc-amber: #f5a623;
-    --lc-shadow-sm: 0 6px 18px rgba(17, 24, 39, 0.05);
-    --lc-shadow-md: 0 14px 34px rgba(17, 24, 39, 0.08);
-    --lc-shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
-    --lc-radius-xl: 26px;
-    --lc-radius-lg: 18px;
-    --lc-radius-md: 14px;
+    --lc-shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.28);
+    --lc-shadow-md: 0 18px 40px rgba(0, 0, 0, 0.42);
     --lc-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .lc-progress {
-    position: sticky;
-    top: 0;
-    height: 3px;
-    width: 0%;
-    background: linear-gradient(90deg, var(--lc-blue), var(--lc-amber));
-    z-index: 40;
-    transition: width 0.12s linear;
-  }
-
-  .lc-head-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+  .lc-titulo {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--lc-ink);
     margin: 20px 0 18px;
     animation: lcFadeUp 0.45s var(--lc-ease) both;
   }
 
-  .lc-titulo {
-    font-size: clamp(1.5rem, 2.5vw, 2.05rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: var(--lc-ink);
-    margin: 0;
-  }
-
-  .lc-pasos {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 13px;
-    border-radius: 999px;
-    background: var(--lc-surface);
-    border: 1px solid var(--lc-line);
-    box-shadow: var(--lc-shadow-sm);
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--lc-ink);
-  }
-
-  .lc-paso-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--lc-amber);
-    box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.7);
-    animation: lcPulse 2.2s infinite;
-  }
-
-  @keyframes lcPulse {
-    0% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.65); }
-    70% { box-shadow: 0 0 0 8px rgba(245, 166, 35, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0); }
-  }
-
   .lc-panel {
-    position: relative;
     background: var(--lc-surface);
     border: 1px solid var(--lc-line);
-    border-radius: var(--lc-radius-xl);
-    padding: 26px;
+    border-radius: 18px;
+    padding: 24px;
+    color: var(--lc-ink);
     box-shadow: var(--lc-shadow-sm);
-    transition: transform 0.32s var(--lc-ease), box-shadow 0.32s var(--lc-ease), border-color 0.25s ease;
   }
 
   .lc-panel.centro {
@@ -89,162 +35,72 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
-    padding: 34px 26px;
-    box-shadow: var(--lc-shadow-md);
-    margin-bottom: 36px;
-    animation: lcShellEnter 0.55s var(--lc-ease) both;
-  }
-
-  .lc-panel.centro p {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--lc-muted);
+    gap: 14px;
   }
 
   .lc-dos {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 24px;
-    margin-bottom: 40px;
-    animation: lcShellEnter 0.58s var(--lc-ease) both;
+    gap: 22px;
+    margin-bottom: 36px;
+    animation: lcFadeUp 0.5s var(--lc-ease) both;
   }
 
   .lc-tabla-wrap {
     background: var(--lc-surface);
     border: 1px solid var(--lc-line);
-    border-radius: var(--lc-radius-xl);
-    padding: 22px;
-    box-shadow: var(--lc-shadow-md);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--lc-shadow-sm);
     overflow-x: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.34s var(--lc-ease), box-shadow 0.34s var(--lc-ease), border-color 0.28s ease;
-  }
-
-  .lc-tabla-wrap:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--lc-shadow-lg);
-    border-color: #d6e0eb;
   }
 
   .lc-tabla-wrap table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 340px;
   }
 
   .lc-tabla-wrap th,
   .lc-tabla-wrap td {
-    padding: 12px 13px;
+    padding: 11px 12px;
     text-align: left;
-    border-bottom: 1px solid #edf1f6;
+    border-bottom: 1px solid var(--lc-line);
     font-size: 0.9rem;
     color: var(--lc-ink);
-  }
-
-  .lc-tabla-wrap tbody tr {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.42s var(--lc-ease), transform 0.32s var(--lc-ease), background 0.2s ease;
-  }
-
-  .lc-tabla-wrap tbody tr.in-view {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .lc-tabla-wrap tbody tr:hover {
-    background: #f8fafd;
   }
 
   .lc-tabla-wrap th {
     background: var(--lc-surface-soft);
     color: var(--lc-muted);
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .lc-total-row th {
-    background: #f2f5f9;
-    color: var(--lc-ink);
-    font-size: 0.95rem;
-    font-weight: 800;
-    border-bottom: none;
   }
 
   .lc-form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    background:
-      radial-gradient(560px 240px at 95% 8%, rgba(70, 120, 156, 0.08), transparent 70%),
-      var(--lc-surface);
+    gap: 14px;
     box-shadow: var(--lc-shadow-md);
-  }
-
-  .lc-form:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--lc-shadow-lg);
-    border-color: #d6e0eb;
   }
 
   .lc-form label {
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    font-size: 0.84rem;
+    gap: 6px;
+    font-size: 0.85rem;
     font-weight: 700;
     color: var(--lc-ink);
-  }
-
-  .lc-metodos-chips {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 2px;
-  }
-
-  .lc-metodo-pill {
-    border: 1px solid var(--lc-line);
-    background: var(--lc-surface-soft);
-    color: #46505e;
-    border-radius: 10px;
-    padding: 8px 10px;
-    font-family: inherit;
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.22s var(--lc-ease), background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
-  }
-
-  .lc-metodo-pill:hover {
-    transform: translateY(-2px);
-    border-color: #c7d4e2;
-    color: var(--lc-ink);
-    box-shadow: var(--lc-shadow-sm);
-  }
-
-  .lc-metodo-pill.active {
-    background: var(--lc-ink);
-    color: #fff;
-    border-color: var(--lc-ink);
-    box-shadow: 0 8px 18px rgba(23, 26, 32, 0.18);
   }
 
   .lc-form select,
   .lc-form textarea {
     width: 100%;
-    border-radius: 11px;
+    border-radius: 10px;
     border: 1px solid var(--lc-line);
     background: var(--lc-surface-soft);
     font-family: inherit;
     font-size: 0.9rem;
-    font-weight: 500;
     color: var(--lc-ink);
     outline: none;
     transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
@@ -253,68 +109,48 @@
   .lc-form select {
     height: 40px;
     padding: 0 12px;
-    font-weight: 600;
   }
 
   .lc-form textarea {
-    padding: 11px 13px;
+    padding: 10px 12px;
     resize: vertical;
-    min-height: 82px;
-    line-height: 1.5;
   }
 
   .lc-form select:focus,
   .lc-form textarea:focus {
-    background: #fff;
-    border-color: var(--lc-blue);
-    box-shadow: 0 0 0 3px rgba(70, 120, 156, 0.14);
+    background: #252e3d;
+    border-color: var(--lc-amber);
+    box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.16);
   }
 
   .lc-nota {
     font-size: 0.83rem;
     color: var(--lc-muted);
-    line-height: 1.5;
-    margin-top: 8px;
+    margin-top: 10px;
   }
 
   .lc-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
     height: 42px;
-    padding: 0 22px;
+    padding: 0 20px;
     border: none;
     border-radius: 10px;
-    background: var(--lc-ink);
-    color: #fff;
+    background: var(--lc-amber);
+    color: #11151c;
     font-family: inherit;
     font-size: 0.88rem;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.25s var(--lc-ease), box-shadow 0.25s var(--lc-ease), background 0.22s ease;
+    transition: transform 0.24s var(--lc-ease), box-shadow 0.24s var(--lc-ease), background 0.2s ease;
   }
 
   .lc-btn:hover {
-    background: #272d38;
+    background: #ffb43b;
     transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(23, 26, 32, 0.22);
-  }
-
-  .lc-btn:active {
-    transform: translateY(0) scale(0.98);
-  }
-
-  @keyframes lcShellEnter {
-    from {
-      opacity: 0;
-      transform: translateY(15px) scale(0.99);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+    box-shadow: 0 10px 20px rgba(245, 166, 35, 0.26);
   }
 
   @keyframes lcFadeUp {
@@ -325,22 +161,9 @@
   @media (max-width: 860px) {
     .lc-dos { grid-template-columns: 1fr; }
   }
-
-  @media (max-width: 560px) {
-    .lc-panel, .lc-tabla-wrap { border-radius: 18px; padding: 18px; }
-    .lc-metodos-chips { grid-template-columns: 1fr; }
-  }
 </style>
 
-<div class="lc-progress" id="lcProgress"></div>
-
-<div class="lc-head-row">
-  <h1 class="lc-titulo"><%= t('confirmar') %></h1>
-  <span class="lc-pasos">
-    <span class="lc-paso-dot"></span>
-    <span><%= t('pago') %></span>
-  </span>
-</div>
+<h1 class="lc-titulo"><%= t('confirmar') %></h1>
 
 <% if (!items.length) { %>
   <section class="lc-panel centro">
@@ -359,14 +182,14 @@
           </tr>
         </thead>
         <tbody>
-          <% items.forEach((i, idx) => { %>
-            <tr style="transition-delay:<%= Math.min(idx * 55, 280) %>ms">
-              <td><strong><%= i.nombre %></strong></td>
+          <% items.forEach(i => { %>
+            <tr>
+              <td><%= i.nombre %></td>
               <td><%= i.cantidad %></td>
-              <td><strong><%= bs(i.cantidad * i.precio) %></strong></td>
+              <td><%= bs(i.cantidad * i.precio) %></td>
             </tr>
           <% }) %>
-          <tr class="lc-total-row in-view">
+          <tr>
             <th colspan="2"><%= t('total') %></th>
             <th><%= bs(total) %></th>
           </tr>
@@ -375,88 +198,25 @@
       <p class="lc-nota"><%= t('minimo', min) %></p>
     </div>
 
-    <form method="post" action="/pago" class="lc-panel lc-form" id="lcCheckoutForm">
+    <form method="post" action="/pago" class="lc-panel lc-form">
       <% if (directo) { %>
         <input type="hidden" name="directo" value="1">
         <input type="hidden" name="id_producto" value="<%= idp %>">
         <input type="hidden" name="cantidad" value="<%= items[0].cantidad %>">
       <% } %>
-
-      <label>
-        <span><%= t('pago') %></span>
-        <select name="metodo" id="lcMetodoSelect">
+      <label><%= t('pago') %>
+        <select name="metodo">
           <option value="QR">QR</option>
           <option value="Transferencia bancaria">Transferencia bancaria</option>
           <option value="Efectivo contra entrega">Efectivo contra entrega</option>
         </select>
-        <div class="lc-metodos-chips" id="lcMetodoChips" role="group" aria-label="<%= t('pago') %>">
-          <button type="button" class="lc-metodo-pill active" data-val="QR">QR</button>
-          <button type="button" class="lc-metodo-pill" data-val="Transferencia bancaria">Transferencia</button>
-          <button type="button" class="lc-metodo-pill" data-val="Efectivo contra entrega">Efectivo</button>
-        </div>
       </label>
-
-      <label>
-        <span><%= t('direccion') %> (departamento / país)</span>
+      <label><%= t('direccion') %> (departamento / país)
         <textarea name="direccion" rows="3" required><%= u.ciudad || '' %>, <%= u.pais || '' %></textarea>
       </label>
-
       <p class="lc-nota">El pago es simulado en este proyecto académico: el pedido queda registrado para su confirmación.</p>
-      <button type="submit" class="lc-btn" id="lcConfirmBtn"><%= t('confirmar') %></button>
+      <button type="submit" class="lc-btn"><%= t('confirmar') %></button>
     </form>
   </div>
 <% } %>
-
-<script>
-  (function () {
-    const rows = document.querySelectorAll('.lc-tabla-wrap tbody tr');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-
-    rows.forEach((row) => io.observe(row));
-
-    const metodoSelect = document.getElementById('lcMetodoSelect');
-    const metodoChips = document.querySelectorAll('#lcMetodoChips .lc-metodo-pill');
-
-    const syncChips = (val) => {
-      metodoChips.forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.val === val);
-      });
-    };
-
-    if (metodoSelect && metodoChips.length) {
-      syncChips(metodoSelect.value);
-      metodoChips.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          metodoSelect.value = btn.dataset.val;
-          syncChips(btn.dataset.val);
-          metodoSelect.dispatchEvent(new Event('change', { bubbles: true }));
-        });
-      });
-      metodoSelect.addEventListener('change', () => syncChips(metodoSelect.value));
-    }
-
-    const form = document.getElementById('lcCheckoutForm');
-    const confirmBtn = document.getElementById('lcConfirmBtn');
-    if (form && confirmBtn) {
-      form.addEventListener('submit', () => {
-        confirmBtn.style.opacity = '0.88';
-      });
-    }
-
-    window.addEventListener('scroll', () => {
-      const bar = document.getElementById('lcProgress');
-      if (!bar) return;
-      const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
-    }, { passive: true });
-  })();
-</script>
 <%- include('partials/footer') %>

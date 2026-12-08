@@ -1,20 +1,16 @@
 <%- include('partials/header', { titulo: t('catalogo') }) %>
 <style>
   :root {
-    --lc-surface: #ffffff;
-    --lc-surface-soft: #f5f7fa;
-    --lc-ink: #171a20;
-    --lc-muted: #6e7785;
-    --lc-line: #e6ebf1;
-    --lc-blue: #46789c;
+    --lc-bg: #11151c;
+    --lc-surface: #181d26;
+    --lc-surface-soft: #202734;
+    --lc-ink: #eef2f7;
+    --lc-muted: #9aa5b4;
+    --lc-line: #2c3545;
+    --lc-blue: #5893bd;
     --lc-amber: #f5a623;
-    --lc-peach: #f2be99;
-    --lc-shadow-sm: 0 6px 18px rgba(17, 24, 39, 0.05);
-    --lc-shadow-md: 0 14px 34px rgba(17, 24, 39, 0.08);
-    --lc-shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
-    --lc-radius-xl: 26px;
-    --lc-radius-lg: 18px;
-    --lc-radius-md: 14px;
+    --lc-shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.28);
+    --lc-shadow-md: 0 18px 40px rgba(0, 0, 0, 0.42);
     --lc-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -24,144 +20,82 @@
     height: 3px;
     width: 0%;
     background: linear-gradient(90deg, var(--lc-blue), var(--lc-amber));
-    z-index: 40;
+    z-index: 35;
     transition: width 0.12s linear;
-  }
-
-  .lc-shell {
-    position: relative;
-    background: var(--lc-surface);
-    border-radius: var(--lc-radius-xl);
-    box-shadow: var(--lc-shadow-md);
-    border: 1px solid var(--lc-line);
-    overflow: hidden;
-    margin: 18px 0 36px;
-    animation: lcShellEnter 0.6s var(--lc-ease) both;
-  }
-
-  @keyframes lcShellEnter {
-    from {
-      opacity: 0;
-      transform: translateY(14px) scale(0.99);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  /* Acentos decorativos suaves inspirados en las formas flotantes */
-  .lc-decor-pill {
-    position: absolute;
-    top: 26px;
-    right: 6%;
-    width: 26px;
-    height: 60px;
-    border-radius: 999px;
-    background: linear-gradient(145deg, #ffc457, #e58e18);
-    opacity: 0.85;
-    pointer-events: none;
-    z-index: 1;
-    animation: lcFloatPill 6.5s var(--lc-ease) infinite;
-  }
-
-  .lc-decor-ring {
-    position: absolute;
-    top: 86px;
-    right: 12%;
-    width: 78px;
-    height: 78px;
-    border-radius: 50%;
-    border: 14px solid rgba(201, 217, 230, 0.65);
-    pointer-events: none;
-    z-index: 1;
-    animation: lcFloatRing 8s var(--lc-ease) infinite;
-  }
-
-  @keyframes lcFloatPill {
-    0%, 100% { transform: translateY(0) rotate(12deg); }
-    50% { transform: translateY(-10px) rotate(18deg); }
-  }
-
-  @keyframes lcFloatRing {
-    0%, 100% { transform: translateY(0) translateX(0); }
-    50% { transform: translateY(-9px) translateX(5px); }
   }
 
   .lc-hero {
     position: relative;
-    padding: 52px 40px 96px;
-    background:
-      radial-gradient(820px 420px at 84% 22%, rgba(70, 120, 156, 0.14), transparent 68%),
-      radial-gradient(520px 300px at 95% 75%, rgba(245, 166, 35, 0.11), transparent 72%),
-      linear-gradient(100deg, #f4f7fb 0%, #f6f8fc 56%, #eef3f8 100%);
+    margin: 18px 0 0;
+    padding: 52px 38px 92px;
+    border-radius: 24px;
+    background: #141923;
+    border: 1px solid var(--lc-line);
+    box-shadow: var(--lc-shadow-md);
     overflow: hidden;
+  }
+
+  .lc-hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .lc-hero-backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.38;
+    transform: scale(1.03);
+    animation: lcHeroZoom 16s var(--lc-ease) infinite alternate;
+  }
+
+  .lc-hero-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(95deg, #11151c 0%, rgba(17, 21, 28, 0.92) 44%, rgba(17, 21, 28, 0.55) 78%, rgba(17, 21, 28, 0.35) 100%),
+      linear-gradient(180deg, rgba(17, 21, 28, 0.35) 0%, transparent 45%, #11151c 100%);
+  }
+
+  @keyframes lcHeroZoom {
+    from { transform: scale(1.02) translateX(0); }
+    to { transform: scale(1.08) translateX(-10px); }
   }
 
   .lc-hero-copy {
     position: relative;
     z-index: 2;
-    max-width: 600px;
+    max-width: 560px;
     animation: lcFadeUp 0.65s var(--lc-ease) both;
   }
 
-  .lc-hero-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--lc-blue);
-    background: rgba(255, 255, 255, 0.88);
-    border: 1px solid var(--lc-line);
-    padding: 5px 12px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-    box-shadow: var(--lc-shadow-sm);
-  }
-
-  .lc-pulse-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--lc-amber);
-    box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.7);
-    animation: lcPulse 2.2s infinite;
-  }
-
-  @keyframes lcPulse {
-    0% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.65); }
-    70% { box-shadow: 0 0 0 8px rgba(245, 166, 35, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0); }
-  }
-
   .lc-hero h1 {
-    font-size: clamp(2rem, 3.5vw, 2.75rem);
-    line-height: 1.08;
-    letter-spacing: -0.035em;
+    font-size: clamp(1.95rem, 3.4vw, 2.7rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
     font-weight: 800;
     color: var(--lc-ink);
     margin-bottom: 12px;
   }
 
   .lc-hero p {
-    color: var(--lc-muted);
+    color: #c2cbd6;
     font-size: 0.95rem;
-    line-height: 1.58;
-    max-width: 520px;
-    margin-bottom: 24px;
+    line-height: 1.55;
+    margin-bottom: 22px;
   }
 
   .lc-hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
   }
 
-  .lc-btn-dark {
+  .lc-btn-amber {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -170,92 +104,126 @@
     padding: 0 20px;
     border: none;
     border-radius: 10px;
-    background: var(--lc-ink);
-    color: #fff;
+    background: var(--lc-amber);
+    color: #11151c;
     font-family: inherit;
     font-size: 0.86rem;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
     cursor: pointer;
     transition: transform 0.25s var(--lc-ease), box-shadow 0.25s var(--lc-ease), background 0.25s ease;
   }
 
-  .lc-btn-dark:hover {
-    background: #272d38;
+  .lc-btn-amber:hover {
+    background: #ffb43b;
     transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(23, 26, 32, 0.22);
+    box-shadow: 0 10px 22px rgba(245, 166, 35, 0.28);
   }
 
-  .lc-btn-dark:active {
+  .lc-btn-amber:active {
     transform: translateY(0) scale(0.98);
   }
 
   .lc-ghost-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
     font-size: 0.86rem;
     font-weight: 600;
-    color: #46505e;
+    color: var(--lc-ink);
     text-decoration: none;
     padding: 8px 6px;
-    transition: color 0.2s ease, transform 0.22s var(--lc-ease);
+    transition: color 0.2s ease, transform 0.2s var(--lc-ease);
   }
 
   .lc-ghost-link:hover {
-    color: var(--lc-ink);
-    transform: translateX(4px);
+    color: var(--lc-amber);
+    transform: translateX(3px);
   }
 
-  /* Franja flotante superpuesta al hero */
   .lc-franja {
     position: relative;
-    z-index: 6;
-    margin: -52px 32px 24px;
-    padding: 12px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.92);
+    z-index: 5;
+    margin: -46px 18px 28px;
+    padding: 14px;
+    border-radius: 18px;
+    background: rgba(24, 29, 38, 0.94);
     backdrop-filter: blur(12px);
     border: 1px solid var(--lc-line);
-    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.07);
+    box-shadow: var(--lc-shadow-md);
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
 
   .lc-franja-item {
-    background: #fff;
-    border: 1px solid #edf1f6;
-    border-radius: 14px;
-    padding: 13px 14px;
+    background: var(--lc-surface-soft);
+    border: 1px solid #2f394b;
+    border-radius: 12px;
+    padding: 12px 14px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    transition: transform 0.3s var(--lc-ease), box-shadow 0.3s var(--lc-ease), border-color 0.25s ease;
+    gap: 3px;
+    transition: transform 0.28s var(--lc-ease), box-shadow 0.28s var(--lc-ease), border-color 0.25s ease;
   }
 
   .lc-franja-item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
-    border-color: #c8d5e3;
+    transform: translateY(-3px);
+    box-shadow: var(--lc-shadow-sm);
+    border-color: var(--lc-blue);
   }
 
   .lc-franja-item b {
-    font-size: 0.72rem;
-    font-weight: 700;
+    font-size: 0.76rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--lc-blue);
+    letter-spacing: 0.04em;
+    color: var(--lc-amber);
   }
 
   .lc-franja-item span {
     font-size: 0.85rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--lc-ink);
   }
 
-  .lc-catalogo-wrap {
-    padding: 4px 32px 38px;
+  .lc-taller-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+
+  .lc-taller-card {
+    position: relative;
+    height: 132px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--lc-line);
+    background: var(--lc-surface);
+    box-shadow: var(--lc-shadow-sm);
+  }
+
+  .lc-taller-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.62;
+    transition: transform 0.6s var(--lc-ease), opacity 0.3s ease;
+  }
+
+  .lc-taller-card:hover img {
+    transform: scale(1.06);
+    opacity: 0.82;
+  }
+
+  .lc-taller-card span {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(17, 21, 28, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--lc-ink);
+    font-size: 0.78rem;
+    font-weight: 700;
   }
 
   .lc-filtros {
@@ -263,18 +231,12 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    background: #fff;
+    background: var(--lc-surface);
     border: 1px solid var(--lc-line);
     border-radius: 16px;
     padding: 10px 12px;
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+    box-shadow: var(--lc-shadow-sm);
     margin-bottom: 14px;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .lc-filtros:focus-within {
-    border-color: var(--lc-blue);
-    box-shadow: 0 16px 34px rgba(70, 120, 156, 0.12);
   }
 
   .lc-filtros input[type="search"],
@@ -286,7 +248,6 @@
     background: var(--lc-surface-soft);
     font-family: inherit;
     font-size: 0.86rem;
-    font-weight: 500;
     color: var(--lc-ink);
     outline: none;
     transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
@@ -296,11 +257,15 @@
     flex: 1 1 220px;
   }
 
+  .lc-filtros input[type="search"]::placeholder {
+    color: var(--lc-muted);
+  }
+
   .lc-filtros input[type="search"]:focus,
   .lc-filtros select:focus {
-    background: #fff;
-    border-color: var(--lc-blue);
-    box-shadow: 0 0 0 3px rgba(70, 120, 156, 0.14);
+    background: #252e3d;
+    border-color: var(--lc-amber);
+    box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.16);
   }
 
   .lc-chips {
@@ -318,47 +283,46 @@
     font-size: 0.82rem;
     font-weight: 600;
     text-decoration: none;
-    color: #46505e;
-    background: #fff;
+    color: #c2cbd6;
+    background: var(--lc-surface);
     border: 1px solid var(--lc-line);
-    transition: transform 0.25s var(--lc-ease), background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease;
+    transition: transform 0.22s var(--lc-ease), background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
   }
 
   .lc-chips a:hover {
-    transform: translateY(-3px);
-    border-color: #c7d4e2;
-    color: var(--lc-ink);
-    box-shadow: var(--lc-shadow-sm);
+    transform: translateY(-2px);
+    border-color: var(--lc-blue);
+    color: #fff;
   }
 
   .lc-chips a.on {
-    background: var(--lc-ink);
-    color: #fff;
-    border-color: var(--lc-ink);
-    box-shadow: 0 10px 20px rgba(23, 26, 32, 0.2);
+    background: var(--lc-amber);
+    color: #11151c;
+    border-color: var(--lc-amber);
+    box-shadow: 0 8px 18px rgba(245, 166, 35, 0.24);
   }
 
   .lc-grilla {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
+    margin-bottom: 36px;
   }
 
   .lc-tarjeta {
     position: relative;
-    background: #fff;
-    border: 1px solid #eaedf2;
+    background: var(--lc-surface);
+    border: 1px solid var(--lc-line);
     border-radius: 16px;
     padding: 10px 10px 14px;
     display: flex;
     flex-direction: column;
     text-decoration: none;
-    color: inherit;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    color: var(--lc-ink);
+    box-shadow: var(--lc-shadow-sm);
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity 0.45s var(--lc-ease), transform 0.36s var(--lc-ease), box-shadow 0.36s var(--lc-ease), border-color 0.3s ease;
-    will-change: transform;
+    transition: opacity 0.45s var(--lc-ease), transform 0.35s var(--lc-ease), box-shadow 0.35s var(--lc-ease), border-color 0.28s ease;
   }
 
   .lc-tarjeta.in-view {
@@ -369,7 +333,7 @@
   .lc-tarjeta:hover {
     transform: translateY(-7px);
     box-shadow: var(--lc-shadow-md);
-    border-color: #d6e0eb;
+    border-color: #46556e;
   }
 
   .lc-foto {
@@ -377,7 +341,7 @@
     aspect-ratio: 4 / 3;
     border-radius: 12px;
     overflow: hidden;
-    background: #eef2f6;
+    background: var(--lc-surface-soft);
     margin-bottom: 11px;
   }
 
@@ -385,21 +349,20 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.65s var(--lc-ease);
+    transition: transform 0.6s var(--lc-ease);
   }
 
   .lc-tarjeta:hover .lc-foto img {
-    transform: scale(1.08);
+    transform: scale(1.07);
   }
 
   .lc-foto::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.34) 50%, transparent 80%);
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
     transform: translateX(-120%);
     transition: transform 0.75s var(--lc-ease);
-    pointer-events: none;
   }
 
   .lc-tarjeta:hover .lc-foto::after {
@@ -410,20 +373,19 @@
     position: absolute;
     top: 8px;
     right: 8px;
-    font-size: 0.66rem;
+    font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.02em;
     padding: 3px 8px;
     border-radius: 6px;
     background: var(--lc-amber);
-    color: #fff;
-    box-shadow: 0 4px 10px rgba(245, 166, 35, 0.35);
+    color: #11151c;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
     z-index: 2;
   }
 
   .lc-etiqueta.rojo {
-    background: #c93b2b;
-    box-shadow: 0 4px 10px rgba(201, 59, 43, 0.3);
+    background: #d64535;
+    color: #fff;
   }
 
   .lc-info {
@@ -434,20 +396,9 @@
   }
 
   .lc-info small {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     font-size: 0.72rem;
     font-weight: 600;
     color: var(--lc-muted);
-  }
-
-  .lc-cat-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--lc-amber);
-    flex-shrink: 0;
   }
 
   .lc-info h3 {
@@ -458,46 +409,38 @@
   }
 
   .lc-precio {
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     font-weight: 800;
-    color: var(--lc-ink);
+    color: var(--lc-amber);
     margin-top: 2px;
   }
 
   .lc-ver {
     margin-top: auto;
-    padding-top: 9px;
-    border-top: 1px solid #f1f4f8;
+    padding-top: 8px;
     font-size: 0.78rem;
     font-weight: 700;
     color: var(--lc-blue);
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    transition: color 0.22s ease;
-  }
-
-  .lc-ver span {
-    transition: transform 0.25s var(--lc-ease);
+    gap: 4px;
+    transition: transform 0.25s var(--lc-ease), color 0.2s ease;
   }
 
   .lc-tarjeta:hover .lc-ver {
+    transform: translateX(4px);
     color: var(--lc-ink);
   }
 
-  .lc-tarjeta:hover .lc-ver span {
-    transform: translateX(4px);
-  }
-
   .lc-vacio {
-    background: var(--lc-surface-soft);
+    background: var(--lc-surface);
     border: 1px solid var(--lc-line);
     border-radius: 16px;
-    padding: 30px 20px;
+    padding: 28px;
     text-align: center;
     color: var(--lc-muted);
     font-weight: 600;
-    animation: lcFadeUp 0.45s var(--lc-ease) both;
+    margin-bottom: 24px;
   }
 
   @keyframes lcFadeUp {
@@ -507,100 +450,105 @@
 
   @media (max-width: 980px) {
     .lc-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .lc-franja { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: -40px 18px 20px; }
-    .lc-catalogo-wrap { padding: 4px 18px 28px; }
-    .lc-hero { padding: 40px 24px 78px; }
+    .lc-franja { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: -36px 8px 24px; }
+    .lc-taller-strip { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 640px) {
-    .lc-shell { border-radius: 20px; margin: 12px 0 28px; }
-    .lc-hero { padding: 30px 18px 64px; }
-    .lc-franja { grid-template-columns: 1fr; margin: -30px 12px 18px; }
-    .lc-catalogo-wrap { padding: 4px 12px 24px; }
+    .lc-hero { padding: 32px 20px 64px; border-radius: 18px; }
+    .lc-franja { grid-template-columns: 1fr; margin: -28px 4px 20px; }
     .lc-grilla { grid-template-columns: 1fr; }
-    .lc-decor-pill, .lc-decor-ring { display: none; }
   }
 </style>
 
 <div class="lc-progress" id="lcProgress"></div>
 
-<div class="lc-shell">
-  <section class="lc-hero">
-    <div class="lc-decor-pill" aria-hidden="true"></div>
-    <div class="lc-decor-ring" aria-hidden="true"></div>
-
-    <div class="lc-hero-copy">
-      <div class="lc-hero-kicker">
-        <span class="lc-pulse-dot"></span>
-        <span><%= cfg.materia_prima %></span>
-      </div>
-      <h1><%= t('catalogo') %></h1>
-      <p><%= cfg.entregas %> · <%= cfg.paises_envio %>.</p>
-      <div class="lc-hero-actions">
-        <a class="lc-btn-dark" href="#catalogo"><%= t('filtrar') %></a>
-        <a class="lc-ghost-link" href="/tienda"><%= t('todas') %> <span>&rarr;</span></a>
-      </div>
+<section class="lc-hero">
+  <div class="lc-hero-backdrop">
+    <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1500&q=80" alt="Taller artesanal metalúrgico La Cumbre">
+  </div>
+  <div class="lc-hero-copy">
+    <h1><%= t('catalogo') %></h1>
+    <p><%= cfg.materia_prima %> — <%= cfg.entregas %> · <%= cfg.paises_envio %>.</p>
+    <div class="lc-hero-actions">
+      <a class="lc-btn-amber" href="#catalogo"><%= t('filtrar') %></a>
+      <a class="lc-ghost-link" href="/tienda"><%= t('todas') %> &rarr;</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="lc-franja" aria-label="Información de la empresa">
-    <div class="lc-franja-item"><b>Horario</b><span><%= cfg.horario %></span></div>
-    <div class="lc-franja-item"><b>Envíos</b><span><%= cfg.paises_envio %></span></div>
-    <div class="lc-franja-item"><b>Entregas</b><span><%= cfg.entregas %></span></div>
-    <div class="lc-franja-item"><b>Materia prima</b><span><%= cfg.materia_prima %></span></div>
-  </section>
+<section class="lc-franja">
+  <div class="lc-franja-item"><b>Horario</b><span><%= cfg.horario %></span></div>
+  <div class="lc-franja-item"><b>Envíos</b><span><%= cfg.paises_envio %></span></div>
+  <div class="lc-franja-item"><b>Entregas</b><span><%= cfg.entregas %></span></div>
+  <div class="lc-franja-item"><b>Materia prima</b><span><%= cfg.materia_prima %></span></div>
+</section>
 
-  <section class="lc-catalogo-wrap" id="catalogo">
-    <form class="lc-filtros" method="get" action="/tienda">
-      <input type="search" name="q" value="<%= q %>" placeholder="<%= t('buscar') %>">
-      <select name="cat">
-        <option value=""><%= t('todas') %></option>
-        <% categorias.forEach(c => { %>
-          <option value="<%= c %>" <%= c === cat ? 'selected' : '' %>><%= c %></option>
-        <% }) %>
-      </select>
-      <select name="orden">
-        <% [['nuevos','nuevos'],['az','az'],['menor','menor'],['mayor','mayor']].forEach(o => { %>
-          <option value="<%= o[0] %>" <%= orden === o[0] ? 'selected' : '' %>><%= t(o[1]) %></option>
-        <% }) %>
-      </select>
-      <button type="submit" class="lc-btn-dark"><%= t('filtrar') %></button>
-    </form>
+<section class="lc-taller-strip" aria-label="Taller de la empresa">
+  <div class="lc-taller-card">
+    <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&q=80" alt="Fundición y trabajo artesanal en metal" loading="lazy">
+    <span>Fundición artesanal en La Paz</span>
+  </div>
+  <div class="lc-taller-card">
+    <img src="https://images.unsplash.com/photo-1535813547-99c456a41d4a?auto=format&fit=crop&w=800&q=80" alt="Acabado y martillado manual" loading="lazy">
+    <span>Acabado y repujado a mano</span>
+  </div>
+  <div class="lc-taller-card">
+    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Control de calidad y despacho mayorista" loading="lazy">
+    <span>Producción y envíos mayoristas</span>
+  </div>
+</section>
 
-    <div class="lc-chips">
-      <a href="/tienda" class="<%= !cat ? 'on' : '' %>"><%= t('todas') %></a>
+<section id="catalogo">
+  <form class="lc-filtros" method="get" action="/tienda">
+    <input type="search" name="q" value="<%= q %>" placeholder="<%= t('buscar') %>">
+    <select name="cat">
+      <option value=""><%= t('todas') %></option>
       <% categorias.forEach(c => { %>
-        <a href="/tienda?cat=<%= encodeURIComponent(c) %>" class="<%= c === cat ? 'on' : '' %>"><%= c %></a>
+        <option value="<%= c %>" <%= c === cat ? 'selected' : '' %>><%= c %></option>
       <% }) %>
-    </div>
-
-    <% const visibles = (productos || []).filter(p => p && p.imagen && String(p.imagen).trim() !== ''); %>
-    <% if (!visibles.length) { %>
-      <p class="lc-vacio"><%= t('sin_resultados') %></p>
-    <% } %>
-
-    <div class="lc-grilla">
-      <% visibles.forEach((p, idx) => { %>
-        <a class="lc-tarjeta" href="/producto/<%= p.id_producto %>" style="transition-delay:<%= Math.min(idx * 55, 320) %>ms">
-          <div class="lc-foto">
-            <img src="<%= img(p.imagen) %>" alt="<%= p.nombre %>" loading="lazy" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'">
-            <% if (p.stock <= 0) { %>
-              <span class="lc-etiqueta rojo"><%= t('agotado') %></span>
-            <% } else if (p.stock < 10) { %>
-              <span class="lc-etiqueta"><%= t('stock') %>: <%= p.stock %></span>
-            <% } %>
-          </div>
-          <div class="lc-info">
-            <small><span class="lc-cat-dot"></span><%= p.categoria %></small>
-            <h3><%= p.nombre %></h3>
-            <div class="lc-precio"><%= bs(p.precio) %></div>
-            <span class="lc-ver"><%= t('detalle') %> <span>&rarr;</span></span>
-          </div>
-        </a>
+    </select>
+    <select name="orden">
+      <% [['nuevos','nuevos'],['az','az'],['menor','menor'],['mayor','mayor']].forEach(o => { %>
+        <option value="<%= o[0] %>" <%= orden === o[0] ? 'selected' : '' %>><%= t(o[1]) %></option>
       <% }) %>
-    </div>
-  </section>
-</div>
+    </select>
+    <button type="submit" class="lc-btn-amber"><%= t('filtrar') %></button>
+  </form>
+
+  <div class="lc-chips">
+    <a href="/tienda" class="<%= !cat ? 'on' : '' %>"><%= t('todas') %></a>
+    <% categorias.forEach(c => { %>
+      <a href="/tienda?cat=<%= encodeURIComponent(c) %>" class="<%= c === cat ? 'on' : '' %>"><%= c %></a>
+    <% }) %>
+  </div>
+
+  <% const visibles = (productos || []).filter(p => p && p.imagen && String(p.imagen).trim() !== ''); %>
+  <% if (!visibles.length) { %>
+    <p class="lc-vacio"><%= t('sin_resultados') %></p>
+  <% } %>
+
+  <div class="lc-grilla">
+    <% visibles.forEach((p, idx) => { %>
+      <a class="lc-tarjeta" href="/producto/<%= p.id_producto %>" style="transition-delay:<%= Math.min(idx * 55, 320) %>ms">
+        <div class="lc-foto">
+          <img src="<%= img(p.imagen) %>" alt="<%= p.nombre %>" loading="lazy" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'">
+          <% if (p.stock <= 0) { %>
+            <span class="lc-etiqueta rojo"><%= t('agotado') %></span>
+          <% } else if (p.stock < 10) { %>
+            <span class="lc-etiqueta"><%= t('stock') %>: <%= p.stock %></span>
+          <% } %>
+        </div>
+        <div class="lc-info">
+          <small><%= p.categoria %></small>
+          <h3><%= p.nombre %></h3>
+          <div class="lc-precio"><%= bs(p.precio) %></div>
+          <span class="lc-ver"><%= t('detalle') %> &rarr;</span>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</section>
 
 <script>
   (function () {
@@ -618,8 +566,8 @@
       io.observe(card);
       card.addEventListener('mousemove', (e) => {
         const r = card.getBoundingClientRect();
-        const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
-        const ry = ((e.clientX - r.left) / r.width - 0.5) * 5;
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -4.5;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 4.5;
         card.style.transform = `translateY(-7px) perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg)`;
       });
       card.addEventListener('mouseleave', () => {

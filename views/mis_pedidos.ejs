@@ -1,367 +1,103 @@
 <%- include('partials/header', { titulo: t('pedidos') }) %>
 <style>
   :root {
-    --lc-surface: #ffffff;
-    --lc-surface-soft: #f5f7fa;
-    --lc-ink: #171a20;
-    --lc-muted: #6e7785;
-    --lc-line: #e6ebf1;
-    --lc-blue: #46789c;
+    --lc-surface: #181d26;
+    --lc-surface-soft: #202734;
+    --lc-ink: #eef2f7;
+    --lc-muted: #9aa5b4;
+    --lc-line: #2c3545;
     --lc-amber: #f5a623;
-    --lc-shadow-sm: 0 6px 18px rgba(17, 24, 39, 0.05);
-    --lc-shadow-md: 0 14px 34px rgba(17, 24, 39, 0.08);
-    --lc-shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
-    --lc-radius-xl: 26px;
-    --lc-radius-lg: 18px;
-    --lc-radius-md: 14px;
+    --lc-shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.28);
     --lc-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .lc-progress {
-    position: sticky;
-    top: 0;
-    height: 3px;
-    width: 0%;
-    background: linear-gradient(90deg, var(--lc-blue), var(--lc-amber));
-    z-index: 40;
-    transition: width 0.12s linear;
-  }
-
-  .lc-head-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
+  .lc-titulo {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--lc-ink);
     margin: 20px 0 18px;
     animation: lcFadeUp 0.45s var(--lc-ease) both;
-  }
-
-  .lc-titulo {
-    font-size: clamp(1.5rem, 2.5vw, 2.05rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: var(--lc-ink);
-    margin: 0;
-  }
-
-  .lc-contador-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: var(--lc-surface);
-    border: 1px solid var(--lc-line);
-    box-shadow: var(--lc-shadow-sm);
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--lc-ink);
-  }
-
-  .lc-pulse-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--lc-amber);
-    box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.7);
-    animation: lcPulse 2.2s infinite;
-  }
-
-  @keyframes lcPulse {
-    0% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.65); }
-    70% { box-shadow: 0 0 0 8px rgba(245, 166, 35, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0); }
-  }
-
-  .lc-resumen-bar {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    padding: 12px;
-    border-radius: var(--lc-radius-lg);
-    background: var(--lc-surface-soft);
-    border: 1px solid var(--lc-line);
-    box-shadow: var(--lc-shadow-sm);
-    margin-bottom: 16px;
-    animation: lcFadeUp 0.5s var(--lc-ease) both;
-  }
-
-  .lc-kpi {
-    background: var(--lc-surface);
-    border: 1px solid #edf1f6;
-    border-radius: 13px;
-    padding: 12px 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    transition: transform 0.28s var(--lc-ease), box-shadow 0.28s var(--lc-ease), border-color 0.25s ease;
-  }
-
-  .lc-kpi:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--lc-shadow-sm);
-    border-color: #c8d5e3;
-  }
-
-  .lc-kpi small {
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--lc-blue);
-  }
-
-  .lc-kpi strong {
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: var(--lc-ink);
-  }
-
-  .lc-filtros-estado {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 16px;
-    animation: lcFadeUp 0.52s var(--lc-ease) both;
-  }
-
-  .lc-filtro-btn {
-    border: 1px solid var(--lc-line);
-    background: var(--lc-surface);
-    color: #46505e;
-    font-family: inherit;
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 7px 14px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: transform 0.22s var(--lc-ease), background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
-  }
-
-  .lc-filtro-btn:hover {
-    transform: translateY(-2px);
-    border-color: #c7d4e2;
-    color: var(--lc-ink);
-    box-shadow: var(--lc-shadow-sm);
-  }
-
-  .lc-filtro-btn.active {
-    background: var(--lc-ink);
-    color: #fff;
-    border-color: var(--lc-ink);
-    box-shadow: 0 8px 18px rgba(23, 26, 32, 0.2);
   }
 
   .lc-vacio {
     background: var(--lc-surface);
     border: 1px solid var(--lc-line);
-    border-radius: var(--lc-radius-xl);
-    padding: 32px 24px;
+    border-radius: 16px;
+    padding: 26px;
     text-align: center;
     color: var(--lc-muted);
-    font-size: 0.94rem;
     font-weight: 600;
-    box-shadow: var(--lc-shadow-md);
-    margin-bottom: 36px;
-    animation: lcShellEnter 0.55s var(--lc-ease) both;
+    margin-bottom: 32px;
+    animation: lcFadeUp 0.5s var(--lc-ease) both;
   }
 
   .lc-tabla-wrap {
-    position: relative;
     background: var(--lc-surface);
     border: 1px solid var(--lc-line);
-    border-radius: var(--lc-radius-xl);
+    border-radius: 18px;
     overflow-x: auto;
-    box-shadow: var(--lc-shadow-md);
-    margin-bottom: 40px;
-    animation: lcShellEnter 0.55s var(--lc-ease) both;
+    box-shadow: var(--lc-shadow-sm);
+    margin-bottom: 36px;
+    animation: lcFadeUp 0.5s var(--lc-ease) both;
   }
 
   .lc-tabla-wrap table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 660px;
+    min-width: 620px;
   }
 
   .lc-tabla-wrap th {
     background: var(--lc-surface-soft);
     color: var(--lc-muted);
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 13px 15px;
+    letter-spacing: 0.03em;
+    padding: 12px 14px;
     text-align: left;
     border-bottom: 1px solid var(--lc-line);
   }
 
   .lc-tabla-wrap td {
-    padding: 13px 15px;
-    border-bottom: 1px solid #edf1f6;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--lc-line);
     font-size: 0.9rem;
     color: var(--lc-ink);
-    vertical-align: middle;
   }
 
-  .lc-tabla-wrap tbody tr:last-child td {
-    border-bottom: none;
+  .lc-tabla-wrap tbody tr {
+    transition: background 0.2s ease;
   }
 
-  .lc-pedido-row {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.42s var(--lc-ease), transform 0.3s var(--lc-ease), background 0.22s ease, box-shadow 0.25s ease;
-  }
-
-  .lc-pedido-row.in-view {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .lc-pedido-row:hover {
-    background: #f7f9fc;
-    transform: translateX(3px);
-  }
-
-  .lc-num-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 3px 9px;
-    border-radius: 8px;
-    background: var(--lc-surface-soft);
-    border: 1px solid var(--lc-line);
-    font-weight: 800;
-    font-size: 0.84rem;
-    color: var(--lc-ink);
-    transition: border-color 0.2s ease, background 0.2s ease;
-  }
-
-  .lc-pedido-row:hover .lc-num-badge {
-    border-color: var(--lc-blue);
-    background: rgba(70, 120, 156, 0.08);
+  .lc-tabla-wrap tbody tr:hover {
+    background: #1f2633;
   }
 
   .lc-estado {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 11px;
+    display: inline-block;
+    padding: 4px 10px;
     border-radius: 999px;
     font-size: 0.76rem;
     font-weight: 700;
     background: rgba(245, 166, 35, 0.16);
-    color: #9a5b00;
-    border: 1px solid rgba(245, 166, 35, 0.25);
-    transition: transform 0.2s var(--lc-ease);
-  }
-
-  .lc-estado::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--lc-amber);
-  }
-
-  .lc-pedido-row:hover .lc-estado {
-    transform: scale(1.03);
-  }
-
-  .lc-seg-chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 10px;
-    border-radius: 8px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    background: var(--lc-surface-soft);
-    color: #36404e;
-    border: 1px solid #e6ebf1;
-  }
-
-  .lc-sin-filtro {
-    display: none;
-    padding: 24px 18px;
-    text-align: center;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--lc-muted);
-  }
-
-  .lc-sin-filtro.visible {
-    display: block;
-    animation: lcFadeUp 0.3s var(--lc-ease) both;
-  }
-
-  @keyframes lcShellEnter {
-    from {
-      opacity: 0;
-      transform: translateY(15px) scale(0.99);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+    color: var(--lc-amber);
   }
 
   @keyframes lcFadeUp {
     from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: translateY(0); }
   }
-
-  @media (max-width: 720px) {
-    .lc-resumen-bar { grid-template-columns: 1fr; }
-    .lc-tabla-wrap, .lc-vacio { border-radius: 18px; }
-  }
 </style>
 
-<div class="lc-progress" id="lcProgress"></div>
-
-<div class="lc-head-row">
-  <h1 class="lc-titulo"><%= t('pedidos') %></h1>
-  <span class="lc-contador-pill">
-    <span class="lc-pulse-dot"></span>
-    <span><%= (pedidos || []).length %></span>
-  </span>
-</div>
+<h1 class="lc-titulo"><%= t('pedidos') %></h1>
 
 <% if (!pedidos.length) { %>
   <p class="lc-vacio">Aún no tienes pedidos.</p>
 <% } else { %>
-  <%
-    const totalPedidos = pedidos.length;
-    const sumaTotal = pedidos.reduce((acc, item) => acc + (Number(item.total) || 0), 0);
-    const estadosUnicos = [...new Set(pedidos.map(item => String(item.estado || '').trim()).filter(Boolean))];
-  %>
-
-  <div class="lc-resumen-bar" aria-label="Resumen de pedidos">
-    <div class="lc-kpi">
-      <small><%= t('pedidos') %></small>
-      <strong><%= totalPedidos %></strong>
-    </div>
-    <div class="lc-kpi">
-      <small><%= t('total') %></small>
-      <strong><%= bs(sumaTotal) %></strong>
-    </div>
-    <div class="lc-kpi">
-      <small>Estado</small>
-      <strong><%= estadosUnicos.length ? estadosUnicos.join(' · ') : '-' %></strong>
-    </div>
-  </div>
-
-  <% if (estadosUnicos.length > 1) { %>
-    <div class="lc-filtros-estado" id="lcFiltrosEstado" role="group" aria-label="Filtrar por estado">
-      <button type="button" class="lc-filtro-btn active" data-estado="all"><%= t('todas') %></button>
-      <% estadosUnicos.forEach(est => { %>
-        <button type="button" class="lc-filtro-btn" data-estado="<%= est %>"><%= est %></button>
-      <% }) %>
-    </div>
-  <% } %>
-
   <div class="lc-tabla-wrap">
-    <table id="lcTablaPedidos">
+    <table>
       <thead>
         <tr>
           <th>N°</th>
@@ -373,75 +109,18 @@
         </tr>
       </thead>
       <tbody>
-        <% pedidos.forEach((p, idx) => { %>
-          <tr class="lc-pedido-row" data-estado="<%= String(p.estado || '').trim() %>" style="transition-delay:<%= Math.min(idx * 55, 320) %>ms">
-            <td><span class="lc-num-badge">#<%= p.id_pedido %></span></td>
+        <% pedidos.forEach(p => { %>
+          <tr>
+            <td><strong>#<%= p.id_pedido %></strong></td>
             <td><%= new Date(p.fecha).toLocaleDateString(lang === 'en' ? 'en-US' : 'es-BO') %></td>
             <td><span class="lc-estado"><%= p.estado %></span></td>
             <td><%= p.metodo_pago %></td>
             <td><strong><%= bs(p.total) %></strong></td>
-            <td>
-              <% if (p.cod_seguimiento) { %>
-                <span class="lc-seg-chip"><%= p.cod_seguimiento %> (<%= p.estado_envio %>)</span>
-              <% } else { %>
-                -
-              <% } %>
-            </td>
+            <td><%= p.cod_seguimiento ? p.cod_seguimiento + ' (' + p.estado_envio + ')' : '-' %></td>
           </tr>
         <% }) %>
       </tbody>
     </table>
-    <div class="lc-sin-filtro" id="lcSinFiltro"><%= t('sin_resultados') %></div>
   </div>
 <% } %>
-
-<script>
-  (function () {
-    const rows = document.querySelectorAll('.lc-pedido-row');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-
-    rows.forEach((row) => io.observe(row));
-
-    const filterButtons = document.querySelectorAll('#lcFiltrosEstado .lc-filtro-btn');
-    const emptyFilterMsg = document.getElementById('lcSinFiltro');
-
-    if (filterButtons.length && rows.length) {
-      filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const targetEstado = btn.dataset.estado;
-          filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
-
-          let visibles = 0;
-          rows.forEach((row) => {
-            const match = targetEstado === 'all' || row.dataset.estado === targetEstado;
-            row.style.display = match ? '' : 'none';
-            if (match) {
-              visibles += 1;
-              row.classList.add('in-view');
-            }
-          });
-
-          if (emptyFilterMsg) {
-            emptyFilterMsg.classList.toggle('visible', visibles === 0);
-          }
-        });
-      });
-    }
-
-    window.addEventListener('scroll', () => {
-      const bar = document.getElementById('lcProgress');
-      if (!bar) return;
-      const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
-    }, { passive: true });
-  })();
-</script>
 <%- include('partials/footer') %>
