@@ -1,99 +1,233 @@
 <%- include('partials/header', { titulo: p.nombre }) %>
 <style>
   :root {
+    --lc-surface: #ffffff;
+    --lc-surface-soft: #f5f7fa;
     --lc-ink: #171a20;
     --lc-muted: #6e7785;
     --lc-line: #e6ebf1;
-    --lc-surface-soft: #f5f7fa;
     --lc-blue: #46789c;
     --lc-amber: #f5a623;
     --lc-shadow-sm: 0 6px 18px rgba(17, 24, 39, 0.05);
     --lc-shadow-md: 0 14px 34px rgba(17, 24, 39, 0.08);
+    --lc-shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+    --lc-radius-xl: 26px;
+    --lc-radius-lg: 18px;
+    --lc-radius-md: 14px;
     --lc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lc-progress {
+    position: sticky;
+    top: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--lc-blue), var(--lc-amber));
+    z-index: 40;
+    transition: width 0.12s linear;
   }
 
   .lc-migas {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    align-items: center;
+    gap: 8px;
     font-size: 0.84rem;
+    font-weight: 500;
     color: var(--lc-muted);
     margin: 18px 0 16px;
-    animation: lcFadeIn 0.45s var(--lc-ease) both;
+    animation: lcFadeUp 0.45s var(--lc-ease) both;
   }
 
   .lc-migas a {
     color: var(--lc-ink);
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
-    transition: color 0.2s ease;
+    padding: 3px 6px;
+    border-radius: 7px;
+    transition: color 0.2s ease, background 0.2s ease, transform 0.2s var(--lc-ease);
   }
 
   .lc-migas a:hover {
     color: var(--lc-blue);
+    background: rgba(70, 120, 156, 0.08);
+    transform: translateY(-1px);
   }
 
   .lc-detalle {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 28px;
-    background: #fff;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 30px;
+    background: var(--lc-surface);
     border: 1px solid var(--lc-line);
-    border-radius: 22px;
-    padding: 24px;
+    border-radius: var(--lc-radius-xl);
+    padding: 26px;
     box-shadow: var(--lc-shadow-md);
-    margin-bottom: 36px;
-    animation: lcFadeIn 0.55s var(--lc-ease) both;
+    margin-bottom: 40px;
+    overflow: hidden;
+    animation: lcShellEnter 0.58s var(--lc-ease) both;
+  }
+
+  @keyframes lcShellEnter {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .lc-galeria-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .lc-galeria {
     position: relative;
-    border-radius: 16px;
+    border-radius: var(--lc-radius-lg);
     overflow: hidden;
-    background: var(--lc-surface-soft);
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.8), transparent 60%),
+      var(--lc-surface-soft);
     border: 1px solid #edf1f6;
     aspect-ratio: 4 / 3;
+    cursor: zoom-in;
+    box-shadow: var(--lc-shadow-sm);
   }
 
   .lc-galeria img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.65s var(--lc-ease);
+    transform-origin: center center;
+    transition: transform 0.55s var(--lc-ease), opacity 0.25s ease;
   }
 
-  .lc-galeria:hover img {
+  .lc-galeria.is-zoomed {
+    cursor: zoom-out;
+  }
+
+  .lc-galeria.is-zoomed img {
+    transform: scale(1.45);
+  }
+
+  .lc-galeria:not(.is-zoomed):hover img {
     transform: scale(1.05);
+  }
+
+  .lc-galeria::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 22%, rgba(255, 255, 255, 0.34) 50%, transparent 78%);
+    transform: translateX(-125%);
+    transition: transform 0.8s var(--lc-ease);
+    pointer-events: none;
+  }
+
+  .lc-galeria:hover::after {
+    transform: translateX(125%);
+  }
+
+  .lc-galeria-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--lc-surface-soft);
+    border: 1px solid #edf1f6;
+    font-size: 0.78rem;
+    color: var(--lc-muted);
+    font-weight: 600;
+  }
+
+  .lc-zoom-btn {
+    border: 1px solid var(--lc-line);
+    background: #fff;
+    color: var(--lc-ink);
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.22s var(--lc-ease), border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .lc-zoom-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--lc-blue);
+    box-shadow: var(--lc-shadow-sm);
   }
 
   .lc-datos {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    animation: lcFadeUp 0.65s var(--lc-ease) both;
   }
 
   .lc-etq {
     align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     font-size: 0.74rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    padding: 4px 10px;
-    border-radius: 8px;
+    padding: 5px 11px;
+    border-radius: 999px;
     background: rgba(245, 166, 35, 0.16);
     color: #9a5b00;
+    border: 1px solid rgba(245, 166, 35, 0.28);
+  }
+
+  .lc-etq-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--lc-amber);
+    box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.7);
+    animation: lcPulse 2.2s infinite;
+  }
+
+  @keyframes lcPulse {
+    0% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0.65); }
+    70% { box-shadow: 0 0 0 8px rgba(245, 166, 35, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0); }
   }
 
   .lc-datos h1 {
-    font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+    font-size: clamp(1.5rem, 2.5vw, 2.05rem);
     font-weight: 800;
-    letter-spacing: -0.025em;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
     color: var(--lc-ink);
   }
 
+  .lc-precio-caja {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: var(--lc-surface-soft);
+    border: 1px solid #edf1f6;
+  }
+
   .lc-precio-grande {
-    font-size: 1.45rem;
+    font-size: 1.5rem;
     font-weight: 800;
+    letter-spacing: -0.02em;
     color: var(--lc-ink);
   }
 
@@ -103,31 +237,52 @@
     color: var(--lc-muted);
   }
 
+  .lc-stock-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(70, 120, 156, 0.12);
+    color: var(--lc-blue);
+  }
+
+  .lc-stock-pill.agotado {
+    background: rgba(201, 59, 43, 0.12);
+    color: #c93b2b;
+  }
+
   .lc-datos p {
     font-size: 0.92rem;
-    line-height: 1.58;
+    line-height: 1.6;
     color: #46505e;
   }
 
   .lc-ficha {
     width: 100%;
     border-collapse: collapse;
-    margin: 4px 0 8px;
+    margin: 4px 0 6px;
     border: 1px solid var(--lc-line);
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.02);
   }
 
   .lc-ficha th,
   .lc-ficha td {
-    padding: 9px 12px;
+    padding: 10px 13px;
     font-size: 0.85rem;
     text-align: left;
     border-bottom: 1px solid #edf1f6;
+    transition: background 0.2s ease;
+  }
+
+  .lc-ficha tr:hover th,
+  .lc-ficha tr:hover td {
+    background: #fafbfd;
   }
 
   .lc-ficha th {
-    width: 34%;
+    width: 35%;
     background: var(--lc-surface-soft);
     color: var(--lc-muted);
     font-weight: 700;
@@ -146,6 +301,7 @@
   .lc-nota {
     font-size: 0.84rem;
     color: var(--lc-muted);
+    line-height: 1.45;
   }
 
   .lc-fila {
@@ -153,26 +309,71 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    margin-top: 6px;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #eef2f6;
+  }
+
+  .lc-cant-wrap {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--lc-line);
+    border-radius: 10px;
+    background: var(--lc-surface-soft);
+    overflow: hidden;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .lc-cant-wrap:focus-within {
+    border-color: var(--lc-blue);
+    box-shadow: 0 0 0 3px rgba(70, 120, 156, 0.14);
+    background: #fff;
+  }
+
+  .lc-cant-btn {
+    width: 34px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: var(--lc-ink);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+
+  .lc-cant-btn:hover {
+    background: #e8eef5;
+    color: var(--lc-blue);
   }
 
   .lc-fila input[type="number"] {
-    width: 84px;
+    width: 64px;
     height: 40px;
-    padding: 0 10px;
-    border-radius: 10px;
-    border: 1px solid var(--lc-line);
-    background: var(--lc-surface-soft);
+    padding: 0 6px;
+    border: none;
+    background: transparent;
+    text-align: center;
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: 700;
     color: var(--lc-ink);
+    outline: none;
+    -moz-appearance: textfield;
+  }
+
+  .lc-fila input[type="number"]::-webkit-outer-spin-button,
+  .lc-fila input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
   }
 
   .lc-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 7px;
     height: 40px;
     padding: 0 18px;
     border: none;
@@ -190,7 +391,11 @@
   .lc-btn:hover {
     background: #272d38;
     transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(23, 26, 32, 0.18);
+    box-shadow: 0 10px 22px rgba(23, 26, 32, 0.2);
+  }
+
+  .lc-btn:active {
+    transform: translateY(0) scale(0.98);
   }
 
   .lc-btn.claro {
@@ -205,22 +410,37 @@
     box-shadow: var(--lc-shadow-sm);
   }
 
-  .lc-rel-titulo {
-    font-size: 1.2rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+  .lc-rel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     margin-bottom: 16px;
+    animation: lcFadeUp 0.55s var(--lc-ease) both;
+  }
+
+  .lc-rel-titulo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
     color: var(--lc-ink);
+  }
+
+  .lc-rel-sub {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--lc-muted);
   }
 
   .lc-grilla {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
-    margin-bottom: 36px;
+    margin-bottom: 40px;
   }
 
   .lc-tarjeta {
+    position: relative;
     background: #fff;
     border: 1px solid #eaedf2;
     border-radius: 16px;
@@ -230,16 +450,25 @@
     display: flex;
     flex-direction: column;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
-    transition: transform 0.35s var(--lc-ease), box-shadow 0.35s var(--lc-ease), border-color 0.28s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.45s var(--lc-ease), transform 0.36s var(--lc-ease), box-shadow 0.36s var(--lc-ease), border-color 0.28s ease;
+    will-change: transform;
+  }
+
+  .lc-tarjeta.in-view {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .lc-tarjeta:hover {
-    transform: translateY(-6px);
+    transform: translateY(-7px);
     box-shadow: var(--lc-shadow-md);
     border-color: #d6e0eb;
   }
 
   .lc-foto {
+    position: relative;
     aspect-ratio: 4 / 3;
     border-radius: 12px;
     overflow: hidden;
@@ -251,56 +480,119 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s var(--lc-ease);
+    transition: transform 0.65s var(--lc-ease);
   }
 
   .lc-tarjeta:hover .lc-foto img {
-    transform: scale(1.07);
+    transform: scale(1.08);
+  }
+
+  .lc-foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 22%, rgba(255, 255, 255, 0.32) 50%, transparent 78%);
+    transform: translateX(-125%);
+    transition: transform 0.75s var(--lc-ease);
+    pointer-events: none;
+  }
+
+  .lc-tarjeta:hover .lc-foto::after {
+    transform: translateX(125%);
+  }
+
+  .lc-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
   }
 
   .lc-info h3 {
     font-size: 0.9rem;
     font-weight: 700;
     color: var(--lc-ink);
-    margin-bottom: 4px;
+    line-height: 1.3;
   }
 
   .lc-precio {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     font-weight: 800;
     color: var(--lc-ink);
   }
 
-  @keyframes lcFadeIn {
+  .lc-ver-mas {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid #f1f4f8;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--lc-blue);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .lc-ver-mas span {
+    transition: transform 0.25s var(--lc-ease);
+  }
+
+  .lc-tarjeta:hover .lc-ver-mas span {
+    transform: translateX(4px);
+  }
+
+  @keyframes lcFadeUp {
     from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
   @media (max-width: 900px) {
-    .lc-detalle { grid-template-columns: 1fr; }
+    .lc-detalle { grid-template-columns: 1fr; padding: 20px; border-radius: 20px; }
     .lc-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   @media (max-width: 560px) {
     .lc-grilla { grid-template-columns: 1fr; }
+    .lc-rel-head { flex-direction: column; align-items: flex-start; }
   }
 </style>
 
+<div class="lc-progress" id="lcProgress"></div>
+
 <p class="lc-migas">
-  <a href="/tienda"><%= t('catalogo') %></a> /
-  <a href="/tienda?cat=<%= encodeURIComponent(p.categoria || '') %>"><%= p.categoria %></a> /
+  <a href="/tienda"><%= t('catalogo') %></a>
+  <span>/</span>
+  <a href="/tienda?cat=<%= encodeURIComponent(p.categoria || '') %>"><%= p.categoria %></a>
+  <span>/</span>
   <span><%= p.nombre %></span>
 </p>
 
 <section class="lc-detalle">
-  <div class="lc-galeria">
-    <img src="<%= img(p.imagen) %>" alt="<%= p.nombre %>" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'">
+  <div class="lc-galeria-col">
+    <div class="lc-galeria" id="lcGaleria">
+      <img id="lcMainImg" src="<%= img(p.imagen) %>" alt="<%= p.nombre %>" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'">
+    </div>
+    <div class="lc-galeria-barra">
+      <span id="lcZoomHint">Pasa el cursor o haz clic para acercar</span>
+      <button type="button" class="lc-zoom-btn" id="lcZoomToggle">Zoom</button>
+    </div>
   </div>
 
   <div class="lc-datos">
-    <small class="lc-etq"><%= p.categoria %></small>
+    <small class="lc-etq">
+      <span class="lc-etq-dot"></span>
+      <span><%= p.categoria %></span>
+    </small>
+
     <h1><%= p.nombre %></h1>
-    <div class="lc-precio-grande"><%= bs(p.precio) %> <small>c/u</small></div>
+
+    <div class="lc-precio-caja">
+      <div class="lc-precio-grande"><%= bs(p.precio) %> <small>c/u</small></div>
+      <span class="lc-stock-pill <%= p.stock <= 0 ? 'agotado' : '' %>">
+        <%= p.stock > 0 ? p.stock + ' ' + t('unidades') : t('agotado') %>
+      </span>
+    </div>
+
     <p><%= p.descripcion %></p>
 
     <table class="lc-ficha">
@@ -315,9 +607,14 @@
 
     <% if (usuario && usuario.rol === 'usuario') { %>
       <% if (p.stock > 0) { %>
+        <% const cantInicial = Math.min(Number(cfg.minimo_mayor) || 1, Number(p.stock)); %>
         <form method="post" action="/carrito/agregar" class="lc-fila">
           <input type="hidden" name="id_producto" value="<%= p.id_producto %>">
-          <input type="number" name="cantidad" min="1" max="<%= p.stock %>" value="<%= cfg.minimo_mayor %>">
+          <div class="lc-cant-wrap">
+            <button type="button" class="lc-cant-btn" id="lcDecBtn" aria-label="Disminuir cantidad">&minus;</button>
+            <input type="number" id="lcCantInput" name="cantidad" min="1" max="<%= p.stock %>" value="<%= cantInicial %>">
+            <button type="button" class="lc-cant-btn" id="lcIncBtn" aria-label="Aumentar cantidad">&plus;</button>
+          </div>
           <button type="submit" class="lc-btn"><%= t('agregar') %></button>
           <button type="submit" class="lc-btn claro" formmethod="get" formaction="/pago" name="directo" value="1"><%= t('comprar') %></button>
         </form>
@@ -334,19 +631,121 @@
 
 <% const relConImg = (relacionados || []).filter(r => r && r.imagen && String(r.imagen).trim() !== ''); %>
 <% if (relConImg.length) { %>
-  <h2 class="lc-rel-titulo"><%= t('relacionados') %></h2>
+  <div class="lc-rel-head">
+    <h2 class="lc-rel-titulo"><%= t('relacionados') %></h2>
+    <span class="lc-rel-sub"><%= relConImg.length %></span>
+  </div>
   <div class="lc-grilla">
-    <% relConImg.forEach(r => { %>
-      <a class="lc-tarjeta" href="/producto/<%= r.id_producto %>">
+    <% relConImg.forEach((r, idx) => { %>
+      <a class="lc-tarjeta" href="/producto/<%= r.id_producto %>" style="transition-delay:<%= Math.min(idx * 55, 320) %>ms">
         <div class="lc-foto">
           <img src="<%= img(r.imagen) %>" alt="<%= r.nombre %>" loading="lazy" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'">
         </div>
         <div class="lc-info">
           <h3><%= r.nombre %></h3>
           <div class="lc-precio"><%= bs(r.precio) %></div>
+          <span class="lc-ver-mas"><%= t('detalle') %> <span>&rarr;</span></span>
         </div>
       </a>
     <% }) %>
   </div>
 <% } %>
+
+<script>
+  (function () {
+    const galeria = document.getElementById('lcGaleria');
+    const mainImg = document.getElementById('lcMainImg');
+    const zoomBtn = document.getElementById('lcZoomToggle');
+    const zoomHint = document.getElementById('lcZoomHint');
+
+    if (galeria && mainImg) {
+      const setZoom = (zoomed) => {
+        galeria.classList.toggle('is-zoomed', zoomed);
+        if (zoomBtn) zoomBtn.textContent = zoomed ? 'Restablecer' : 'Zoom';
+        if (zoomHint) zoomHint.textContent = zoomed ? 'Modo lupa activo — haz clic para salir' : 'Pasa el cursor o haz clic para acercar';
+      };
+
+      galeria.addEventListener('click', (e) => {
+        if (e.target === zoomBtn) return;
+        setZoom(!galeria.classList.contains('is-zoomed'));
+      });
+
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', () => {
+          setZoom(!galeria.classList.contains('is-zoomed'));
+        });
+      }
+
+      galeria.addEventListener('mousemove', (e) => {
+        if (!galeria.classList.contains('is-zoomed')) return;
+        const r = galeria.getBoundingClientRect();
+        const px = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+        const py = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+        mainImg.style.transformOrigin = `${px}% ${py}%`;
+      });
+
+      galeria.addEventListener('mouseleave', () => {
+        if (galeria.classList.contains('is-zoomed')) {
+          setZoom(false);
+          mainImg.style.transformOrigin = 'center center';
+        }
+      });
+    }
+
+    const cantInput = document.getElementById('lcCantInput');
+    const decBtn = document.getElementById('lcDecBtn');
+    const incBtn = document.getElementById('lcIncBtn');
+
+    if (cantInput) {
+      const minVal = Number(cantInput.min) || 1;
+      const maxVal = Number(cantInput.max) || Infinity;
+      const clamp = (val) => Math.max(minVal, Math.min(maxVal, Number.isFinite(val) ? Math.floor(val) : minVal));
+
+      if (decBtn) {
+        decBtn.addEventListener('click', () => {
+          cantInput.value = clamp(Number(cantInput.value) - 1);
+        });
+      }
+      if (incBtn) {
+        incBtn.addEventListener('click', () => {
+          cantInput.value = clamp(Number(cantInput.value) + 1);
+        });
+      }
+      cantInput.addEventListener('change', () => {
+        cantInput.value = clamp(Number(cantInput.value));
+      });
+    }
+
+    const cards = document.querySelectorAll('.lc-tarjeta');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    cards.forEach((card) => {
+      io.observe(card);
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 5;
+        card.style.transform = `translateY(-7px) perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('lcProgress');
+      if (!bar) return;
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
+    }, { passive: true });
+  })();
+</script>
 <%- include('partials/footer') %>
