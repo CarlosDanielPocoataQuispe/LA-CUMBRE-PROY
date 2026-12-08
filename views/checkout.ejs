@@ -1,21 +1,219 @@
 <%- include('partials/header', { titulo: t('confirmar') }) %>
-<h1><%= t('confirmar') %></h1>
-<% if (!items.length) { %><section class="panel centro"><p><%= t('vacio') %></p><a class="btn" href="/tienda"><%= t('volver') %></a></section>
+<style>
+  :root {
+    --lc-ink: #171a20;
+    --lc-muted: #6e7785;
+    --lc-line: #e6ebf1;
+    --lc-surface-soft: #f5f7fa;
+    --lc-blue: #46789c;
+    --lc-shadow-sm: 0 6px 18px rgba(17, 24, 39, 0.05);
+    --lc-shadow-md: 0 14px 34px rgba(17, 24, 39, 0.08);
+    --lc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lc-titulo {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--lc-ink);
+    margin: 20px 0 18px;
+    animation: lcFadeUp 0.45s var(--lc-ease) both;
+  }
+
+  .lc-panel {
+    background: #fff;
+    border: 1px solid var(--lc-line);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: var(--lc-shadow-sm);
+  }
+
+  .lc-panel.centro {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .lc-dos {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 22px;
+    margin-bottom: 36px;
+    animation: lcFadeUp 0.5s var(--lc-ease) both;
+  }
+
+  .lc-tabla-wrap {
+    background: #fff;
+    border: 1px solid var(--lc-line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--lc-shadow-sm);
+    overflow-x: auto;
+  }
+
+  .lc-tabla-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .lc-tabla-wrap th,
+  .lc-tabla-wrap td {
+    padding: 11px 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf1f6;
+    font-size: 0.9rem;
+  }
+
+  .lc-tabla-wrap th {
+    background: var(--lc-surface-soft);
+    color: var(--lc-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .lc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: var(--lc-shadow-md);
+  }
+
+  .lc-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--lc-ink);
+  }
+
+  .lc-form select,
+  .lc-form textarea {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--lc-line);
+    background: var(--lc-surface-soft);
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--lc-ink);
+    outline: none;
+    transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .lc-form select {
+    height: 40px;
+    padding: 0 12px;
+  }
+
+  .lc-form textarea {
+    padding: 10px 12px;
+    resize: vertical;
+  }
+
+  .lc-form select:focus,
+  .lc-form textarea:focus {
+    background: #fff;
+    border-color: var(--lc-blue);
+    box-shadow: 0 0 0 3px rgba(70, 120, 156, 0.14);
+  }
+
+  .lc-nota {
+    font-size: 0.83rem;
+    color: var(--lc-muted);
+    margin-top: 10px;
+  }
+
+  .lc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 10px;
+    background: var(--lc-ink);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.24s var(--lc-ease), box-shadow 0.24s var(--lc-ease), background 0.2s ease;
+  }
+
+  .lc-btn:hover {
+    background: #272d38;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(23, 26, 32, 0.18);
+  }
+
+  @keyframes lcFadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 860px) {
+    .lc-dos { grid-template-columns: 1fr; }
+  }
+</style>
+
+<h1 class="lc-titulo"><%= t('confirmar') %></h1>
+
+<% if (!items.length) { %>
+  <section class="lc-panel centro">
+    <p><%= t('vacio') %></p>
+    <a class="lc-btn" href="/tienda"><%= t('volver') %></a>
+  </section>
 <% } else { %>
-<div class="dos">
-  <div class="tabla-wrap"><table><tr><th><%= t('descripcion') %></th><th><%= t('cantidad') %></th><th><%= t('subtotal') %></th></tr>
-  <% items.forEach(i => { %><tr><td><%= i.nombre %></td><td><%= i.cantidad %></td><td><%= bs(i.cantidad * i.precio) %></td></tr><% }) %>
-  <tr><th colspan="2"><%= t('total') %></th><th><%= bs(total) %></th></tr></table>
-  <p class="nota"><%= t('minimo', min) %></p></div>
-  <form method="post" action="/pago" class="form panel">
-    <% if (directo) { %><input type="hidden" name="directo" value="1"><input type="hidden" name="id_producto" value="<%= idp %>"><input type="hidden" name="cantidad" value="<%= items[0].cantidad %>"><% } %>
-    <label><%= t('pago') %>
-      <select name="metodo"><option>QR</option><option>Transferencia bancaria</option><option>Efectivo contra entrega</option></select></label>
-    <label><%= t('direccion') %> (departamento / país)
-      <textarea name="direccion" rows="3" required><%= u.ciudad || '' %>, <%= u.pais || '' %></textarea></label>
-    <p class="nota">El pago es simulado en este proyecto académico: el pedido queda registrado para su confirmación.</p>
-    <button class="btn"><%= t('confirmar') %></button>
-  </form>
-</div>
+  <div class="lc-dos">
+    <div class="lc-tabla-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><%= t('descripcion') %></th>
+            <th><%= t('cantidad') %></th>
+            <th><%= t('subtotal') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% items.forEach(i => { %>
+            <tr>
+              <td><%= i.nombre %></td>
+              <td><%= i.cantidad %></td>
+              <td><%= bs(i.cantidad * i.precio) %></td>
+            </tr>
+          <% }) %>
+          <tr>
+            <th colspan="2"><%= t('total') %></th>
+            <th><%= bs(total) %></th>
+          </tr>
+        </tbody>
+      </table>
+      <p class="lc-nota"><%= t('minimo', min) %></p>
+    </div>
+
+    <form method="post" action="/pago" class="lc-panel lc-form">
+      <% if (directo) { %>
+        <input type="hidden" name="directo" value="1">
+        <input type="hidden" name="id_producto" value="<%= idp %>">
+        <input type="hidden" name="cantidad" value="<%= items[0].cantidad %>">
+      <% } %>
+      <label><%= t('pago') %>
+        <select name="metodo">
+          <option value="QR">QR</option>
+          <option value="Transferencia bancaria">Transferencia bancaria</option>
+          <option value="Efectivo contra entrega">Efectivo contra entrega</option>
+        </select>
+      </label>
+      <label><%= t('direccion') %> (departamento / país)
+        <textarea name="direccion" rows="3" required><%= u.ciudad || '' %>, <%= u.pais || '' %></textarea>
+      </label>
+      <p class="lc-nota">El pago es simulado en este proyecto académico: el pedido queda registrado para su confirmación.</p>
+      <button type="submit" class="lc-btn"><%= t('confirmar') %></button>
+    </form>
+  </div>
 <% } %>
 <%- include('partials/footer') %>

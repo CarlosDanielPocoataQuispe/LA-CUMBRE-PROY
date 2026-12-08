@@ -1,16 +1,251 @@
 <%- include('partials/header', { titulo: t('carrito') }) %>
-<h1><%= t('carrito') %></h1>
-<% if (!items.length) { %><section class="panel centro"><p><%= t('vacio') %></p><a class="btn" href="/tienda"><%= t('ver_todo') %></a></section>
+<style>
+  :root {
+    --lc-ink: #171a20;
+    --lc-muted: #6e7785;
+    --lc-line: #e6ebf1;
+    --lc-surface-soft: #f5f7fa;
+    --lc-blue: #46789c;
+    --lc-shadow-sm: 0 6px 18px rgba(17, 24, 39, 0.05);
+    --lc-shadow-md: 0 14px 34px rgba(17, 24, 39, 0.08);
+    --lc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lc-titulo {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--lc-ink);
+    margin: 20px 0 18px;
+    animation: lcFadeUp 0.45s var(--lc-ease) both;
+  }
+
+  .lc-panel {
+    background: #fff;
+    border: 1px solid var(--lc-line);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: var(--lc-shadow-sm);
+    animation: lcFadeUp 0.5s var(--lc-ease) both;
+  }
+
+  .lc-panel.centro {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .lc-tabla-wrap {
+    background: #fff;
+    border: 1px solid var(--lc-line);
+    border-radius: 18px;
+    overflow-x: auto;
+    box-shadow: var(--lc-shadow-sm);
+    animation: lcFadeUp 0.5s var(--lc-ease) both;
+  }
+
+  .lc-tabla-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+  }
+
+  .lc-tabla-wrap th {
+    background: var(--lc-surface-soft);
+    color: var(--lc-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--lc-line);
+  }
+
+  .lc-tabla-wrap td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #edf1f6;
+    font-size: 0.9rem;
+    color: var(--lc-ink);
+    vertical-align: middle;
+  }
+
+  .lc-tabla-wrap tr {
+    transition: background 0.2s ease;
+  }
+
+  .lc-tabla-wrap tbody tr:hover {
+    background: #fafbfd;
+  }
+
+  .lc-mini {
+    width: 58px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid var(--lc-line);
+    background: var(--lc-surface-soft);
+    display: block;
+  }
+
+  .lc-tabla-wrap td a {
+    color: var(--lc-ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .lc-tabla-wrap td a:hover {
+    color: var(--lc-blue);
+  }
+
+  .lc-fila {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lc-fila input[type="number"] {
+    width: 72px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 8px;
+    border: 1px solid var(--lc-line);
+    background: var(--lc-surface-soft);
+    font-family: inherit;
+    font-weight: 700;
+    color: var(--lc-ink);
+  }
+
+  .lc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 10px;
+    background: var(--lc-ink);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.24s var(--lc-ease), box-shadow 0.24s var(--lc-ease), background 0.2s ease;
+  }
+
+  .lc-btn:hover {
+    background: #272d38;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(23, 26, 32, 0.18);
+  }
+
+  .lc-btn.claro {
+    background: #fff;
+    color: var(--lc-ink);
+    border: 1px solid var(--lc-line);
+  }
+
+  .lc-btn.claro:hover {
+    background: var(--lc-surface-soft);
+    border-color: #cbd7e4;
+    box-shadow: var(--lc-shadow-sm);
+  }
+
+  .lc-btn.peq {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 0.8rem;
+  }
+
+  .lc-resumen {
+    margin-top: 18px;
+    margin-bottom: 36px;
+    background: #fff;
+    border: 1px solid var(--lc-line);
+    border-radius: 18px;
+    padding: 20px 24px;
+    box-shadow: var(--lc-shadow-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    animation: lcFadeUp 0.6s var(--lc-ease) both;
+  }
+
+  .lc-nota {
+    font-size: 0.85rem;
+    color: var(--lc-muted);
+  }
+
+  .lc-precio-grande {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--lc-ink);
+  }
+
+  @keyframes lcFadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<h1 class="lc-titulo"><%= t('carrito') %></h1>
+
+<% if (!items.length) { %>
+  <section class="lc-panel centro">
+    <p><%= t('vacio') %></p>
+    <a class="lc-btn" href="/tienda"><%= t('ver_todo') %></a>
+  </section>
 <% } else { %>
-<div class="tabla-wrap"><table>
-<tr><th></th><th><%= t('descripcion') %></th><th><%= t('precio') %></th><th><%= t('cantidad') %></th><th><%= t('subtotal') %></th><th></th></tr>
-<% items.forEach(i => { %><tr>
-  <td><img class="mini" src="<%= img(i.imagen) %>" alt="" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'"></td>
-  <td><a href="/producto/<%= i.id_producto %>"><%= i.nombre %></a></td><td><%= bs(i.precio) %></td>
-  <td><form method="post" action="/carrito/cantidad" class="fila"><input type="hidden" name="id_producto" value="<%= i.id_producto %>"><input type="number" name="cantidad" min="1" value="<%= i.cantidad %>"><button class="btn claro peq"><%= t('actualizar') %></button></form></td>
-  <td><%= bs(i.cantidad * i.precio) %></td>
-  <td><form method="post" action="/carrito/quitar"><input type="hidden" name="id_producto" value="<%= i.id_producto %>"><button class="btn claro peq"><%= t('quitar') %></button></form></td></tr>
-<% }) %></table></div>
-<div class="resumen"><p class="nota"><%= t('minimo', min) %></p><div class="precio grande"><%= t('total') %>: <%= bs(total) %></div><a class="btn" href="/pago"><%= t('pagar') %></a></div>
+  <div class="lc-tabla-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th><%= t('descripcion') %></th>
+          <th><%= t('precio') %></th>
+          <th><%= t('cantidad') %></th>
+          <th><%= t('subtotal') %></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% items.forEach(i => { %>
+          <tr>
+            <td>
+              <img class="lc-mini" src="<%= img(i.imagen) %>" alt="<%= i.nombre %>" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'">
+            </td>
+            <td><a href="/producto/<%= i.id_producto %>"><%= i.nombre %></a></td>
+            <td><%= bs(i.precio) %></td>
+            <td>
+              <form method="post" action="/carrito/cantidad" class="lc-fila">
+                <input type="hidden" name="id_producto" value="<%= i.id_producto %>">
+                <input type="number" name="cantidad" min="1" value="<%= i.cantidad %>">
+                <button type="submit" class="lc-btn claro peq"><%= t('actualizar') %></button>
+              </form>
+            </td>
+            <td><strong><%= bs(i.cantidad * i.precio) %></strong></td>
+            <td>
+              <form method="post" action="/carrito/quitar">
+                <input type="hidden" name="id_producto" value="<%= i.id_producto %>">
+                <button type="submit" class="lc-btn claro peq"><%= t('quitar') %></button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lc-resumen">
+    <p class="lc-nota"><%= t('minimo', min) %></p>
+    <div class="lc-precio-grande"><%= t('total') %>: <%= bs(total) %></div>
+    <a class="lc-btn" href="/pago"><%= t('pagar') %></a>
+  </div>
 <% } %>
 <%- include('partials/footer') %>

@@ -1,36 +1,352 @@
 <%- include('partials/header', { titulo: p.nombre }) %>
-<p class="migas"><a href="/tienda"><%= t('catalogo') %></a> / <a href="/tienda?cat=<%= encodeURIComponent(p.categoria || '') %>"><%= p.categoria %></a> / <%= p.nombre %></p>
-<section class="detalle">
-  <div class="galeria"><img src="<%= img(p.imagen) %>" alt="<%= p.nombre %>" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'"></div>
-  <div class="datos">
-    <small class="etq"><%= p.categoria %></small>
+<style>
+  :root {
+    --lc-ink: #171a20;
+    --lc-muted: #6e7785;
+    --lc-line: #e6ebf1;
+    --lc-surface-soft: #f5f7fa;
+    --lc-blue: #46789c;
+    --lc-amber: #f5a623;
+    --lc-shadow-sm: 0 6px 18px rgba(17, 24, 39, 0.05);
+    --lc-shadow-md: 0 14px 34px rgba(17, 24, 39, 0.08);
+    --lc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lc-migas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.84rem;
+    color: var(--lc-muted);
+    margin: 18px 0 16px;
+    animation: lcFadeIn 0.45s var(--lc-ease) both;
+  }
+
+  .lc-migas a {
+    color: var(--lc-ink);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .lc-migas a:hover {
+    color: var(--lc-blue);
+  }
+
+  .lc-detalle {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 28px;
+    background: #fff;
+    border: 1px solid var(--lc-line);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: var(--lc-shadow-md);
+    margin-bottom: 36px;
+    animation: lcFadeIn 0.55s var(--lc-ease) both;
+  }
+
+  .lc-galeria {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--lc-surface-soft);
+    border: 1px solid #edf1f6;
+    aspect-ratio: 4 / 3;
+  }
+
+  .lc-galeria img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.65s var(--lc-ease);
+  }
+
+  .lc-galeria:hover img {
+    transform: scale(1.05);
+  }
+
+  .lc-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .lc-etq {
+    align-self: flex-start;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(245, 166, 35, 0.16);
+    color: #9a5b00;
+  }
+
+  .lc-datos h1 {
+    font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--lc-ink);
+  }
+
+  .lc-precio-grande {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--lc-ink);
+  }
+
+  .lc-precio-grande small {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--lc-muted);
+  }
+
+  .lc-datos p {
+    font-size: 0.92rem;
+    line-height: 1.58;
+    color: #46505e;
+  }
+
+  .lc-ficha {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0 8px;
+    border: 1px solid var(--lc-line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .lc-ficha th,
+  .lc-ficha td {
+    padding: 9px 12px;
+    font-size: 0.85rem;
+    text-align: left;
+    border-bottom: 1px solid #edf1f6;
+  }
+
+  .lc-ficha th {
+    width: 34%;
+    background: var(--lc-surface-soft);
+    color: var(--lc-muted);
+    font-weight: 700;
+  }
+
+  .lc-ficha td {
+    color: var(--lc-ink);
+    font-weight: 600;
+  }
+
+  .lc-ficha tr:last-child th,
+  .lc-ficha tr:last-child td {
+    border-bottom: none;
+  }
+
+  .lc-nota {
+    font-size: 0.84rem;
+    color: var(--lc-muted);
+  }
+
+  .lc-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .lc-fila input[type="number"] {
+    width: 84px;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--lc-line);
+    background: var(--lc-surface-soft);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--lc-ink);
+  }
+
+  .lc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 10px;
+    background: var(--lc-ink);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.25s var(--lc-ease), box-shadow 0.25s var(--lc-ease), background 0.22s ease;
+  }
+
+  .lc-btn:hover {
+    background: #272d38;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(23, 26, 32, 0.18);
+  }
+
+  .lc-btn.claro {
+    background: #fff;
+    color: var(--lc-ink);
+    border: 1px solid var(--lc-line);
+  }
+
+  .lc-btn.claro:hover {
+    background: var(--lc-surface-soft);
+    border-color: #cbd7e4;
+    box-shadow: var(--lc-shadow-sm);
+  }
+
+  .lc-rel-titulo {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    color: var(--lc-ink);
+  }
+
+  .lc-grilla {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+
+  .lc-tarjeta {
+    background: #fff;
+    border: 1px solid #eaedf2;
+    border-radius: 16px;
+    padding: 10px 10px 14px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    transition: transform 0.35s var(--lc-ease), box-shadow 0.35s var(--lc-ease), border-color 0.28s ease;
+  }
+
+  .lc-tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--lc-shadow-md);
+    border-color: #d6e0eb;
+  }
+
+  .lc-foto {
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #eef2f6;
+    margin-bottom: 10px;
+  }
+
+  .lc-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--lc-ease);
+  }
+
+  .lc-tarjeta:hover .lc-foto img {
+    transform: scale(1.07);
+  }
+
+  .lc-info h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--lc-ink);
+    margin-bottom: 4px;
+  }
+
+  .lc-precio {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--lc-ink);
+  }
+
+  @keyframes lcFadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 900px) {
+    .lc-detalle { grid-template-columns: 1fr; }
+    .lc-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 560px) {
+    .lc-grilla { grid-template-columns: 1fr; }
+  }
+</style>
+
+<p class="lc-migas">
+  <a href="/tienda"><%= t('catalogo') %></a> /
+  <a href="/tienda?cat=<%= encodeURIComponent(p.categoria || '') %>"><%= p.categoria %></a> /
+  <span><%= p.nombre %></span>
+</p>
+
+<section class="lc-detalle">
+  <div class="lc-galeria">
+    <img src="<%= img(p.imagen) %>" alt="<%= p.nombre %>" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'">
+  </div>
+
+  <div class="lc-datos">
+    <small class="lc-etq"><%= p.categoria %></small>
     <h1><%= p.nombre %></h1>
-    <div class="precio grande"><%= bs(p.precio) %> <small>c/u</small></div>
+    <div class="lc-precio-grande"><%= bs(p.precio) %> <small>c/u</small></div>
     <p><%= p.descripcion %></p>
-    <table class="ficha">
+
+    <table class="lc-ficha">
       <tr><th><%= t('material') %></th><td><%= p.material %></td></tr>
       <% if (p.medidas) { %><tr><th><%= t('medidas') %></th><td><%= p.medidas %></td></tr><% } %>
       <tr><th><%= t('stock') %></th><td><%= p.stock > 0 ? p.stock + ' ' + t('unidades') : t('agotado') %></td></tr>
       <tr><th><%= t('categoria') %></th><td><%= p.categoria %></td></tr>
     </table>
-    <p class="nota"><%= t('minimo', cfg.minimo_mayor) %></p>
-    <p class="nota">Envíos: <%= cfg.paises_envio %>. <%= cfg.entregas %>.</p>
+
+    <p class="lc-nota"><%= t('minimo', cfg.minimo_mayor) %></p>
+    <p class="lc-nota">Envíos: <%= cfg.paises_envio %>. <%= cfg.entregas %>.</p>
+
     <% if (usuario && usuario.rol === 'usuario') { %>
       <% if (p.stock > 0) { %>
-      <form method="post" action="/carrito/agregar" class="fila">
-        <input type="hidden" name="id_producto" value="<%= p.id_producto %>">
-        <input type="number" name="cantidad" min="1" max="<%= p.stock %>" value="<%= cfg.minimo_mayor %>">
-        <button class="btn"><%= t('agregar') %></button>
-        <button class="btn claro" formmethod="get" formaction="/pago" name="directo" value="1"><%= t('comprar') %></button>
-      </form><% } %>
-    <% } else if (!usuario) { %><a class="btn" href="/login"><%= t('iniciar_para') %></a>
-    <% } else { %><p class="nota">Las cuentas de <%= usuario.rol %> no realizan compras.</p><% } %>
+        <form method="post" action="/carrito/agregar" class="lc-fila">
+          <input type="hidden" name="id_producto" value="<%= p.id_producto %>">
+          <input type="number" name="cantidad" min="1" max="<%= p.stock %>" value="<%= cfg.minimo_mayor %>">
+          <button type="submit" class="lc-btn"><%= t('agregar') %></button>
+          <button type="submit" class="lc-btn claro" formmethod="get" formaction="/pago" name="directo" value="1"><%= t('comprar') %></button>
+        </form>
+      <% } %>
+    <% } else if (!usuario) { %>
+      <div class="lc-fila">
+        <a class="lc-btn" href="/login"><%= t('iniciar_para') %></a>
+      </div>
+    <% } else { %>
+      <p class="lc-nota">Las cuentas de <%= usuario.rol %> no realizan compras.</p>
+    <% } %>
   </div>
 </section>
-<% if (relacionados.length) { %>
-<h2><%= t('relacionados') %></h2>
-<div class="grilla"><% relacionados.forEach(r => { %>
-  <a class="tarjeta" href="/producto/<%= r.id_producto %>"><div class="foto"><img src="<%= img(r.imagen) %>" alt="<%= r.nombre %>" loading="lazy" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'"></div>
-  <div class="info"><h3><%= r.nombre %></h3><div class="precio"><%= bs(r.precio) %></div></div></a>
-<% }) %></div><% } %>
+
+<% const relConImg = (relacionados || []).filter(r => r && r.imagen && String(r.imagen).trim() !== ''); %>
+<% if (relConImg.length) { %>
+  <h2 class="lc-rel-titulo"><%= t('relacionados') %></h2>
+  <div class="lc-grilla">
+    <% relConImg.forEach(r => { %>
+      <a class="lc-tarjeta" href="/producto/<%= r.id_producto %>">
+        <div class="lc-foto">
+          <img src="<%= img(r.imagen) %>" alt="<%= r.nombre %>" loading="lazy" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'">
+        </div>
+        <div class="lc-info">
+          <h3><%= r.nombre %></h3>
+          <div class="lc-precio"><%= bs(r.precio) %></div>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+<% } %>
 <%- include('partials/footer') %>

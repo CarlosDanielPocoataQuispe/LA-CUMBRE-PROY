@@ -1,29 +1,492 @@
 <%- include('partials/header', { titulo: t('catalogo') }) %>
-<section class="franja">
-  <div><b>Horario</b><span><%= cfg.horario %></span></div>
-  <div><b>Envíos</b><span><%= cfg.paises_envio %></span></div>
-  <div><b>Entregas</b><span><%= cfg.entregas %></span></div>
-  <div><b>Materia prima</b><span><%= cfg.materia_prima %></span></div>
-</section>
-<section id="catalogo">
-  <form class="filtros" method="get" action="/tienda">
-    <input type="search" name="q" value="<%= q %>" placeholder="<%= t('buscar') %>">
-    <select name="cat"><option value=""><%= t('todas') %></option><% categorias.forEach(c => { %><option <%= c === cat ? 'selected' : '' %>><%= c %></option><% }) %></select>
-    <select name="orden">
-      <% [['nuevos','nuevos'],['az','az'],['menor','menor'],['mayor','mayor']].forEach(o => { %><option value="<%= o[0] %>" <%= orden === o[0] ? 'selected' : '' %>><%= t(o[1]) %></option><% }) %>
-    </select>
-    <button class="btn"><%= t('filtrar') %></button>
-  </form>
-  <div class="chips"><a href="/tienda" class="<%= !cat ? 'on' : '' %>"><%= t('todas') %></a><% categorias.forEach(c => { %><a href="/tienda?cat=<%= encodeURIComponent(c) %>" class="<%= c === cat ? 'on' : '' %>"><%= c %></a><% }) %></div>
-  <% if (!productos.length) { %><p class="vacio"><%= t('sin_resultados') %></p><% } %>
-  <div class="grilla">
-  <% productos.forEach(p => { %>
-    <a class="tarjeta" href="/producto/<%= p.id_producto %>">
-      <div class="foto"><img src="<%= img(p.imagen) %>" alt="<%= p.nombre %>" loading="lazy" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'">
-        <% if (p.stock <= 0) { %><span class="etiqueta rojo"><%= t('agotado') %></span><% } else if (p.stock < 10) { %><span class="etiqueta"><%= t('stock') %>: <%= p.stock %></span><% } %></div>
-      <div class="info"><small><%= p.categoria %></small><h3><%= p.nombre %></h3><div class="precio"><%= bs(p.precio) %></div><span class="ver"><%= t('detalle') %> &rarr;</span></div>
-    </a>
-  <% }) %>
+<style>
+  :root {
+    --lc-surface: #ffffff;
+    --lc-surface-soft: #f5f7fa;
+    --lc-ink: #171a20;
+    --lc-muted: #6e7785;
+    --lc-line: #e6ebf1;
+    --lc-blue: #46789c;
+    --lc-amber: #f5a623;
+    --lc-shadow-sm: 0 6px 18px rgba(17, 24, 39, 0.05);
+    --lc-shadow-md: 0 14px 34px rgba(17, 24, 39, 0.08);
+    --lc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lc-progress {
+    position: sticky;
+    top: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--lc-blue), var(--lc-amber));
+    z-index: 35;
+    transition: width 0.12s linear;
+  }
+
+  .lc-hero {
+    position: relative;
+    margin: 18px 0 0;
+    padding: 46px 38px 86px;
+    border-radius: 24px;
+    background:
+      radial-gradient(800px 420px at 88% 25%, rgba(70, 120, 156, 0.14), transparent 65%),
+      linear-gradient(105deg, #f4f7fb 0%, #f7f9fc 58%, #eef3f8 100%);
+    border: 1px solid var(--lc-line);
+    box-shadow: var(--lc-shadow-md);
+    overflow: hidden;
+  }
+
+  .lc-hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+    animation: lcFadeUp 0.65s var(--lc-ease) both;
+  }
+
+  .lc-hero h1 {
+    font-size: clamp(1.95rem, 3.4vw, 2.7rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    color: var(--lc-ink);
+    margin-bottom: 12px;
+  }
+
+  .lc-hero p {
+    color: var(--lc-muted);
+    font-size: 0.94rem;
+    line-height: 1.55;
+    margin-bottom: 22px;
+  }
+
+  .lc-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .lc-btn-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 10px;
+    background: var(--lc-ink);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.25s var(--lc-ease), box-shadow 0.25s var(--lc-ease), background 0.25s ease;
+  }
+
+  .lc-btn-dark:hover {
+    background: #272d38;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(23, 26, 32, 0.2);
+  }
+
+  .lc-btn-dark:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .lc-ghost-link {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #46505e;
+    text-decoration: none;
+    padding: 8px 6px;
+    transition: color 0.2s ease, transform 0.2s var(--lc-ease);
+  }
+
+  .lc-ghost-link:hover {
+    color: var(--lc-ink);
+    transform: translateX(3px);
+  }
+
+  .lc-franja {
+    position: relative;
+    z-index: 5;
+    margin: -44px 18px 28px;
+    padding: 14px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--lc-line);
+    box-shadow: var(--lc-shadow-md);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .lc-franja-item {
+    background: var(--lc-surface-soft);
+    border: 1px solid #edf1f6;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: transform 0.28s var(--lc-ease), box-shadow 0.28s var(--lc-ease), border-color 0.25s ease;
+  }
+
+  .lc-franja-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--lc-shadow-sm);
+    border-color: #cbd7e4;
+  }
+
+  .lc-franja-item b {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--lc-blue);
+  }
+
+  .lc-franja-item span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--lc-ink);
+  }
+
+  .lc-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid var(--lc-line);
+    border-radius: 16px;
+    padding: 10px 12px;
+    box-shadow: var(--lc-shadow-sm);
+    margin-bottom: 14px;
+  }
+
+  .lc-filtros input[type="search"],
+  .lc-filtros select {
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--lc-line);
+    background: var(--lc-surface-soft);
+    font-family: inherit;
+    font-size: 0.86rem;
+    color: var(--lc-ink);
+    outline: none;
+    transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .lc-filtros input[type="search"] {
+    flex: 1 1 220px;
+  }
+
+  .lc-filtros input[type="search"]:focus,
+  .lc-filtros select:focus {
+    background: #fff;
+    border-color: var(--lc-blue);
+    box-shadow: 0 0 0 3px rgba(70, 120, 156, 0.14);
+  }
+
+  .lc-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .lc-chips a {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #46505e;
+    background: #fff;
+    border: 1px solid var(--lc-line);
+    transition: transform 0.22s var(--lc-ease), background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+  }
+
+  .lc-chips a:hover {
+    transform: translateY(-2px);
+    border-color: #c7d4e2;
+    color: var(--lc-ink);
+  }
+
+  .lc-chips a.on {
+    background: var(--lc-ink);
+    color: #fff;
+    border-color: var(--lc-ink);
+    box-shadow: 0 8px 18px rgba(23, 26, 32, 0.18);
+  }
+
+  .lc-grilla {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+
+  .lc-tarjeta {
+    position: relative;
+    background: #fff;
+    border: 1px solid #eaedf2;
+    border-radius: 16px;
+    padding: 10px 10px 14px;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.45s var(--lc-ease), transform 0.35s var(--lc-ease), box-shadow 0.35s var(--lc-ease), border-color 0.28s ease;
+  }
+
+  .lc-tarjeta.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .lc-tarjeta:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--lc-shadow-md);
+    border-color: #d6e0eb;
+  }
+
+  .lc-foto {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #eef2f6;
+    margin-bottom: 11px;
+  }
+
+  .lc-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--lc-ease);
+  }
+
+  .lc-tarjeta:hover .lc-foto img {
+    transform: scale(1.07);
+  }
+
+  .lc-foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform 0.75s var(--lc-ease);
+  }
+
+  .lc-tarjeta:hover .lc-foto::after {
+    transform: translateX(120%);
+  }
+
+  .lc-etiqueta {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--lc-amber);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(245, 166, 35, 0.32);
+    z-index: 2;
+  }
+
+  .lc-etiqueta.rojo {
+    background: #c93b2b;
+    box-shadow: 0 4px 10px rgba(201, 59, 43, 0.28);
+  }
+
+  .lc-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+  }
+
+  .lc-info small {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--lc-muted);
+  }
+
+  .lc-info h3 {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--lc-ink);
+    line-height: 1.3;
+  }
+
+  .lc-precio {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--lc-ink);
+    margin-top: 2px;
+  }
+
+  .lc-ver {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--lc-blue);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.25s var(--lc-ease), color 0.2s ease;
+  }
+
+  .lc-tarjeta:hover .lc-ver {
+    transform: translateX(4px);
+    color: var(--lc-ink);
+  }
+
+  .lc-vacio {
+    background: #fff;
+    border: 1px solid var(--lc-line);
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+    color: var(--lc-muted);
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  @keyframes lcFadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 980px) {
+    .lc-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lc-franja { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: -36px 8px 24px; }
+  }
+
+  @media (max-width: 640px) {
+    .lc-hero { padding: 32px 20px 64px; border-radius: 18px; }
+    .lc-franja { grid-template-columns: 1fr; margin: -28px 4px 20px; }
+    .lc-grilla { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="lc-progress" id="lcProgress"></div>
+
+<section class="lc-hero">
+  <div class="lc-hero-copy">
+    <h1><%= t('catalogo') %></h1>
+    <p><%= cfg.materia_prima %> — <%= cfg.entregas %> · <%= cfg.paises_envio %>.</p>
+    <div class="lc-hero-actions">
+      <a class="lc-btn-dark" href="#catalogo"><%= t('filtrar') %></a>
+      <a class="lc-ghost-link" href="/tienda"><%= t('todas') %> &rarr;</a>
+    </div>
   </div>
 </section>
+
+<section class="lc-franja">
+  <div class="lc-franja-item"><b>Horario</b><span><%= cfg.horario %></span></div>
+  <div class="lc-franja-item"><b>Envíos</b><span><%= cfg.paises_envio %></span></div>
+  <div class="lc-franja-item"><b>Entregas</b><span><%= cfg.entregas %></span></div>
+  <div class="lc-franja-item"><b>Materia prima</b><span><%= cfg.materia_prima %></span></div>
+</section>
+
+<section id="catalogo">
+  <form class="lc-filtros" method="get" action="/tienda">
+    <input type="search" name="q" value="<%= q %>" placeholder="<%= t('buscar') %>">
+    <select name="cat">
+      <option value=""><%= t('todas') %></option>
+      <% categorias.forEach(c => { %>
+        <option value="<%= c %>" <%= c === cat ? 'selected' : '' %>><%= c %></option>
+      <% }) %>
+    </select>
+    <select name="orden">
+      <% [['nuevos','nuevos'],['az','az'],['menor','menor'],['mayor','mayor']].forEach(o => { %>
+        <option value="<%= o[0] %>" <%= orden === o[0] ? 'selected' : '' %>><%= t(o[1]) %></option>
+      <% }) %>
+    </select>
+    <button type="submit" class="lc-btn-dark"><%= t('filtrar') %></button>
+  </form>
+
+  <div class="lc-chips">
+    <a href="/tienda" class="<%= !cat ? 'on' : '' %>"><%= t('todas') %></a>
+    <% categorias.forEach(c => { %>
+      <a href="/tienda?cat=<%= encodeURIComponent(c) %>" class="<%= c === cat ? 'on' : '' %>"><%= c %></a>
+    <% }) %>
+  </div>
+
+  <% const visibles = (productos || []).filter(p => p && p.imagen && String(p.imagen).trim() !== ''); %>
+  <% if (!visibles.length) { %>
+    <p class="lc-vacio"><%= t('sin_resultados') %></p>
+  <% } %>
+
+  <div class="lc-grilla">
+    <% visibles.forEach((p, idx) => { %>
+      <a class="lc-tarjeta" href="/producto/<%= p.id_producto %>" style="transition-delay:<%= Math.min(idx * 55, 320) %>ms">
+        <div class="lc-foto">
+          <img src="<%= img(p.imagen) %>" alt="<%= p.nombre %>" loading="lazy" onerror="this.onerror=null;this.src='/img/sin-imagen.svg'">
+          <% if (p.stock <= 0) { %>
+            <span class="lc-etiqueta rojo"><%= t('agotado') %></span>
+          <% } else if (p.stock < 10) { %>
+            <span class="lc-etiqueta"><%= t('stock') %>: <%= p.stock %></span>
+          <% } %>
+        </div>
+        <div class="lc-info">
+          <small><%= p.categoria %></small>
+          <h3><%= p.nombre %></h3>
+          <div class="lc-precio"><%= bs(p.precio) %></div>
+          <span class="lc-ver"><%= t('detalle') %> &rarr;</span>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const cards = document.querySelectorAll('.lc-tarjeta');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    cards.forEach((card) => {
+      io.observe(card);
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -4.5;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 4.5;
+        card.style.transform = `translateY(-7px) perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('lcProgress');
+      if (!bar) return;
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
+    }, { passive: true });
+  })();
+</script>
 <%- include('partials/footer') %>
