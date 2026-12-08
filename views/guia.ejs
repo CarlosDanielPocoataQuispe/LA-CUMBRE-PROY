@@ -1,15 +1,1303 @@
-<%- include('partials/header', { titulo: 'Videos de la guía' }) %>
-<style>.v-intro{max-width:760px;color:var(--mut)}.equipo{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:14px 0 40px}.equipo div{background:var(--bg2);border:1px solid var(--lin);border-radius:12px;padding:14px 16px}.equipo b{display:block}.equipo small{color:#3fb8c9}</style>
-<div class="ruta" style="font-size:.82rem;color:var(--mut)">Guía del sistema › <b style="color:#3fb8c9">Videos</b></div>
-<h1>Videos: cómo se hace cada diagrama</h1>
-<p class="v-intro">Cada integrante del equipo explica, en 2 o 3 minutos, el diagrama que le tocó. Mira primero el video y después abre el diagrama en las pestañas <a href="/guia/estructurado">Análisis estructurado</a> y <a href="/guia/objetos">Orientado a objetos</a>.</p>
-<div class="videos"><% videos.forEach((v, i) => { %>
-  <article class="video"><div class="marco-video">
-    <% if (v.youtube && /^[\w-]{6,20}$/.test(v.youtube)) { %><iframe src="https://www.youtube-nocookie.com/embed/<%= v.youtube %>" title="<%= v.titulo %>" loading="lazy" allowfullscreen></iframe>
-    <% } else { %><div class="pronto"><b>Video <%= i + 1 %></b><span>Próximamente</span></div><% } %></div>
-    <h3><%= v.titulo %></h3><small>Explica: <%= v.integrante %></small><p><%= v.descripcion %></p></article>
-<% }) %></div>
-<h2 style="margin-top:40px">Quién explica cada video</h2>
-<p class="v-intro">El equipo de La Cumbre, ordenado por apellido. Cada nombre se asocia a los videos que le tocaron cuando se asignen en <code>data/videos.js</code>.</p>
-<div class="equipo"><% ['Mamani Morales Ivar Mijail','Pocoata Quispe Carlos Daniel','Quisbert Flores Guillermo Miguel','Quispe Flores Amy Rizel','Yujra Poma Joel Antony'].forEach(n => { %><div><b><%= n %></b><small><%= n.indexOf('Pocoata') === 0 ? 'Encargado del equipo' : 'Integrante' %></small></div><% }) %></div>
+<%- include('partials/header', { titulo: 'Videos de la guía — La Cumbre' }) %>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg-deep: #181a30;
+    --bg-mid: #202342;
+    --card: #282c52;
+    --card-hover: #303563;
+    --border: rgba(154, 168, 255, 0.16);
+    --text: #f3f5ff;
+    --muted: #aeb6df;
+    --accent: #5271ff;
+    --accent-2: #8f7dff;
+    --pill-light: #f6f7fc;
+    --pill-dark: #15182d;
+    --shadow-lg: 0 26px 60px rgba(7, 9, 24, 0.55);
+    --ease-spring: cubic-bezier(0.22, 1.15, 0.36, 1);
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .vitrina-shell {
+    position: relative;
+    margin: -18px -16px 0;
+    padding: 36px 20px 84px;
+    color: var(--text);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(900px 520px at 15% -5%, rgba(82, 113, 255, 0.25), transparent 60%),
+      radial-gradient(800px 520px at 88% 8%, rgba(143, 125, 255, 0.22), transparent 60%),
+      linear-gradient(180deg, #1b1e38 0%, var(--bg-deep) 55%, #131528 100%);
+    border-radius: 22px;
+    overflow: hidden;
+  }
+
+  .aurora {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(420px 420px at var(--mx, 50%) var(--my, 25%), rgba(96, 128, 255, 0.14), transparent 65%);
+    transition: background 180ms linear;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .ruta-guia {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .ruta-guia b {
+    color: #9db0ff;
+  }
+
+  /* Encabezado editorial */
+  .hero {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
+    color: #d7ddff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+  }
+
+  .eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #67e8f9;
+    box-shadow: 0 0 12px #67e8f9;
+    animation: pulse 1.8s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.45); opacity: 0.55; }
+  }
+
+  .vitrina-shell h1 {
+    margin: 16px auto 12px;
+    max-width: 820px;
+    font-size: clamp(2.1rem, 4.8vw, 3.65rem);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+
+  .vitrina-shell h1 em {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.12em;
+    color: #c7d2ff;
+  }
+
+  .subtitle {
+    margin: 0 auto;
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.58;
+  }
+
+  .subtitle a {
+    color: #c7d2ff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .subtitle a:hover {
+    color: #ffffff;
+  }
+
+  /* Filtros */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 26px 0 18px;
+  }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.05);
+    color: #d8defc;
+    padding: 9px 15px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 240ms var(--ease-spring), background 220ms ease, border-color 220ms ease, color 220ms ease;
+  }
+
+  .chip:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.11);
+  }
+
+  .chip.active {
+    background: var(--pill-light);
+    color: var(--pill-dark);
+    border-color: transparent;
+    box-shadow: 0 10px 24px rgba(82, 113, 255, 0.32);
+  }
+
+  /* Carrusel en abanico 3D */
+  .stage-section {
+    margin-bottom: 54px;
+  }
+
+  .fan-stage {
+    position: relative;
+    height: 410px;
+    display: grid;
+    place-items: center;
+    perspective: 1400px;
+    user-select: none;
+  }
+
+  .fan-card {
+    position: absolute;
+    width: min(305px, 78vw);
+    height: 374px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #14172b;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: var(--shadow-lg);
+    transform:
+      translate3d(calc(var(--offset) * 185px), calc(var(--abs) * 18px), calc(var(--abs) * -90px))
+      scale(calc(1 - var(--abs) * 0.11))
+      rotateY(calc(var(--offset) * -7deg));
+    opacity: calc(1 - max(0, var(--abs) - 1.6) * 0.55);
+    z-index: calc(20 - var(--abs-int));
+    filter: brightness(calc(1 - var(--abs) * 0.13));
+    transition:
+      transform 560ms var(--ease-spring),
+      opacity 420ms var(--ease-smooth),
+      filter 420ms var(--ease-smooth),
+      box-shadow 420ms var(--ease-smooth);
+    cursor: pointer;
+  }
+
+  .fan-card.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(calc(var(--offset) * 210px), 40px, -220px) scale(0.72);
+  }
+
+  .fan-card.is-center {
+    box-shadow: 0 30px 70px rgba(6, 9, 26, 0.72), 0 0 0 1px rgba(173, 189, 255, 0.38);
+  }
+
+  .fan-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 650ms var(--ease-smooth);
+  }
+
+  .fan-card:hover img {
+    transform: scale(1.06);
+  }
+
+  .fan-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(16, 19, 38, 0.12) 10%, rgba(16, 19, 38, 0.62) 52%, rgba(16, 19, 38, 0.95) 100%);
+  }
+
+  .fan-body {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 9px;
+  }
+
+  .fan-author {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(82, 113, 255, 0.28);
+    border: 1px solid rgba(169, 185, 255, 0.34);
+    color: #e4e9ff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    backdrop-filter: blur(8px);
+  }
+
+  .fan-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .fan-title {
+    margin: 0;
+    font-size: 1.12rem;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .duration-pill {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(12, 14, 28, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .fan-desc {
+    margin: 0;
+    color: #d6dcf8;
+    font-size: 0.79rem;
+    line-height: 1.42;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .fan-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mini-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .explore-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 999px;
+    padding: 11px 16px;
+    background: var(--pill-light);
+    color: var(--pill-dark);
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 220ms var(--ease-spring), background 200ms ease;
+  }
+
+  .explore-btn:hover {
+    transform: translateY(-2px) scale(1.01);
+    background: #ffffff;
+  }
+
+  .stage-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 8px;
+  }
+
+  .circle-nav {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: transform 240ms var(--ease-spring), background 220ms ease, border-color 220ms ease;
+  }
+
+  .circle-nav:hover {
+    transform: scale(1.1);
+    background: var(--pill-light);
+    color: var(--pill-dark);
+    border-color: transparent;
+  }
+
+  .stage-caption {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #dbe1ff;
+  }
+
+  /* Rejilla oscura de 2 columnas con miniatura sobresaliente */
+  .grid-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .grid-header h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .grid-header span {
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px 28px;
+  }
+
+  .video-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 162px 1fr;
+    gap: 18px;
+    padding: 20px 22px 18px 14px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 38px rgba(8, 10, 26, 0.38);
+    transform-style: preserve-3d;
+    transition:
+      transform 340ms var(--ease-spring),
+      background 240ms ease,
+      border-color 240ms ease,
+      box-shadow 340ms var(--ease-smooth);
+    animation: cardIn 520ms var(--ease-smooth) backwards;
+    animation-delay: calc(var(--i, 0) * 55ms);
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .video-card:hover {
+    background: var(--card-hover);
+    border-color: rgba(154, 173, 255, 0.42);
+    transform: translateY(-6px);
+    box-shadow: 0 26px 48px rgba(6, 8, 22, 0.56);
+  }
+
+  .video-card.is-selected {
+    border-color: #8ea5ff;
+    box-shadow: 0 0 0 2px rgba(105, 134, 255, 0.45), 0 26px 50px rgba(6, 8, 22, 0.58);
+  }
+
+  .thumb-wrap {
+    position: relative;
+    margin-top: -34px;
+    margin-left: -22px;
+    height: 158px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #14172b;
+    box-shadow: 0 16px 30px rgba(7, 9, 24, 0.5);
+    cursor: pointer;
+  }
+
+  .thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms var(--ease-smooth);
+  }
+
+  .video-card:hover .thumb-wrap img {
+    transform: scale(1.08);
+  }
+
+  .badge-new {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #748bff, #9a7dff);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(82, 113, 255, 0.45);
+  }
+
+  .badge-order {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(14, 16, 32, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #eef1ff;
+    font-size: 0.69rem;
+    font-weight: 800;
+  }
+
+  .play-orb {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255, 255, 255, 0.94);
+    color: #181b34;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+    padding-left: 3px;
+    cursor: pointer;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+    transition: transform 260ms var(--ease-spring), background 200ms ease;
+  }
+
+  .video-card:hover .play-orb {
+    transform: scale(1.12);
+    background: #ffffff;
+  }
+
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .card-speaker {
+    display: inline-block;
+    margin-bottom: 5px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #9db0ff;
+  }
+
+  .card-title {
+    margin: 0 0 8px;
+    font-size: 1.04rem;
+    line-height: 1.28;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .card-desc {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.83rem;
+    line-height: 1.48;
+  }
+
+  .reactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .react-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(16, 18, 38, 0.42);
+    color: #e4e8ff;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 220ms var(--ease-spring), background 180ms ease, border-color 180ms ease;
+  }
+
+  .react-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .react-btn.active {
+    background: rgba(82, 113, 255, 0.34);
+    border-color: #90a4ff;
+  }
+
+  .react-btn.pop {
+    animation: pop 320ms var(--ease-spring);
+  }
+
+  @keyframes pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.24); }
+    100% { transform: scale(1); }
+  }
+
+  .card-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.71rem;
+    color: #9ea7d4;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .watch-link {
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 4px 2px;
+    transition: transform 220ms var(--ease-spring), color 180ms ease;
+  }
+
+  .watch-link:hover {
+    color: #9db0ff;
+    transform: translateX(3px);
+  }
+
+  .cta-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 38px;
+  }
+
+  .primary-pill {
+    border: 0;
+    border-radius: 999px;
+    padding: 13px 28px;
+    background: linear-gradient(135deg, var(--accent), #6b7dff);
+    color: #fff;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(82, 113, 255, 0.42);
+    transition: transform 250ms var(--ease-spring), box-shadow 250ms ease;
+  }
+
+  .primary-pill:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 20px 38px rgba(82, 113, 255, 0.55);
+  }
+
+  /* Sección del equipo */
+  .team-section {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .team-section h2 {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .team-intro {
+    margin: 0 0 20px;
+    max-width: 720px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .equipo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .miembro-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    transition: transform 260ms var(--ease-spring), border-color 220ms ease, background 220ms ease;
+  }
+
+  .miembro-card:hover {
+    transform: translateY(-4px);
+    background: var(--card-hover);
+    border-color: rgba(154, 173, 255, 0.4);
+  }
+
+  .miembro-card b {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .miembro-card small {
+    color: #9db0ff;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  /* Modal reproductor */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(9, 11, 24, 0.8);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 260ms ease;
+  }
+
+  .modal.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-panel {
+    width: min(940px, 100%);
+    border-radius: 24px;
+    overflow: hidden;
+    background: #1f2342;
+    border: 1px solid rgba(162, 178, 255, 0.26);
+    box-shadow: 0 34px 85px rgba(0, 0, 0, 0.72);
+    transform: translateY(20px) scale(0.95);
+    transition: transform 340ms var(--ease-spring);
+  }
+
+  .modal.open .modal-panel {
+    transform: translateY(0) scale(1);
+  }
+
+  .player-ratio {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #090b16;
+  }
+
+  .player-ratio iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .modal-body {
+    padding: 20px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .modal-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .modal-speaker {
+    display: inline-block;
+    margin-bottom: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #9db0ff;
+  }
+
+  .modal-top h3 {
+    margin: 0 0 6px;
+    font-size: 1.32rem;
+    color: var(--text);
+  }
+
+  .modal-top p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .close-btn {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: background 180ms ease, transform 200ms ease;
+  }
+
+  .close-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: scale(1.06);
+  }
+
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .yt-link {
+    color: #b7c5ff;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .yt-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Partícula flotante de reacción */
+  .burst {
+    position: fixed;
+    z-index: 10000;
+    pointer-events: none;
+    font-size: 1.25rem;
+    animation: floatUp 760ms var(--ease-smooth) forwards;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+    100% { opacity: 0; transform: translate(-50%, -62px) scale(1.45); }
+  }
+
+  @media (max-width: 900px) {
+    .news-grid { grid-template-columns: 1fr; }
+    .fan-stage { height: 400px; }
+  }
+
+  @media (max-width: 560px) {
+    .vitrina-shell {
+      margin: -12px -10px 0;
+      padding: 26px 14px 64px;
+      border-radius: 16px;
+    }
+    .video-card {
+      grid-template-columns: 1fr;
+      padding: 18px;
+    }
+    .thumb-wrap {
+      margin: -30px 0 0;
+      height: 185px;
+    }
+    .fan-card { width: 264px; height: 355px; }
+  }
+</style>
+
+<div class="vitrina-shell">
+  <div class="aurora" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <div class="ruta-guia">
+      <span>Guía del sistema</span>
+      <span>›</span>
+      <b>Videos explicativos</b>
+    </div>
+
+    <header class="hero">
+      <span class="eyebrow"><span class="dot"></span> Guía audiovisual · La Cumbre</span>
+      <h1>Explora <em>cada diagrama</em> paso a paso</h1>
+      <p class="subtitle">
+        Gira el abanico superior para enfocar un modelo o elígelo en la cartelera. Revisa primero la explicación en video y profundiza luego en <a href="/guia/estructurado">Análisis estructurado</a> y <a href="/guia/objetos">Orientado a objetos</a>.
+      </p>
+
+      <div class="filters" id="filters" role="tablist" aria-label="Filtrar videos por enfoque"></div>
+    </header>
+
+    <section class="stage-section" aria-label="Carrusel destacado de diagramas">
+      <div class="fan-stage" id="fanStage"></div>
+      <div class="stage-controls">
+        <button class="circle-nav" id="prevBtn" type="button" aria-label="Video anterior">←</button>
+        <span class="stage-caption" id="stageCaption">Explorar diagramas</span>
+        <button class="circle-nav" id="nextBtn" type="button" aria-label="Siguiente video">→</button>
+      </div>
+    </section>
+
+    <section aria-label="Catálogo completo de videos">
+      <div class="grid-header">
+        <h2>Cartelera de modelado</h2>
+        <span id="counterText"><%= videos.length %> videos disponibles</span>
+      </div>
+
+      <div class="news-grid" id="newsGrid"></div>
+
+      <div class="cta-row">
+        <button class="primary-pill" id="surpriseBtn" type="button">Elegir un diagrama al azar</button>
+      </div>
+    </section>
+
+    <section class="team-section" aria-label="Equipo expositor">
+      <h2>Quién explica cada diagrama</h2>
+      <p class="team-intro">
+        Integrantes del equipo de desarrollo de <strong>La Cumbre</strong>, ordenados alfabéticamente por apellido.
+      </p>
+      <div class="equipo-grid">
+        <% [
+          'Mamani Morales Ivar Mijail',
+          'Pocoata Quispe Carlos Daniel',
+          'Quisbert Flores Guillermo Miguel',
+          'Quispe Flores Amy Rizel',
+          'Yujra Poma Joel Antony'
+        ].forEach(n => { %>
+          <div class="miembro-card">
+            <b><%= n %></b>
+            <small><%= n.indexOf('Pocoata') === 0 ? 'Encargado del equipo' : 'Integrante' %></small>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="playerModal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="player-ratio">
+      <iframe
+        id="ytFrame"
+        title="Reproductor de YouTube"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <div class="modal-body">
+      <div class="modal-top">
+        <div>
+          <span class="modal-speaker" id="modalSpeaker">Expositor</span>
+          <h3 id="modalTitle">Título</h3>
+          <p id="modalDesc">Descripción</p>
+        </div>
+        <button class="close-btn" id="closeModal" type="button" aria-label="Cerrar reproductor">✕</button>
+      </div>
+      <div class="modal-actions">
+        <div class="reactions" id="modalReactions"></div>
+        <div style="display:flex; gap:14px; align-items:center;">
+          <button class="chip" id="modalNextBtn" type="button">Siguiente video →</button>
+          <a class="yt-link" id="externalYt" target="_blank" rel="noopener noreferrer">Abrir en YouTube ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const RAW_VIDEOS = <%- JSON.stringify(videos || []) %>;
+
+  const VIDEOS = RAW_VIDEOS
+    .filter((v) => v.youtube && /^[\w-]{6,20}$/.test(v.youtube))
+    .map((v, index) => ({
+      order: index + 1,
+      id: v.youtube,
+      title: v.titulo,
+      speaker: v.integrante || 'Equipo La Cumbre',
+      desc: v.descripcion || '',
+      category: v.categoria || 'General',
+      date: v.fecha || `Parte ${index + 1}`,
+      duration: v.duracion || '03:30',
+      isNew: Boolean(v.esNuevo),
+      tags: Array.isArray(v.etiquetas) ? v.etiquetas : ['UML'],
+      reactions: {
+        fire: v.reacciones?.fire ?? 12,
+        clap: v.reacciones?.clap ?? 9,
+        mind: v.reacciones?.mind ?? 4
+      }
+    }));
+
+  const REACTION_META = [
+    { key: "fire", emoji: "🔥" },
+    { key: "clap", emoji: "👏" },
+    { key: "mind", emoji: "🤯" }
+  ];
+
+  const saved = JSON.parse(localStorage.getItem("lacumbre_videos_state") || "{}");
+  const userVotes = saved.userVotes || {};
+  if (saved.counts) {
+    VIDEOS.forEach((v) => {
+      if (saved.counts[v.id]) v.reactions = { ...v.reactions, ...saved.counts[v.id] };
+    });
+  }
+
+  let activeCategory = "Todos";
+  let activeIndex = VIDEOS.length > 1 ? 1 : 0;
+  let modalVideoId = null;
+
+  const thumbUrl = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  const watchUrl = (id) => `https://www.youtube.com/watch?v=${id}`;
+  const embedUrl = (id) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+
+  function persist() {
+    const counts = {};
+    VIDEOS.forEach((v) => { counts[v.id] = v.reactions; });
+    localStorage.setItem("lacumbre_videos_state", JSON.stringify({ counts, userVotes }));
+  }
+
+  function filteredVideos() {
+    return activeCategory === "Todos"
+      ? VIDEOS
+      : VIDEOS.filter((v) => v.category === activeCategory);
+  }
+
+  function circularOffset(index, center, total) {
+    let diff = index - center;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+  }
+
+  function spawnBurst(x, y, emoji) {
+    const el = document.createElement("span");
+    el.className = "burst";
+    el.textContent = emoji;
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 780);
+  }
+
+  function toggleReaction(videoId, key, event) {
+    const video = VIDEOS.find((v) => v.id === videoId);
+    if (!video) return;
+    const voteKey = `${videoId}:${key}`;
+    const active = Boolean(userVotes[voteKey]);
+    userVotes[voteKey] = !active;
+    video.reactions[key] = Math.max(0, video.reactions[key] + (active ? -1 : 1));
+    persist();
+
+    if (!active && event) {
+      const meta = REACTION_META.find((r) => r.key === key);
+      spawnBurst(event.clientX, event.clientY, meta ? meta.emoji : "✨");
+    }
+
+    renderGrid();
+    if (modalVideoId === videoId) renderModalReactions(video);
+  }
+
+  function renderFilters() {
+    const categories = ["Todos", ...new Set(VIDEOS.map((v) => v.category))];
+    const el = document.getElementById("filters");
+    el.innerHTML = "";
+    categories.forEach((cat) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `chip ${cat === activeCategory ? "active" : ""}`;
+      btn.textContent = cat;
+      btn.onclick = () => {
+        activeCategory = cat;
+        activeIndex = 0;
+        renderAll();
+      };
+      el.appendChild(btn);
+    });
+  }
+
+  function renderFan() {
+    const list = filteredVideos();
+    if (!list.length) return;
+    activeIndex = ((activeIndex % list.length) + list.length) % list.length;
+
+    const stage = document.getElementById("fanStage");
+    stage.innerHTML = "";
+
+    list.forEach((video, idx) => {
+      const offset = circularOffset(idx, activeIndex, list.length);
+      const abs = Math.abs(offset);
+
+      const card = document.createElement("article");
+      card.className = `fan-card ${offset === 0 ? "is-center" : ""} ${abs > 2 ? "is-hidden" : ""}`;
+      card.style.setProperty("--offset", offset);
+      card.style.setProperty("--abs", abs);
+      card.style.setProperty("--abs-int", Math.round(abs));
+
+      card.innerHTML = `
+        <img src="${thumbUrl(video.id)}" alt="${video.title}" loading="lazy" />
+        <div class="fan-body">
+          <span class="fan-author">${video.speaker}</span>
+          <div class="fan-head">
+            <h3 class="fan-title">${video.title}</h3>
+            <span class="duration-pill">#${video.order}</span>
+          </div>
+          <p class="fan-desc">${video.desc}</p>
+          <div class="fan-tags">
+            <span class="mini-pill">${video.category}</span>
+            ${video.tags.map((t) => `<span class="mini-pill">${t}</span>`).join("")}
+          </div>
+          <button class="explore-btn" type="button">Ver explicación</button>
+        </div>
+      `;
+
+      card.onclick = () => {
+        if (offset !== 0) {
+          activeIndex = idx;
+          renderFan();
+          renderGrid();
+        } else {
+          openModal(video.id);
+        }
+      };
+
+      card.querySelector(".explore-btn").onclick = (e) => {
+        e.stopPropagation();
+        activeIndex = idx;
+        openModal(video.id);
+      };
+
+      stage.appendChild(card);
+    });
+
+    document.getElementById("stageCaption").textContent =
+      `${activeIndex + 1} / ${list.length} · ${list[activeIndex].category}`;
+  }
+
+  function reactionButtonsMarkup(video) {
+    return REACTION_META.map(({ key, emoji }) => {
+      const active = Boolean(userVotes[`${video.id}:${key}`]);
+      return `
+        <button
+          class="react-btn ${active ? "active" : ""}"
+          type="button"
+          data-id="${video.id}"
+          data-key="${key}"
+        >
+          <span>${emoji}</span>
+          <span>${video.reactions[key]}</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function bindReactionClicks(root) {
+    root.querySelectorAll(".react-btn").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        btn.classList.remove("pop");
+        void btn.offsetWidth;
+        btn.classList.add("pop");
+        toggleReaction(btn.dataset.id, btn.dataset.key, e);
+      };
+    });
+  }
+
+  function renderGrid() {
+    const list = filteredVideos();
+    const focusedId = list[activeIndex]?.id;
+    const grid = document.getElementById("newsGrid");
+    grid.innerHTML = "";
+
+    list.forEach((video, idx) => {
+      const card = document.createElement("article");
+      card.className = `video-card ${video.id === focusedId ? "is-selected" : ""}`;
+      card.style.setProperty("--i", idx);
+
+      card.innerHTML = `
+        <div class="thumb-wrap">
+          <img src="${thumbUrl(video.id)}" alt="${video.title}" loading="lazy" />
+          ${video.isNew ? '<span class="badge-new">Clave</span>' : ""}
+          <span class="badge-order">0${video.order}</span>
+          <button class="play-orb" type="button" aria-label="Reproducir ${video.title}">▶</button>
+        </div>
+        <div class="card-content">
+          <span class="card-speaker">Explica: ${video.speaker}</span>
+          <h3 class="card-title">${video.title}</h3>
+          <p class="card-desc">${video.desc}</p>
+          <div class="reactions">${reactionButtonsMarkup(video)}</div>
+          <div class="card-footer">
+            <div class="meta">
+              <span>${video.category}</span>
+              <span>${video.date}</span>
+            </div>
+            <button class="watch-link" type="button">Ver →</button>
+          </div>
+        </div>
+      `;
+
+      card.onmousemove = (e) => {
+        const r = card.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+        card.style.transform = `translateY(-6px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      };
+
+      card.onmouseleave = () => {
+        card.style.transform = "";
+      };
+
+      const open = () => {
+        activeIndex = idx;
+        renderFan();
+        openModal(video.id);
+      };
+
+      card.querySelector(".thumb-wrap").onclick = open;
+      card.querySelector(".watch-link").onclick = open;
+      bindReactionClicks(card);
+      grid.appendChild(card);
+    });
+
+    document.getElementById("counterText").textContent =
+      `${list.length} ${list.length === 1 ? "video listo" : "videos listos"}`;
+  }
+
+  function renderModalReactions(video) {
+    const box = document.getElementById("modalReactions");
+    box.innerHTML = reactionButtonsMarkup(video);
+    bindReactionClicks(box);
+  }
+
+  function openModal(videoId) {
+    const video = VIDEOS.find((v) => v.id === videoId);
+    if (!video) return;
+    modalVideoId = video.id;
+
+    document.getElementById("ytFrame").src = embedUrl(video.id);
+    document.getElementById("modalSpeaker").textContent = `Explica: ${video.speaker}`;
+    document.getElementById("modalTitle").textContent = video.title;
+    document.getElementById("modalDesc").textContent = video.desc;
+    document.getElementById("externalYt").href = watchUrl(video.id);
+    renderModalReactions(video);
+
+    const modal = document.getElementById("playerModal");
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeModal() {
+    modalVideoId = null;
+    document.getElementById("ytFrame").src = "";
+    const modal = document.getElementById("playerModal");
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  function renderAll() {
+    renderFilters();
+    renderFan();
+    renderGrid();
+  }
+
+  document.getElementById("prevBtn").onclick = () => {
+    activeIndex -= 1;
+    renderFan();
+    renderGrid();
+  };
+
+  document.getElementById("nextBtn").onclick = () => {
+    activeIndex += 1;
+    renderFan();
+    renderGrid();
+  };
+
+  document.getElementById("surpriseBtn").onclick = () => {
+    const list = filteredVideos();
+    if (!list.length) return;
+    activeIndex = Math.floor(Math.random() * list.length);
+    renderFan();
+    renderGrid();
+    openModal(list[activeIndex].id);
+  };
+
+  document.getElementById("modalNextBtn").onclick = () => {
+    const list = filteredVideos();
+    if (!list.length) return;
+    const idx = list.findIndex((v) => v.id === modalVideoId);
+    activeIndex = (idx + 1) % list.length;
+    renderFan();
+    renderGrid();
+    openModal(list[activeIndex].id);
+  };
+
+  document.getElementById("closeModal").onclick = closeModal;
+  document.getElementById("playerModal").onclick = (e) => {
+    if (e.target.id === "playerModal") closeModal();
+  };
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+    if (!modalVideoId && e.key === "ArrowRight") {
+      activeIndex += 1;
+      renderFan();
+      renderGrid();
+    }
+    if (!modalVideoId && e.key === "ArrowLeft") {
+      activeIndex -= 1;
+      renderFan();
+      renderGrid();
+    }
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    document.documentElement.style.setProperty("--mx", `${(e.clientX / innerWidth) * 100}%`);
+    document.documentElement.style.setProperty("--my", `${(e.clientY / innerHeight) * 100}%`);
+  });
+
+  renderAll();
+</script>
+
 <%- include('partials/footer') %>
