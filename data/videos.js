@@ -1,7 +1,5 @@
 // VIDEOS DE LA GUÍA — Sistema Web La Cumbre
-// Ordenados lógicamente: Análisis Estructurado -> Datos -> Orientado a Objetos -> Comportamiento.
-// Para agregar los videos 7 y 8 (Casos de uso y Arquitectura MVC/Despliegue),
-// copia uno de los bloques y pégalo al final con su ID de YouTube.
+// Ordenados lógicamente: Análisis Estructurado -> Datos -> Casos de Uso -> Clases -> Comportamiento -> Arquitectura.
 
 module.exports = [
   {
@@ -41,6 +39,18 @@ module.exports = [
     youtube: 'sowXrtkptuw'
   },
   {
+    titulo: 'Diagrama de casos de uso por rol',
+    integrante: 'Quispe Flores Amy Rizel',
+    descripcion: 'Funcionalidades y permisos disponibles en la plataforma según cada actor: usuario cliente, administrador y desarrollador.',
+    categoria: 'Objetos',
+    fecha: 'UML Funcional',
+    duracion: '03:45',
+    esNuevo: true,
+    etiquetas: ['UML', 'Actores'],
+    reacciones: { fire: 18, clap: 14, mind: 7 },
+    youtube: 'wFVxiqRY1V8'
+  },
+  {
     titulo: 'Diagrama de clases (DC)',
     integrante: 'Mamani Morales Ivar Mijail',
     descripcion: 'Arquitectura estática orientada a objetos con las clases del dominio, sus atributos, métodos y relaciones.',
@@ -75,5 +85,17 @@ module.exports = [
     etiquetas: ['Estados', 'Ciclo de vida'],
     reacciones: { fire: 20, clap: 14, mind: 9 },
     youtube: 'NhvqC0hVDOk'
+  },
+  {
+    titulo: 'Arquitectura MVC y despliegue',
+    integrante: 'Quispe Flores Amy Rizel',
+    descripcion: 'Organización por capas (Rutas, Controladores, Modelos y Vistas) e infraestructura de producción conectando Vercel con Supabase.',
+    categoria: 'Arquitectura',
+    fecha: 'Infraestructura',
+    duracion: '04:10',
+    esNuevo: true,
+    etiquetas: ['MVC', 'Vercel'],
+    reacciones: { fire: 23, clap: 19, mind: 12 },
+    youtube: 'HNmlNR1-6iY'
   }
 ];
